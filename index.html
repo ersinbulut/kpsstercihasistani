@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPSS 2026 Tercih & Gerçek Kamu İlanı Eşleştirme Portalı</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0F172A',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* A4 Yazdırma / PDF Kaydetme Özel Stilleri */
+        @media print {
+            @page { size: A4 portrait; margin: 14mm; }
+            body * { visibility: hidden !important; }
+            #print-area, #print-area * { visibility: visible !important; }
+            #print-area {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+        }
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased selection:bg-[#1D4ED8] selection:text-white">
+
+    <!-- Bildirim Toast Konteyneri -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+    <!-- ÜST GERİ SAYIM ŞERİDİ: ÖSYM KPSS-2026/2 -->
+    <div class="bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 text-slate-950 border-b border-amber-400/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 font-bold text-center sm:text-left">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-950 text-amber-400 shrink-0 animate-pulse">
+                    <i class="fa-solid fa-bell text-[11px]"></i>
+                </span>
+                <span>ÖSYM KPSS-2026/2 Merkezi Atama Tercihleri YARIN Başlıyor (17–24 Aralık 2026)</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <span id="osym-countdown-pill" class="px-2.5 py-1 rounded-lg bg-slate-950/15 text-slate-950 font-extrabold text-[11px] border border-slate-950/20">
+                    Kılavuz: 17 Aralık 2026
+                </span>
+                <a href="https://ais.osym.gov.tr/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-xs transition shadow-sm">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    <span>ÖSYM AİS'e Git</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- KURUMSAL HEADER -->
+    <header class="bg-[#0F172A] text-white shadow-lg sticky top-0 z-40 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Logo ve Başlık -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#1D4ED8]/25 border border-blue-400/30 flex items-center justify-center text-blue-400 shrink-0">
+                        <i class="fa-solid fa-landmark text-lg sm:text-xl"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white truncate">KPSS 2026 Gerçek Tercih & İlan Portalı</h1>
+                            <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#059669]/20 text-emerald-300 border border-emerald-500/30">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                Güncelleme: 16 Aralık 2026
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 hidden sm:block truncate">Gerçek KPSS Puanı, Başarı Sırası & PDF CV Analizi • Hatasız Tercih Kalkanı</p>
+                    </div>
+                </div>
+
+                <!-- Sağ Aksiyonlar -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="openAddJobModal()" class="inline-flex items-center gap-1.5 bg-[#059669] hover:bg-emerald-600 text-white font-semibold px-3 py-2 rounded-xl text-xs transition cursor-pointer shadow-sm">
+                        <i class="fa-solid fa-plus"></i>
+                        <span class="hidden sm:inline">Yeni Güncel İlan Ekle</span>
+                    </button>
+
+                    <button onclick="resetAllData()" title="Varsayılan verilere sıfırla" class="p-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-xl transition text-xs border border-slate-700/80 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+
+                    <button onclick="toggleDrawer()" class="relative inline-flex items-center gap-2 bg-[#1D4ED8] hover:bg-blue-600 text-white font-semibold px-3.5 py-2 rounded-xl shadow-md transition cursor-pointer">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span class="text-xs sm:text-sm">Tercih Listem</span>
+                        <span id="header-pref-count" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-extrabold bg-white text-[#1D4ED8] rounded-full">
+                            0/30
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ANA İÇERİK -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- PROFİL SEÇİM SEKMELERİ -->
+        <section class="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-xs">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <i class="fa-solid fa-id-badge text-[#1D4ED8] text-sm"></i>
+                    <span>Aktif Aday Profili:</span>
+                </div>
+
+                <div id="profile-tabs-container" class="flex flex-wrap items-center gap-2 flex-1">
+                    <!-- JS ile doldurulacak -->
+                </div>
+
+                <div class="flex items-center gap-2 self-end lg:self-center">
+                    <button onclick="openCVPreviewModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition cursor-pointer">
+                        <i class="fa-solid fa-file-pdf text-rose-600"></i>
+                        <span>CV Önizle / Düzenle</span>
+                    </button>
+                    <button onclick="openNewProfileModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-dashed border-slate-300 hover:border-[#1D4ED8] hover:bg-blue-50/60 text-slate-700 hover:text-[#1D4ED8] text-xs font-semibold transition cursor-pointer">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>+ Yeni Profil / CV Yükle</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUAN ANALİZİ ÖZETİ & STRATEJİK UYARI KARTI -->
+        <section id="score-analysis-banner" class="rounded-2xl border p-4 sm:p-5 shadow-xs transition">
+            <!-- JS ile aktif profile özel analiz kartı basılacak -->
+        </section>
+
+        <!-- İKİ KOLONLU ANA YERLEŞİM -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- SOL PANEL: Aday Bilgileri, CV Yükleme ve Filtreler (4 Kolon) -->
+            <aside class="lg:col-span-4 space-y-5">
+
+                <!-- 1. Aday KPSS & Mezuniyet Kartı -->
+                <section class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+                    <div class="bg-[#0F172A] px-5 py-3.5 flex items-center justify-between">
+                        <h2 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap text-blue-400"></i>
+                            KPSS Puanı & Nitelik Profili
+                        </h2>
+                        <span id="profile-type-pill" class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">P93</span>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <!-- Aday Kısa Kimlik -->
+                        <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">
+                            <div>
+                                <div id="sidebar-name" class="text-sm font-extrabold text-slate-900">Ersin Bulut</div>
+                                <div id="sidebar-location" class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot text-[#1D4ED8] mr-1"></i>İstanbul (Avr.), Bağcılar</div>
+                            </div>
+                            <button onclick="openCVPreviewModal()" class="text-[11px] font-semibold text-[#1D4ED8] hover:underline cursor-pointer shrink-0">
+                                Tam CV'yi Gör
+                            </button>
+                        </div>
+
+                        <!-- Sınav Türü -->
+                        <div>
+                            <label for="kpss-type" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">KPSS Puan Türü</label>
+                            <select id="kpss-type" onchange="handleProfileChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 focus:bg-white focus:border-[#1D4ED8] outline-none">
+                                <option value="P93">KPSS Ön Lisans (P93)</option>
+                                <option value="P94">KPSS Ortaöğretim / Lise (P94)</option>
+                                <option value="P3">KPSS Lisans (P3)</option>
+                            </select>
+                        </div>
+
+                        <!-- 5 Ondalık Hassasiyetli KPSS Puanı ve Başarı Sırası -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="kpss-score" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">KPSS Puanı (5 Ondalık)</label>
+                                <input type="number" id="kpss-score" min="0" max="100" step="0.00001" oninput="handleProfileChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-extrabold text-slate-900 focus:bg-white focus:border-[#1D4ED8] outline-none">
+                            </div>
+                            <div>
+                                <label for="kpss-rank" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Başarı Sırası</label>
+                                <input type="text" id="kpss-rank" oninput="handleRankChange()" placeholder="Örn: 1.309.466" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-800 focus:bg-white focus:border-[#1D4ED8] outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Mezuniyet & Nitelik Kodları -->
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 space-y-2">
+                            <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider">Mezuniyet & ÖSYM Nitelik Kodları</div>
+                            <div id="sidebar-education" class="text-xs font-semibold text-slate-800 leading-snug"></div>
+                            <div id="sidebar-qual-codes" class="flex flex-wrap gap-1.5 pt-1"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. CV Yükleme & Yetkinlik Etiketleri -->
+                <section class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+                    <div class="bg-[#0F172A] px-5 py-3.5 flex items-center justify-between">
+                        <h2 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-file-arrow-up text-emerald-400"></i>
+                            CV Dosyası & Yetkinlikler
+                        </h2>
+                        <span id="cert-count-badge" class="text-[11px] font-semibold text-emerald-300">32 Sertifika</span>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <!-- Sürükle Bırak CV Yükleme -->
+                        <div id="cv-dropzone" onclick="document.getElementById('cv-file-input').click()" class="border-2 border-dashed border-slate-300 hover:border-[#1D4ED8] bg-slate-50 hover:bg-blue-50/40 rounded-xl p-3.5 text-center cursor-pointer transition">
+                            <input type="file" id="cv-file-input" accept=".pdf,.doc,.docx,.txt" class="hidden" onchange="handleFileUpload(event)">
+                            <i class="fa-solid fa-cloud-arrow-up text-[#1D4ED8] text-lg mb-1"></i>
+                            <p class="text-xs font-bold text-slate-800">Yeni CV Dosyası Yükle (.pdf, .txt, .docx)</p>
+                            <p id="uploaded-cv-label" class="text-[11px] text-emerald-700 font-medium mt-0.5 truncate"></p>
+                        </div>
+
+                        <!-- Yetkinlik / Belge Etiketleri -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-bold text-slate-600 uppercase tracking-wider">Aktif Yetkinlik & Belgeler</span>
+                                <span id="skill-count" class="text-[11px] text-slate-500">0</span>
+                            </div>
+                            <div class="flex gap-1.5 mb-2">
+                                <input type="text" id="new-skill-input" onkeydown="if(event.key==='Enter'){event.preventDefault(); addCustomSkill();}" placeholder="Yeni belge/yetkinlik ekle..." class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs outline-none focus:border-[#1D4ED8]">
+                                <button type="button" onclick="addCustomSkill()" class="px-3 py-1.5 bg-[#0F172A] hover:bg-slate-800 text-white rounded-lg text-xs font-semibold cursor-pointer">Ekle</button>
+                            </div>
+                            <div id="skills-container" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 bg-slate-50 rounded-xl border border-slate-200/80"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Akıllı İlan Filtreleri -->
+                <section class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-filter text-[#1D4ED8]"></i>
+                            Akıllı İlan Filtreleri
+                        </h3>
+                        <button onclick="resetFilters()" class="text-xs font-semibold text-[#1D4ED8] hover:underline cursor-pointer">Sıfırla</button>
+                    </div>
+
+                    <!-- Baraj Altı / Şartlı İlanları Göster Anahtarı -->
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 cursor-pointer select-none">
+                        <input type="checkbox" id="toggle-ineligible" onchange="renderJobs()" class="mt-0.5 w-4 h-4 accent-[#D97706] rounded cursor-pointer">
+                        <div>
+                            <div class="text-xs font-bold text-amber-950">Baraj Altı / Şartlı İlanları Göster</div>
+                            <div class="text-[11px] text-amber-800 leading-snug mt-0.5">Varsayılan olarak yalnızca kesin başvurabileceğiniz ilanlar listelenir.</div>
+                        </div>
+                    </label>
+
+                    <!-- Kategori Filtresi -->
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Alım / Platform Kategorisi</label>
+                        <select id="filter-category" onchange="renderJobs()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 outline-none focus:border-[#1D4ED8]">
+                            <option value="ALL">Tüm Kategoriler</option>
+                            <option value="Kariyer Kapısı (4/B Sözleşmeli)">Kariyer Kapısı (4/B Sözleşmeli)</option>
+                            <option value="KPSS-2026/2 Merkezi Atama">ÖSYM KPSS-2026/2 Merkezi Atama</option>
+                            <option value="KPSS Şartsız (Kamu İştiraki)">KPSS Şartsız (İBB / İSBAK / İETT / İŞKUR)</option>
+                        </select>
+                    </div>
+
+                    <!-- Şehir Filtresi -->
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Şehir / Bölge</label>
+                        <select id="filter-city" onchange="renderJobs()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 outline-none focus:border-[#1D4ED8]">
+                            <option value="ALL">Tüm Türkiye (81 İl)</option>
+                            <option value="İstanbul">İstanbul</option>
+                            <option value="Ankara">Ankara</option>
+                            <option value="Antalya">Antalya (Alanya)</option>
+                            <option value="Konya">Konya</option>
+                            <option value="Taşra">Taşra / Çoklu İl (13 İl vb.)</option>
+                        </select>
+                    </div>
+
+                    <!-- Alım Şekli -->
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">Sınav / Mülakat Türü</label>
+                        <select id="filter-method" onchange="renderJobs()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 outline-none focus:border-[#1D4ED8]">
+                            <option value="ALL">Tümü (Mülakatsız + Mülakatlı)</option>
+                            <option value="Mülakatsız">Sadece Mülakatsız (Doğrudan KPSS)</option>
+                            <option value="Mülakatlı">Sözlü / Uygulamalı Sınavlı</option>
+                        </select>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- SAĞ PANEL: Doğrulanmış Güncel İlanlar Listesi (8 Kolon) -->
+            <section class="lg:col-span-8 space-y-5">
+
+                <!-- Üst İstatistik & Arama Barı -->
+                <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2 flex-wrap">
+                                <span>Doğrulanmış Güncel Kamu İlanları</span>
+                                <span id="matching-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-[#1D4ED8]">0 İlan</span>
+                            </h2>
+                            <p id="active-criteria-summary" class="text-xs text-slate-500 mt-0.5"></p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                                <input type="text" id="search-input" oninput="renderJobs()" placeholder="Kurum, kadro veya kod ara..." class="w-full sm:w-48 pl-8 pr-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-[#1D4ED8] outline-none bg-slate-50 focus:bg-white">
+                            </div>
+                            <select id="sort-by" onchange="renderJobs()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-50 outline-none focus:border-[#1D4ED8]">
+                                <option value="match_desc">Uyum Skoruna Göre (En Yüksek)</option>
+                                <option value="deadline_asc">Son Başvuru Tarihine Göre (En Yakın)</option>
+                                <option value="score_asc">Taban Puana Göre (En Düşük)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 3 Özet Kartı -->
+                    <div class="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-slate-100">
+                        <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-2.5 sm:p-3">
+                            <div class="text-[11px] font-semibold text-emerald-800">Kesin Başvurabilir</div>
+                            <div id="stat-eligible" class="text-lg sm:text-xl font-extrabold text-[#059669] mt-0.5">0</div>
+                        </div>
+                        <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-2.5 sm:p-3">
+                            <div class="text-[11px] font-semibold text-amber-800">Son 7 Gün İçinde Biten</div>
+                            <div id="stat-urgent" class="text-lg sm:text-xl font-extrabold text-[#D97706] mt-0.5">0</div>
+                        </div>
+                        <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-2.5 sm:p-3">
+                            <div class="text-[11px] font-semibold text-blue-800">Tercih Listemdeki</div>
+                            <div id="stat-selected" class="text-lg sm:text-xl font-extrabold text-[#1D4ED8] mt-0.5">0 / 30</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- İlan Kartları Listesi -->
+                <div id="jobs-list-container" class="space-y-4">
+                    <!-- JS ile dinamik ilan kartları -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ======================================================================== -->
+    <!-- TERCİH & BAŞVURU LİSTESİ DRAWER (SAĞ PANEL)                              -->
+    <!-- ======================================================================== -->
+    <div id="pref-drawer-backdrop" onclick="toggleDrawer()" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden"></div>
+    <aside id="pref-drawer" class="fixed top-0 right-0 z-50 h-full w-full sm:w-[540px] bg-white shadow-2xl border-l border-slate-200 transform translate-x-full transition-transform duration-300 flex flex-col">
+
+        <!-- Drawer Başlık -->
+        <div class="bg-[#0F172A] text-white px-5 py-4 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-[#1D4ED8] flex items-center justify-center">
+                    <i class="fa-solid fa-list-ol text-sm"></i>
+                </div>
+                <div>
+                    <h2 id="drawer-profile-title" class="text-sm sm:text-base font-extrabold">Tercih Listem</h2>
+                    <p id="drawer-profile-sub" class="text-[11px] text-slate-400">30 Tercih Hakkı • Gerçek Başvuru Çizelgesi</p>
+                </div>
+            </div>
+            <button onclick="toggleDrawer()" class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Otomatik Çakışma Kontrolü (Hatasız Tercih Kalkanı) -->
+        <div id="conflict-warning-box" class="hidden bg-rose-50 border-b border-rose-200 px-5 py-3 text-xs text-rose-900 shrink-0">
+            <!-- JS ile çakışan grup kodları uyarısı -->
+        </div>
+
+        <!-- Drawer Sekmeleri: Tercih Sırası | ÖSYM Kadro Kodu Ekle | e-Devlet Belgeleri -->
+        <div class="bg-slate-100 px-4 pt-3 border-b border-slate-200 flex items-center gap-1.5 shrink-0">
+            <button onclick="switchDrawerTab('list')" id="dtab-list" class="px-3 py-2 rounded-t-xl text-xs font-bold bg-white text-[#1D4ED8] border-t border-x border-slate-200 cursor-pointer">
+                <i class="fa-solid fa-list-ol mr-1"></i>Tercihler (<span id="dtab-count">0</span>/30)
+            </button>
+            <button onclick="switchDrawerTab('osym')" id="dtab-osym" class="px-3 py-2 rounded-t-xl text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
+                <i class="fa-solid fa-hashtag mr-1"></i>ÖSYM Kadro Ekle
+            </button>
+            <button onclick="switchDrawerTab('docs')" id="dtab-docs" class="px-3 py-2 rounded-t-xl text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
+                <i class="fa-solid fa-clipboard-check mr-1"></i>e-Devlet Belgeleri
+            </button>
+        </div>
+
+        <!-- Drawer İçerik Alanı -->
+        <div class="flex-1 overflow-y-auto bg-slate-50/50">
+
+            <!-- SEKME 1: TERCİH LİSTESİ -->
+            <div id="drawer-panel-list" class="p-4 space-y-3">
+                <div class="flex items-center justify-between text-[11px] text-slate-500 px-1">
+                    <span>Yukarı/Aşağı oklarla 1–30 öncelik sırasını belirleyin.</span>
+                    <button onclick="clearPreferences()" class="text-rose-600 hover:underline font-semibold cursor-pointer">Listeyi Temizle</button>
+                </div>
+                <div id="pref-list-container" class="space-y-3"></div>
+            </div>
+
+            <!-- SEKME 2: ÖSYM KPSS-2026/2 GERÇEK KADRO KODU EKLEME ARACI -->
+            <div id="drawer-panel-osym" class="hidden p-5 space-y-4">
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-950 space-y-1">
+                    <div class="font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-bullhorn text-[#D97706]"></i>
+                        ÖSYM KPSS-2026/2 (17–24 Aralık 2026) Kadro Kodu Ekle
+                    </div>
+                    <p class="text-[11px] text-amber-800 leading-relaxed">
+                        Yarın ÖSYM kılavuzu yayımlandığında 9 haneli kadro kodunu (ör. <code class="bg-amber-100 px-1 rounded font-bold">201012320</code>) ve kurum bilgilerini girip doğrudan 30'luk tercih çizelgenize ekleyebilirsiniz.
+                    </p>
+                </div>
+
+                <form onsubmit="addOsymKadroToPrefs(event)" class="space-y-3 text-xs">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">9 Haneli ÖSYM Kadro Kodu *</label>
+                            <input type="text" id="osym-code" required pattern="[0-9]{9}" maxlength="9" placeholder="Örn: 201012320" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono font-bold outline-none focus:border-[#1D4ED8]">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Şehir / İlçe *</label>
+                            <input type="text" id="osym-city" required placeholder="Örn: Şırnak / Merkez" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Kurum Adı *</label>
+                        <input type="text" id="osym-inst" required placeholder="Örn: TCDD Taşımacılık A.Ş. Genel Müdürlüğü" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Kadro Unvanı *</label>
+                            <input type="text" id="osym-title" required placeholder="Örn: Teknisyen / Bilgisayar İşletmeni" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Nitelik Kodları</label>
+                            <input type="text" id="osym-quals" placeholder="Örn: 3249, 6225" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Tercih Notu</label>
+                        <input type="text" id="osym-note" placeholder="Örn: 399 KİT kadrosu, taşra öncelikli" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-700 text-white font-bold text-xs transition cursor-pointer shadow-sm">
+                        <i class="fa-solid fa-plus-circle mr-1.5"></i>ÖSYM Kadrosunu Tercih Listeme Ekle
+                    </button>
+                </form>
+            </div>
+
+            <!-- SEKME 3: E-DEVLET BAŞVURU BELGELERİ KONTROL LİSTESİ -->
+            <div id="drawer-panel-docs" class="hidden p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">e-Devlet Başvuru Belgeleri Hazırlık Listesi</h3>
+                    <span id="docs-progress-badge" class="text-[11px] font-bold text-[#059669] bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">0/7 Hazır</span>
+                </div>
+                <p class="text-[11px] text-slate-500">Kariyer Kapısı ve İŞKUR başvurularından önce aşağıdaki belgelerin barkodlu PDF çıktılarını hazırlayın:</p>
+                <div id="docs-checklist-container" class="space-y-2"></div>
+            </div>
+        </div>
+
+        <!-- Drawer Alt Dışa Aktarma Çubuğu -->
+        <div class="p-4 bg-white border-t border-slate-200 shrink-0 space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="printPreferenceList()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Yazdır / PDF Kaydet</span>
+                </button>
+                <button onclick="exportToCSV()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+                    <i class="fa-solid fa-file-excel"></i>
+                    <span>Excel (.CSV) İndir</span>
+                </button>
+            </div>
+            <button onclick="copyPreferencesToClipboard()" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-bold transition cursor-pointer">
+                <i class="fa-brands fa-whatsapp text-emerald-600 text-sm"></i>
+                <span>WhatsApp / Metin Olarak Kopyala</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ======================================================================== -->
+    <!-- İLAN DETAY MODALI (PUAN ÇUBUĞU + UYUM TABLOSU + STRATEJİ)               -->
+    <!-- ======================================================================== -->
+    <div id="job-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full overflow-hidden my-auto">
+            <div class="bg-[#0F172A] px-6 py-4 flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span id="modal-category-badge" class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30"></span>
+                        <span id="modal-city-badge" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-800 text-slate-300"></span>
+                    </div>
+                    <h3 id="modal-title" class="text-base sm:text-lg font-extrabold text-white leading-snug"></h3>
+                </div>
+                <button onclick="closeJobModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="modal-body" class="p-6 space-y-5 max-h-[72vh] overflow-y-auto text-xs"></div>
+
+            <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <a id="modal-official-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold transition">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[#1D4ED8]"></i>
+                    <span>Resmi Başvuru Sayfasına Git</span>
+                </a>
+                <button id="modal-add-pref-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================== -->
+    <!-- CV ÖNİZLEME & DÜZENLEME MODALI                                           -->
+    <!-- ======================================================================== -->
+    <div id="cv-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full overflow-hidden my-auto">
+            <div class="bg-[#0F172A] px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5 text-white">
+                    <i class="fa-solid fa-file-pdf text-rose-400 text-lg"></i>
+                    <div>
+                        <h3 id="cv-modal-title" class="text-base font-extrabold">Özgeçmiş (CV) Detayları</h3>
+                        <p id="cv-modal-sub" class="text-[11px] text-slate-400">PDF CV'den birebir aktarılmış profil bilgileri</p>
+                    </div>
+                </div>
+                <button onclick="closeCVPreviewModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="cv-modal-body" class="p-6 space-y-5 max-h-[75vh] overflow-y-auto text-xs"></div>
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                <button onclick="closeCVPreviewModal()" class="px-5 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold cursor-pointer">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================== -->
+    <!-- YENİ PROFİL EKLEME MODALI                                                -->
+    <!-- ======================================================================== -->
+    <div id="new-profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
+            <div class="bg-[#0F172A] px-5 py-4 flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus text-blue-400"></i>
+                    Yeni Aday Profili Oluştur
+                </h3>
+                <button onclick="closeNewProfileModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="createCustomProfile(event)" class="p-5 space-y-3.5 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Aday Ad Soyad *</label>
+                    <input type="text" id="np-name" required placeholder="Örn: Ahmet Yılmaz" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">KPSS Puan Türü</label>
+                        <select id="np-type" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                            <option value="P93">Ön Lisans (P93)</option>
+                            <option value="P94">Ortaöğretim (P94)</option>
+                            <option value="P3">Lisans (P3)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">KPSS Puanı</label>
+                        <input type="number" id="np-score" min="0" max="100" step="0.00001" value="65.00000" required class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Başarı Sırası</label>
+                        <input type="text" id="np-rank" placeholder="Örn: 850.000" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Nitelik Kodları (Virgülle)</label>
+                        <input type="text" id="np-codes" value="3001" placeholder="Örn: 3249, 3001" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeNewProfileModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold cursor-pointer">Vazgeç</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-[#1D4ED8] text-white font-bold cursor-pointer">Profili Oluştur</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================================== -->
+    <!-- YENİ GÜNCEL İLAN EKLEME MODALI                                           -->
+    <!-- ======================================================================== -->
+    <div id="add-job-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden my-auto">
+            <div class="bg-[#0F172A] px-5 py-4 flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-bullhorn text-emerald-400"></i>
+                    Yeni Güncel Kamu İlanı Ekle
+                </h3>
+                <button onclick="closeAddJobModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="submitCustomJob(event)" class="p-5 space-y-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Kurum Adı *</label>
+                        <input type="text" id="aj-inst" required placeholder="Örn: İstanbul Üniversitesi" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Kadro / Pozisyon Unvanı *</label>
+                        <input type="text" id="aj-title" required placeholder="Örn: Büro Personeli / Şoför" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">KPSS Türü</label>
+                        <select id="aj-kpss" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 outline-none focus:border-[#1D4ED8]">
+                            <option value="P93">P93 (Ön Lisans)</option>
+                            <option value="P94">P94 (Lise)</option>
+                            <option value="BOTH">P93 & P94</option>
+                            <option value="NONE">KPSS Şartsız</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Taban Puan (0=Baraj Yok)</label>
+                        <input type="number" id="aj-score" min="0" max="100" step="1" value="50" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 outline-none focus:border-[#1D4ED8]">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Şehir *</label>
+                        <input type="text" id="aj-city" required value="İstanbul" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 outline-none focus:border-[#1D4ED8]">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Kategori</label>
+                        <select id="aj-cat" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                            <option value="Kariyer Kapısı (4/B Sözleşmeli)">Kariyer Kapısı (4/B Sözleşmeli)</option>
+                            <option value="KPSS Şartsız (Kamu İştiraki)">KPSS Şartsız (Kamu İştiraki)</option>
+                            <option value="KPSS-2026/2 Merkezi Atama">KPSS-2026/2 Merkezi Atama</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Son Başvuru Tarihi *</label>
+                        <input type="date" id="aj-deadline" required value="2026-12-31" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Resmi Başvuru Bağlantısı (URL) *</label>
+                    <input type="url" id="aj-url" required value="https://kariyerkapisi.gov.tr/isealim" class="w-full rounded-xl border border-slate-300 px-3 py-2 outline-none focus:border-[#1D4ED8]">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeAddJobModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold cursor-pointer">İptal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-[#059669] text-white font-bold cursor-pointer">İlanı Veritabanına Ekle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- A4 YAZDIRMA (PDF) ALANI -->
+    <div id="print-area" class="hidden"></div>
+
+    <script>
+        // ============================================================================
+        // 1. GERÇEK ADAY PROFİLLERİ (PDF CV'LERDEN BİREBİR AKTARILMIŞ)
+        // ============================================================================
+        const DEFAULT_DOC_CHECKLIST = [
+            { id: "sgk", label: "Barkodlu SGK Tescil ve Hizmet Dökümü (e-Devlet)" },
+            { id: "diploma", label: "Barkodlu Mezuniyet Belgesi / Diploma (e-Devlet)" },
+            { id: "kpss", label: "2026 KPSS Sonuç Belgesi (Doğrulama Kodlu ÖSYM Çıktısı)" },
+            { id: "ehliyet", label: "Sürücü Belgesi (B Sınıfı) + SRC2 + Psikoteknik (Şoför ilanları için)" },
+            { id: "askerlik", label: "Askerlik Durum Belgesi (e-Devlet)" },
+            { id: "adli", label: "Adli Sicil Kaydı (Resmi Kurum için - e-Devlet)" },
+            { id: "saglik", label: "Görevini Devamlı Yapmasına Engel Olmadığına Dair Sağlık Beyanı" }
+        ];
+
+        const DEFAULT_PROFILES = [
+            {
+                id: "ersin-bulut",
+                shortName: "Ersin Bulut",
+                roleTitle: "Mid-Level .NET Developer",
+                icon: "fa-laptop-code",
+                location: "İstanbul (Avr.), Bağcılar",
+                email: "ersinblt61@gmail.com",
+                phone: "0535 940 6346",
+                kpssType: "P93",
+                kpssScore: 59.51331,
+                kpssRank: "1.309.466",
+                education: "İstanbul Arel Üniversitesi — Bilgisayar Programcılığı (Önlisans, Oca 2018–Haz 2020)",
+                ongoingEducation: "İstanbul Üniversitesi — İşletme (Lisans, Eyl 2024–Devam Ediyor)",
+                qualCodes: ["3249", "3001", "6225"],
+                uploadedFileName: "0ErsinBulut_Cv.pdf",
+                summary: "C# ve .NET teknolojileriyle kurumsal masaüstü ve web uygulamaları geliştirme süreçlerinde 3+ yıl profesyonel deneyime sahip Mid-Level Software Developer. SQL Server, PostgreSQL ve REST API mimarilerinde uzman.",
+                experiences: [
+                    { role: "Mid-Level .NET Developer", company: "Magicline Enerji", period: "Tem 2023 – Devam Ediyor", desc: "C#, WPF, .NET, SQL Server ve EF ile araç/personel/operasyon takip sistemleri, yakıt takibi ve REST API raporlama." },
+                    { role: "Yazılım Uzman Yardımcısı", company: "İstanbul Arel Üniversitesi", period: "May 2022 – Haz 2022", desc: "PostgreSQL ile gişe işlemleri ve öğrenci sistemleri için karmaşık veritabanı sorguları ve optimizasyon." },
+                    { role: "Android Geliştirici", company: "Agb Interactive", period: "Oca 2022 – May 2022", desc: "Görüntü işleme cihazları ve REST API entegrasyonlu mobil arayüz geliştirme." },
+                    { role: "Bilgi İşlem / Web Yöneticisi", company: "Taksim Turizm", period: "Eyl 2017 – Haz 2018", desc: "Web sitesi içerik yönetimi, sistem güncellemeleri ve teknik destek." }
+                ],
+                skills: [
+                    "C#", ".NET", "ASP.NET Core", "ASP.NET MVC", "Web API", "REST API", "SignalR",
+                    "WPF", "DevExpress", ".NET MAUI", "MS SQL Server", "PostgreSQL", "HTML5/CSS3/JS",
+                    "Git & GitHub", "6225 Bilgisayar İşletmenliği", "Web Tabanlı İYS (MEB)", "Dijital Beceriler (MEB)", "İSG (MEB)"
+                ],
+                certificates: [
+                    "ASP.NET ile Web Programlama (25 Ekim 2026)", "C# Programlama (23 Ekim 2026)",
+                    "Yapay Zekâ ile Web ve Mobil Uygulama Geliştirme (22 Ekim 2026)", "Asp.Net Mvc5 ile Online Ticari Otomasyon (02 Ekim 2026)",
+                    ".NET MAUI ile Android ve iOS Uygulama Geliştirme (09 Eylül 2026)", "Database Mastery: MongoDB-PostgreSQL-MSSQL (12 Mart 2026)",
+                    "C# ile DevExpress'te Teknik Servis ve Ürün Takip Sistemi (01 Aralık 2025)", "Mvc5 ile 3 Panelli Kütüphane Yönetim Sistemi (19 Kasım 2025)",
+                    "EntityFramework Core Masterclass (01 Ekim 2025)", "AI Masterclass: C# ile 20 Yapay Zeka Entegrasyonu (01 Eylül 2025)",
+                    "C# .Net ile Yapay Zeka Entegrasyonları (22 Ağustos 2025)", "Asp.Net Core Api 8.0 Onion Architecture BookCar (10 Temmuz 2025)",
+                    "Asp.Net Core Api - Rapid Api & Consume (13 Mayıs 2025)", "Asp.Net Core Api SignalR QR Kodlu Sipariş (25 Nisan 2024)",
+                    "Kurumsal Mimaride MVC5 Blog Projesi (19 Şubat 2023)",
+                    "Afet ve Acil Durum Farkındalık Eğitimi (MEB)", "Görüntü İşleme (MEB)", "Aşçı Çırağı (MEB)",
+                    "İşimiz Temiz Projesi - Konaklama / Ulaşım / Yiyecek İçecek (3 Sertifika, MEB)", "Diksiyon Eğitimi (MEB)",
+                    "Emlak Danışmanlığı (MEB)", "Meslek Etiği (MEB)", "Afet Sonrası Stres Yönetimi (MEB)",
+                    "Proje Hazırlama Teknikleri Temel / Orta / İleri Düzey (3 Sertifika, MEB)", "İş Sağlığı ve Güvenliği (MEB)",
+                    "Ailede İlk Yardım Eğitimi (MEB)", "Dijital Becerilerin Geliştirilmesi (MEB)", "Web Tabanlı İçerik Yönetim Sistemleri (MEB)"
+                ],
+                preferences: [],
+                checkedDocs: ["diploma", "kpss"]
+            },
+            {
+                id: "ekrem-bulut",
+                shortName: "Ekrem Bulut (Abim)",
+                roleTitle: "Mekanik Teknisyeni / Şoför",
+                icon: "fa-gears",
+                location: "İstanbul, Bağcılar",
+                email: "Ekremblt61@gmail.com",
+                phone: "+90 538 367 69 94",
+                kpssType: "P94",
+                kpssScore: 64.80794,
+                kpssRank: "1.589.742",
+                education: "Bağcılar Endüstri Meslek Lisesi — Motorlu Araçlar Teknolojisi (Mezuniyet: 2010)",
+                ongoingEducation: "",
+                qualCodes: ["2049", "2001", "6506", "6225"],
+                uploadedFileName: "Ekrem_Bulut_Yeni_CV.pdf",
+                summary: "Otomotiv sektöründe 7+ yıllık mekanik bakım, onarım ve servis deneyimine sahip; Volkswagen yetkili servisi dahil kurumsal firmalarda görev almış uzman teknisyen. B Sınıfı ehliyet, SRC2 ve Psikoteknik belgeleriyle ticari araç sürüş yetkinliği.",
+                experiences: [
+                    { role: "Satış Danışmanı", company: "Ayka Emlak (İstanbul)", period: "Nis 2019 – Halen", desc: "Gayrimenkul satış/kiralama danışmanlığı, müşteri portföyü ve saha operasyonları." },
+                    { role: "Mekanik Bakım Ustası (Bölüm Şefi)", company: "Adalar Otomotiv Ltd. Şti. (Sefaköy)", period: "Eyl 2018 – Mar 2019", desc: "Bölüm Şefi olarak araç bakım ve onarım süreçlerinin yönetimi." },
+                    { role: "Mekanik Bakım Ustası", company: "Avek Otomotiv Servis A.Ş. (Volkswagen Yetkili Servisi)", period: "Eki 2014 – Haz 2017", desc: "3 yıl boyunca yetkili mekanik teknisyeni olarak periyodik bakım ve arıza teşhisi." },
+                    { role: "Bakım Onarım Teknisyeni", company: "Naz Otomotiv (İkitelli OSB)", period: "Eyl 2012 – Nis 2014", desc: "Araç bakım, arıza tespiti, onarım ve genel servis operasyonları." },
+                    { role: "Şoför / Sürücü", company: "Pink Love Tekstil (Zeytinburnu)", period: "Ağu 2010 – Oca 2012", desc: "Yolcu ve malzeme taşımacılığı, araçların periyodik bakım takibi." }
+                ],
+                skills: [
+                    "Motorlu Araçlar Teknolojisi (2049)", "Mekanik Bakım & Arıza Teşhisi", "B Sınıfı Sürücü Belgesi (6506)",
+                    "SRC2 Belgesi", "Psikoteknik Belgesi", "İleri Sürüş & Şoförlük", "Servis Yönetimi",
+                    "Web Tabanlı İYS (MEB)", "Dijital Beceriler (MEB)", "İSG (MEB)", "İlk Yardım (MEB)", "Emlak Danışmanlığı (MEB)"
+                ],
+                certificates: [
+                    "Sürücü Belgesi (B Sınıfı)", "SRC2 Belgesi", "Psikoteknik Belgesi",
+                    "Web Tabanlı İçerik Yönetim Sistemleri (MEB)", "Dijital Becerilerin Geliştirilmesi (MEB)",
+                    "İş Sağlığı ve Güvenliği (MEB)", "Ailede İlk Yardım Eğitimi (MEB)",
+                    "Meslek Etiği (MEB)", "Emlak Danışmanlığı (MEB)"
+                ],
+                preferences: [],
+                checkedDocs: ["diploma", "kpss", "ehliyet"]
+            }
+        ];
+
+        // ============================================================================
+        // 2. 16 ARALIK 2026 DOĞRULANMIŞ 17 GERÇEK KAMU İLANI VERİTABANI
+        // ============================================================================
+        const DEFAULT_JOBS = [
+            // --- A) ERSİN BULUT (P93: 59,51331) ÖNCELİKLİ İLANLAR ---
+            {
+                id: "TARIM-BURO-2026",
+                groupCode: "TARIM-2026-128",
+                groupName: "Tarım ve Orman Bakanlığı (128 Kişilik 4/B Alımı - Tek Pozisyon Kuralı)",
+                institution: "Tarım ve Orman Bakanlığı",
+                title: "Büro Personeli (Bilgisayar Programcılığı Kabul Ediliyor)",
+                category: "Kariyer Kapısı (4/B Sözleşmeli)",
+                method: "Mülakatsız",
+                methodDetail: "Mülakatsız (Doğrudan KPSS Sıralaması)",
+                kpssTypes: ["P93"],
+                minScore: 50,
+                scoreLabel: "En Az 50 KPSS P93",
+                city: "Taşra (13 İl: Şırnak 2, Ağrı, Ardahan, Hakkâri, İzmir vb.)",
+                cityFilterKey: "Taşra",
+                quota: "14 Kişi (13 İl)",
+                startDate: "2026-12-14",
+                deadline: "2026-12-20",
+                deadlineText: "20.12.2026 Saat 23:59",
+                qualCodes: ["3249", "3001"],
+                url: "https://kariyerkapisi.gov.tr/isealim",
+                eligibilityOverride: null,
+                conditions: "Bilgisayar Programcılığı (3249) önlisans bölümü ilanda doğrudan kabul edilmektedir. 65 yaş altı. Sadece 1 il ve 1 pozisyon tercih edilebilir.",
+                strategy: "59,51331 puanla büyükşehirler yerine Şırnak (2 kontenjan), Hakkâri, Ardahan, Ağrı gibi düşük puanla kapanma potansiyeli olan taşra illeri stratejik olarak değerlendirilmelidir.",
+                keywords: ["3249", "C#", "SQL", "Dijital Beceriler", "Web Tabanlı İYS"]
+            },
+            {
+                id: "ISBAK-IT-2026",
+                groupCode: null,
+                institution: "İSBAK A.Ş. (İBB İştiraki)",
+                title: "IT Personeli (Daimi)",
+                category: "KPSS Şartsız (Kamu İştiraki)",
+                method: "Mülakatlı",
+                methodDetail: "CV Değerlendirme & Teknik Mülakat",
+                kpssTypes: ["P93", "NONE"],
+                minScore: 0,
+                scoreLabel: "KPSS Şartsız (Daimi Kadro)",
+                city: "İstanbul",
+                cityFilterKey: "İstanbul",
+                quota: "1 Daimi Personel",
+                startDate: "2026-12-03",
+                deadline: "2027-02-28",
+                deadlineText: "28.02.2027",
+                qualCodes: ["3249", "6225"],
+                url: "https://kariyer.ibb.istanbul/",
+                eligibilityOverride: null,
+                conditions: "Bilgisayar Programcılığı ve bilişim mezunları başvurabilir. Başvuru kanalları: kariyer.ibb.istanbul ve e-posta ikbilgi@isbak.istanbul.",
+                strategy: "3+ yıl .NET/SQL/sistem destek deneyimi ve İstanbul Bağcılar ikameti ile Ersin Bulut için en yüksek CV uyumuna (%98) sahip İstanbul kamu iştiraki ilanıdır.",
+                keywords: ["C#", ".NET", "ASP.NET Core", "MS SQL Server", "PostgreSQL", "6225"]
+            },
+            {
+                id: "OSYM-2026-2-P93",
+                groupCode: null,
+                institution: "ÖSYM KPSS-2026/2 Merkezi Atama",
+                title: "Ön Lisans (P93) Merkezi Yerleştirme Tercihleri (657 / 399 KİT)",
+                category: "KPSS-2026/2 Merkezi Atama",
+                method: "Mülakatsız",
+                methodDetail: "Mülakatsız (ÖSYM Merkezi Yerleştirme)",
+                kpssTypes: ["P93"],
+                minScore: 0,
+                scoreLabel: "Baraj Yok (30 Tercih Hakkı)",
+                city: "Türkiye Geneli (81 İl)",
+                cityFilterKey: "Taşra",
+                quota: "30 Tercih Hakkı (Kılavuz 17 Aralık)",
+                startDate: "2026-12-17",
+                deadline: "2026-12-24",
+                deadlineText: "17.12.2026 – 24.12.2026",
+                qualCodes: ["3249", "3001", "6225"],
+                url: "https://ais.osym.gov.tr/",
+                eligibilityOverride: null,
+                conditions: "17 Aralık öğle saatlerinde yayımlanacak kılavuz üzerinden 59,51331 puanla 30 tercih yapılabilir. Hedef kodlar: 3249, 3001, 6225.",
+                strategy: "3001 genel kadrolar 80+ kapandığı için kılavuz açıldığında mutlaka 3249 özel şartlı, sertifika/ek nitelik isteyen taşra KİT, üniversite ve belediye kadroları aranıp 'ÖSYM Kadro Ekle' aracıyla 30'luk listeye işlenmelidir.",
+                keywords: ["3249", "6225", "C#", "SQL"]
+            },
+            {
+                id: "IBB-BILISIM-HAVUZ-2026",
+                groupCode: null,
+                institution: "İBB Kariyer (İSPER / İSBAK / İGDAŞ / İSKİ)",
+                title: "Bilişim, Yazılım & Sistem Destek Daimi Kadro Havuzu",
+                category: "KPSS Şartsız (Kamu İştiraki)",
+                method: "Mülakatlı",
+                methodDetail: "Özgeçmiş & Teknik Mülakat",
+                kpssTypes: ["P93", "NONE"],
+                minScore: 0,
+                scoreLabel: "KPSS Şartsız (Sürekli Aktif)",
+                city: "İstanbul",
+                cityFilterKey: "İstanbul",
+                quota: "Çoklu Daimi Kadro",
+                startDate: "2026-12-01",
+                deadline: "2027-03-31",
+                deadlineText: "Sürekli Aktif (Aralık 2026 Güncel)",
+                qualCodes: ["3249", "6225"],
+                url: "https://kariyer.ibb.istanbul/",
+                eligibilityOverride: null,
+                conditions: "İstanbul Büyükşehir Belediyesi iştiraklerinde yazılım geliştirme, veritabanı yönetimi ve bilgi işlem destek pozisyonları.",
+                strategy: "C#, .NET, ASP.NET Core, SQL Server, PostgreSQL, DevExpress deneyimi ve 15 yazılım sertifikası ile KPSS 59,51 engeline takılmadan İstanbul'da kamu iştiraklerine başvuru imkânı sunar.",
+                keywords: ["C#", ".NET", "ASP.NET Core", "DevExpress", "MS SQL Server", "PostgreSQL"]
+            },
+            {
+                id: "ISKUR-IST-BILISIM-2026",
+                groupCode: null,
+                institution: "İŞKUR Kurum Dışı Kamu İşçi İlanları",
+                title: "İstanbul Belediyeleri & Kamu Şirketleri (Bilişim / Büro)",
+                category: "KPSS Şartsız (Kamu İştiraki)",
+                method: "Mülakatlı",
+                methodDetail: "İŞKUR Kurum Dışı Kamu İşçi Alımı",
+                kpssTypes: ["P93", "P94", "NONE"],
+                minScore: 0,
+                scoreLabel: "KPSS Şartsız (Günlük Güncel)",
+                city: "İstanbul",
+                cityFilterKey: "İstanbul",
+                quota: "İlçe Belediyeleri Güncel",
+                startDate: "2026-12-16",
+                deadline: "2027-01-31",
+                deadlineText: "Günlük Güncel (Aralık 2026)",
+                qualCodes: ["3249", "3001", "2049", "2001"],
+                url: "https://www.iskur.gov.tr/baglantilar/kurum-disi-kamu-isci-alimi-ilani/",
+                eligibilityOverride: null,
+                conditions: "Bağcılar, Başakşehir, Esenler, Küçükçekmece vb. ilçe belediyeleri ve kamu iştiraklerinin KPSS şartsız bilgi işlem, tekniker, mekanik ve şoför ilanları.",
+                strategy: "Bağcılar ikameti sebebiyle Avrupa Yakası ilçe belediye iştiraklerinin günlük İŞKUR duyuruları düzenli takip edilmelidir.",
+                keywords: ["6225", "C#", "Motorlu Araçlar", "B Sınıfı"]
+            },
+            {
+                id: "TARIM-DESTEK-2026",
+                groupCode: "TARIM-2026-128",
+                groupName: "Tarım ve Orman Bakanlığı (128 Kişilik 4/B Alımı - Tek Pozisyon Kuralı)",
+                institution: "Tarım ve Orman Bakanlığı",
+                title: "Destek Personeli (Temizlik / Şoför — 128 Kişilik Alım)",
+                category: "Kariyer Kapısı (4/B Sözleşmeli)",
+                method: "Mülakatsız",
+                methodDetail: "Mülakatsız (Doğrudan KPSS Sıralaması)",
+                kpssTypes: ["P93", "P94"],
+                minScore: 50,
+                scoreLabel: "En Az 50 KPSS (P93 / P94)",
+                city: "Taşra (Çoklu İl)",
+                cityFilterKey: "Taşra",
+                quota: "5 Şoför, 3 Temizlik",
+                startDate: "2026-12-14",
+                deadline: "2026-12-20",
+                deadlineText: "20.12.2026 Saat 23:59",
+                qualCodes: ["3001", "2001", "6506"],
+                url: "https://kariyerkapisi.gov.tr/isealim",
+                eligibilityOverride: null,
+                conditions: "Büro Personeli ile aynı ilan grubundadır — sadece 1 pozisyon seçilebilir! Not: 3 Aşçı kadrosu Önlisans Aşçılık diploması istediğinden Aşçı Çırağı sertifikası tek başına diploma yerine geçmez; Şoför/Temizlik değerlendirilmelidir.",
+                strategy: "Ekrem Bulut (P94: 64,81) Şoför pozisyonunda B ehliyet + SRC2 + Psikoteknik ile güçlüdür. Ersin Bulut (P93: 59,51) ise Büro Personeli (3249) ile bu ilan arasında tek tercih yapmalıdır.",
+                keywords: ["B Sınıfı", "SRC2", "Psikoteknik", "3001", "2001"]
+            },
+            {
+                id: "SGB-GUVENLIK-P93-2026",
+                groupCode: "SGB-2026-255",
+                groupName: "Cumhurbaşkanlığı Siber Güvenlik Bşk. (Tek Pozisyon Kuralı)",
+                institution: "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı",
+                title: "Koruma ve Güvenlik Görevlisi (Ön Lisans)",
+                category: "Kariyer Kapısı (4/B Sözleşmeli)",
+                method: "Mülakatlı",
+                methodDetail: "Sözlü Sınavlı",
+                kpssTypes: ["P93"],
+                minScore: 60,
+                scoreLabel: "En Az 60 KPSS P93 (Baraj Altı)",
+                city: "Ankara / İstanbul",
+                cityFilterKey: "Ankara",
+                quota: "Ön Lisans Kontenjanı",
+                startDate: "2026-12-14",
+                deadline: "2026-12-25",
+                deadlineText: "25.12.2026",
+                qualCodes: ["3001"],
+                url: "https://kariyerkapisi.gov.tr/IlanDetay?i=54ca1398-d1f3-4153-b224-432afdb2fbfc",
+                eligibilityOverride: null,
+                conditions: "KPSS P93 puan türünden en az 60 puan almış olmak ve geçerli Özel Güvenlik Görevlisi kimlik kartına sahip olmak.",
+                strategy: "Ersin Bulut'un puanı 59,51331 olduğundan 0,48669 puan farkla baraj altındadır ve başvuru yapılamaz.",
+                keywords: ["3001"]
+            },
+
+            // --- B) EKREM BULUT (P94: 64,80794) ÖNCELİKLİ İLANLAR ---
+            {
+                id: "MARMARA-SOFOR-2026",
+                groupCode: null,
+                institution: "Marmara Üniversitesi Rektörlüğü",
+                title: "Destek Personeli (D01 - Şoför) [İSTANBUL - GÖZTEPE]",
+                category: "Kariyer Kapısı (4/B Sözleşmeli)",
+                method: "Mülakatlı",
+                methodDetail: "Sözlü Sınavlı (3 katı = 9 aday, 30 Aralık Göztepe)",
+                kpssTypes: ["P94"],
+                minScore: 0,
+                scoreLabel: "Baraj Yok (2026 KPSS P94 Geçerli)",
+                city: "İstanbul (Kadıköy / Göztepe)",
+                cityFilterKey: "İstanbul",
+                quota: "3 Kişi (Erkek)",
+                startDate: "2026-12-11",
+                deadline: "2026-12-25",
+                deadlineText: "25.12.2026 Saat 13:00",
+                qualCodes: ["2001", "6506"],
+                url: "https://kariyerkapisi.gov.tr/IlanDetay?i=a2f9194e-d8e2-4525-97a9-452b8e2d2f18",
+                eligibilityOverride: null,
+                conditions: "Ortaöğretim mezunu (2001), en az 2 yıl şoförlük deneyimi ve sürücü belgesi şartı. İlan metnindeki yaş ve ehliyet sınıfı detayı başvuru öncesi Kariyer Kapısı'ndan teyit edilmelidir.",
+                strategy: "Ekrem Bulut'un şoförlük geçmişi + B ehliyet + SRC2 + Psikoteknik + İstanbul ikameti ve 64,80794 puanıyla en güçlü İstanbul 4/B ilanıdır!",
+                keywords: ["B Sınıfı", "SRC2", "Psikoteknik", "Şoför", "Motorlu Araçlar"]
+            },
+            {
+                id: "SGB-SOFOR-2026",
+                groupCode: "SGB-2026-255",
+                groupName: "Cumhurbaşkanlığı Siber Güvenlik Bşk. (Tek Pozisyon Kuralı)",
+                institution: "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı",
+                title: "Destek Personeli (Şoför)",
+                category: "Kariyer Kapısı (4/B Sözleşmeli)",
+                method: "Mülakatlı",
+                methodDetail: "Sözlü + Uygulamalı Sınav (3 katı = 60 aday)",
+                kpssTypes: ["P94"],
+                minScore: 60,
+                scoreLabel: "En Az 60 KPSS P94 (+4,81 Üstü)",
+                city: "Ankara / İstanbul",
+                cityFilterKey: "Ankara",
+                quota: "20 Kişi",
+                startDate: "2026-12-14",
+                deadline: "2026-12-25",
+                deadlineText: "25.12.2026",
+                qualCodes: ["2001", "6506"],
+                url: "https://kariyerkapisi.gov.tr/IlanDetay?i=54ca1398-d1f3-4153-b224-432afdb2fbfc",
+                eligibilityOverride: null,
+                conditions: "Ortaöğretim mezunu (2001), 35 yaşını doldurmamış olmak, sürücü belgesi şartı, vardiyalı çalışma. Aynı ilanda Temizlik pozisyonu ile birlikte seçilemez.",
+                strategy: "20 kontenjan için 60 aday çağrılacaktır. Doğum tarihi 35 yaş sınırına uyuyorsa Ekrem Bulut'un mesleki sürüş deneyimi uygulama sınavında büyük avantaj sağlar.",
+                keywords: ["B Sınıfı", "SRC2", "Psikoteknik", "Şoför"]
+            },
+            {
+                id: "SGB-TEMIZLIK-2026",
+                groupCode: "SGB-2026-255",
+                groupName: "Cumhurbaşkanlığı Siber Güvenlik Bşk. (Tek Pozisyon Kuralı)",
+                institution: "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı",
+                title: "Destek Personeli (Temizlik Hizmetleri)",
+                category: "Kariyer Kapısı (4/B Sözleşmeli)",
+                method: "Mülakatlı",
+                methodDetail: "Sözlü Sınav (3 katı = 294 aday çağrılır!)",
+                kpssTypes: ["P94"],
+                minScore: 60,
+                scoreLabel: "En Az 60 KPSS P94 (+4,81 Üstü)",
+                city: "Ankara (96) / İstanbul (2)",
+                cityFilterKey: "Ankara",
+                quota: "98 Kişi",
+                startDate: "2026-12-14",
+                deadline: "2026-12-25",
+                deadlineText: "25.12.2026",
+                qualCodes: ["2001"],
+                url: "https://kariyerkapisi.gov.tr/IlanDetay?i=54ca1398-d1f3-4153-b224-432afdb2fbfc",
+                eligibilityOverride: null,
+                conditions: "Ortaöğretim mezunu (2001), 35 yaşını doldurmamış olmak, vardiyalı çalışma. Şoför ilanı ile aynı gruptadır (tek pozisyon seçilebilir).",
+                strategy: "294 adayın sözlü sınava çağrılacak olması mülakata kalma ihtimalini ciddi şekilde artırır. Şoför kadrosu ile hangisinin seçileceğine karar verilmelidir.",
+                keywords: ["2001", "İSG"]
+            },
+            {
+                id: "GAZI-DESTEK-2026",
+                groupCode: null,
+                institution: "Gazi Üniversitesi Rektörlüğü",
+                title: "Destek Personeli (Hastane Temizlik Hizmetleri - Erkek)",
+                category: "Kariyer Kapısı (4/B Sözleşmeli)",
+                method: "Mülakatsız",
+                methodDetail: "Mülakatsız (%100 KPSS)",
+                kpssTypes: ["P94"],
+                minScore: 60,
+                scoreLabel: "En Az 60 KPSS P94",
+                city: "Ankara",
+                cityFilterKey: "Ankara",
+                quota: "6 Kişi (+3 Genel)",
+                startDate: "2026-12-14",
+                deadline: "2026-12-29",
+                deadlineText: "29.12.2026 Saat 13:00",
+                qualCodes: ["2001"],
+                url: "https://kariyerkapisi.gov.tr/IlanDetay?i=445bafe2-59af-4147-8dc8-0c895c85c746",
+                eligibilityOverride: null,
+                conditions: "Ortaöğretim mezunu (2001), 01.01.1991 ve sonrası doğumlu olmak, aktif örgün öğrenci olmamak.",
+                strategy: "Mülakatsız doğrudan KPSS alımıdır. Başvuru öncesi doğum tarihinin 01.01.1991 ve sonrası olduğu mutlaka kontrol edilmelidir.",
+                keywords: ["2001", "İSG"]
+            },
+            {
+                id: "ALKU-DESTEK-2026",
+                groupCode: null,
+                institution: "Alanya Alaaddin Keykubat Üniversitesi",
+                title: "Destek Personeli (Lise Mezunu)",
+                category: "Kariyer Kapısı (4/B Sözleşmeli)",
+                method: "Mülakatsız",
+                methodDetail: "Mülakatsız (Doğrudan KPSS)",
+                kpssTypes: ["P94"],
+                minScore: 60,
+                scoreLabel: "En Az 60 KPSS P94",
+                city: "Antalya (Alanya)",
+                cityFilterKey: "Antalya",
+                quota: "5 Kişi",
+                startDate: "2026-12-08",
+                deadline: "2026-12-22",
+                deadlineText: "22.12.2026 Saat 13:00",
+                qualCodes: ["2001"],
+                url: "https://kariyerkapisi.gov.tr/isealim",
+                eligibilityOverride: null,
+                conditions: "Herhangi bir ortaöğretim mezunu (2001), özel üst yaş sınırı YOK! Üst öğrenim mezunu veya örgün öğrenci olmamak.",
+                strategy: "Özel 35 yaş sınırı bulunmadığı için 2010 lise mezunu adaylar açısından yaş engeli olmadan güvenle başvurulabilecek mülakatsız bir ilandır.",
+                keywords: ["2001"]
+            },
+            {
+                id: "SELCUK-DESTEK-2026",
+                groupCode: null,
+                institution: "Selçuk Üniversitesi Rektörlüğü",
+                title: "Destek Personeli (Hizmetli / Temizlik)",
+                category: "Kariyer Kapısı (4/B Sözleşmeli)",
+                method: "Mülakatsız",
+                methodDetail: "Mülakatsız (Doğrudan KPSS)",
+                kpssTypes: ["P94"],
+                minScore: 60,
+                scoreLabel: "En Az 60 KPSS P94",
+                city: "Konya",
+                cityFilterKey: "Konya",
+                quota: "4 Kişi",
+                startDate: "2026-12-04",
+                deadline: "2026-12-21",
+                deadlineText: "21.12.2026",
+                qualCodes: ["2001"],
+                url: "https://kariyerkapisi.gov.tr/isealim",
+                eligibilityOverride: null,
+                conditions: "Ortaöğretim mezunu (2001), nöbet/vardiyalı çalışmaya uygunluk.",
+                strategy: "Son başvuru tarihi çok yakın (21 Aralık). 64,80794 puanla yedek sıralama şansı için değerlendirilebilir.",
+                keywords: ["2001"]
+            },
+            {
+                id: "OSYM-2026-2-P94",
+                groupCode: null,
+                institution: "ÖSYM KPSS-2026/2 Merkezi Atama",
+                title: "Ortaöğretim (P94) Merkezi Yerleştirme Tercihleri",
+                category: "KPSS-2026/2 Merkezi Atama",
+                method: "Mülakatsız",
+                methodDetail: "Mülakatsız (ÖSYM Merkezi Yerleştirme)",
+                kpssTypes: ["P94"],
+                minScore: 0,
+                scoreLabel: "Baraj Yok (30 Tercih Hakkı)",
+                city: "Türkiye Geneli (81 İl)",
+                cityFilterKey: "Taşra",
+                quota: "30 Tercih Hakkı (Kılavuz 17 Aralık)",
+                startDate: "2026-12-17",
+                deadline: "2026-12-24",
+                deadlineText: "17.12.2026 – 24.12.2026",
+                qualCodes: ["2049", "2001", "6506"],
+                url: "https://ais.osym.gov.tr/",
+                eligibilityOverride: null,
+                conditions: "17–24 Aralık 2026 tarihlerinde 64,80794 puanla 30 tercih yapılabilir. Hedef kodlar: 2049 (Motorlu Araçlar Teknolojisi), 2001, 6506 (B Ehliyet).",
+                strategy: "KPSS-2026/1 ortaöğretim en düşük yerleştirme puanı ~68,85 civarında gerçekleştiği için, 17 Aralık'ta kılavuz açıldığında mutlaka 2049 özel şartlı teknisyen/şoför ve taşra kadroları listeye alınmalıdır.",
+                keywords: ["2049", "6506", "Motorlu Araçlar"]
+            },
+            {
+                id: "IBB-IETT-MEKANIK-2026",
+                groupCode: null,
+                institution: "İBB Kariyer (İETT / İSPER / İSTAÇ)",
+                title: "Daimi Şoför & Mekanik Bakım Ustası",
+                category: "KPSS Şartsız (Kamu İştiraki)",
+                method: "Mülakatlı",
+                methodDetail: "Atölye / Sürüş Uygulama & Mülakat",
+                kpssTypes: ["P94", "NONE"],
+                minScore: 0,
+                scoreLabel: "KPSS Şartsız (Sürekli Aktif)",
+                city: "İstanbul",
+                cityFilterKey: "İstanbul",
+                quota: "Çoklu Daimi Kadro",
+                startDate: "2026-12-01",
+                deadline: "2027-03-31",
+                deadlineText: "Sürekli Aktif (Aralık 2026 Güncel)",
+                qualCodes: ["2049", "6506"],
+                url: "https://kariyer.ibb.istanbul/",
+                eligibilityOverride: null,
+                conditions: "İETT ve İBB iştiraklerinde araç bakım/onarım ustalığı ve filo şoförlüğü kadroları.",
+                strategy: "7+ yıl VW Yetkili Servis mekanik bakım ustalığı + Bölüm Şefliği + B Ehliyet + SRC2 + Psikoteknik belgeleriyle İstanbul'da KPSS puanına takılmadan daimi kamu iştiraki kadrosu için en yüksek eşleşme (%97)!",
+                keywords: ["Motorlu Araçlar", "Mekanik Bakım", "B Sınıfı", "SRC2", "Psikoteknik"]
+            },
+            {
+                id: "IUC-MAKINE-2026",
+                groupCode: null,
+                institution: "İstanbul Üniversitesi-Cerrahpaşa",
+                title: "Teknisyen (Makine Bakım Onarım) [İSTANBUL - AVCILAR]",
+                category: "Kariyer Kapısı (4/B Sözleşmeli)",
+                method: "Mülakatsız",
+                methodDetail: "Mülakatsız (Elden teslim: 25.12.2026)",
+                kpssTypes: ["P94"],
+                minScore: 50,
+                scoreLabel: "En Az 50 KPSS P94 (Dal Teyidi Gerekli)",
+                city: "İstanbul (Avcılar)",
+                cityFilterKey: "İstanbul",
+                quota: "2 Kişi",
+                startDate: "2026-12-05",
+                deadline: "2026-12-22",
+                deadlineText: "22.12.2026 Saat 13:00",
+                qualCodes: ["2051"],
+                url: "https://kariyerkapisi.gov.tr/IlanDetay?i=30316ddf-e3f1-47a3-8bed-5b994ccd26f4",
+                eligibilityOverride: {
+                    status: "warning",
+                    badge: "Diploma Dal Kodu Teyidi Gerekli (Motor ≠ Makine)",
+                    reason: "İlan 'Meslek Liselerinin Makine Teknolojisi alanı Makine Bakım Onarım dalından mezun olmak' şartı arıyor. Ekrem Bulut'un diploması Motorlu Araçlar Teknolojisi olduğundan hatalı başvuru riski taşır!"
+                },
+                conditions: "Meslek Liselerinin Makine Teknolojisi alanı Makine Bakım Onarım dalından mezun olmak. Başvuru sonrası 25.12.2026 tarihine kadar elden evrak teslimi gerekir.",
+                strategy: "Diploma dal kodu farklı olduğu için kurum personel dairesinden yazılı teyit alınmadan başvuru yapılmamalıdır.",
+                keywords: ["2051"]
+            },
+            {
+                id: "MUNZUR-SOFOR-2026",
+                groupCode: null,
+                institution: "Munzur Üniversitesi Rektörlüğü",
+                title: "Destek Personeli (Şoför - E+G Ehliyet & Kepçe)",
+                category: "Kariyer Kapısı (4/B Sözleşmeli)",
+                method: "Mülakatsız",
+                methodDetail: "Mülakatsız (Özel Belge Şartlı)",
+                kpssTypes: ["P94"],
+                minScore: 60,
+                scoreLabel: "En Az 60 KPSS P94 (Belge Eksik)",
+                city: "Tunceli",
+                cityFilterKey: "Taşra",
+                quota: "1 Kişi",
+                startDate: "2026-12-09",
+                deadline: "2026-12-23",
+                deadlineText: "23.12.2026",
+                qualCodes: ["2001"],
+                url: "https://kariyerkapisi.gov.tr/isealim",
+                eligibilityOverride: {
+                    status: "ineligible",
+                    badge: "Özel Belge Eksik (E+G Ehliyet & Kepçe)",
+                    reason: "İlanda E ve G sınıfı sürücü belgesi + Kepçe Operatörü belgesi şartı aranmaktadır. Adayın B sınıfı ehliyeti bulunduğu için başvuru yapılamaz."
+                },
+                conditions: "Ortaöğretim mezunu, E ve G sınıfı ehliyet ile MEB onaylı Kepçe Operatörü belgesi şartı.",
+                strategy: "Gerekli ehliyet sınıfı ve operatör belgesi eksik olduğundan elenme riski %100'dür; tercih edilmemelidir.",
+                keywords: ["E Sınıfı", "G Sınıfı", "Kepçe"]
+            }
+        ];
+
+        // ============================================================================
+        // 3. UYGULAMA DURUMU (STATE) VE LOCALSTORAGE
+        // ============================================================================
+        const STORAGE_KEY = "kpss_2026_gercek_portal_v3";
+        const TODAY_STR = "2026-12-16";
+
+        let state = {
+            activeProfileId: "ersin-bulut",
+            profiles: JSON.parse(JSON.stringify(DEFAULT_PROFILES)),
+            customJobs: []
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+                        state = {
+                            activeProfileId: parsed.activeProfileId || parsed.profiles[0].id,
+                            profiles: parsed.profiles,
+                            customJobs: parsed.customJobs || []
+                        };
+                    }
+                }
+            } catch (e) {
+                console.error("Veri yükleme hatası:", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.error("Veri kayıt hatası:", e);
+            }
+        }
+
+        function getActiveProfile() {
+            let p = state.profiles.find(x => x.id === state.activeProfileId);
+            if (!p) {
+                p = state.profiles[0];
+                state.activeProfileId = p.id;
+            }
+            return p;
+        }
+
+        function getAllJobs() {
+            return [...state.customJobs, ...DEFAULT_JOBS];
+        }
+
+        // ============================================================================
+        // 4. BİLDİRİM (TOAST) VE YARDIMCI FONKSİYONLAR
+        // ============================================================================
+        function showToast(msg, type = "info") {
+            const container = document.getElementById("toast-container");
+            const el = document.createElement("div");
+            const colors = {
+                success: "bg-emerald-950 text-white border-emerald-700",
+                warning: "bg-amber-950 text-white border-amber-700",
+                error: "bg-rose-950 text-white border-rose-700",
+                info: "bg-[#0F172A] text-white border-slate-700"
+            };
+            const icons = {
+                success: "fa-circle-check text-emerald-400",
+                warning: "fa-triangle-exclamation text-amber-400",
+                error: "fa-circle-xmark text-rose-400",
+                info: "fa-circle-info text-blue-400"
+            };
+            el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl border text-xs font-semibold transition-all duration-300 opacity-0 translate-y-2 ${colors[type] || colors.info}`;
+            el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm"></i><span>${escapeHTML(msg)}</span>`;
+            container.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove("opacity-0", "translate-y-2"));
+            setTimeout(() => {
+                el.classList.add("opacity-0", "translate-y-2");
+                setTimeout(() => el.remove(), 300);
+            }, 3400);
+        }
+
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function daysRemaining(isoDate) {
+            const today = new Date(TODAY_STR + "T00:00:00");
+            const target = new Date(isoDate + "T00:00:00");
+            return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+        }
+
+        // ============================================================================
+        // 5. PROFİL SEKMELERİ VE PUAN ANALİZİ KARTI
+        // ============================================================================
+        function renderProfileTabs() {
+            const container = document.getElementById("profile-tabs-container");
+            container.innerHTML = state.profiles.map(p => {
+                const active = p.id === state.activeProfileId;
+                const prefCount = (p.preferences || []).length;
+                return `
+                    <div class="inline-flex items-center rounded-xl border transition ${active ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}">
+                        <button type="button" onclick="switchProfile('${p.id}')" class="flex items-center gap-2 px-3.5 py-2 text-xs font-bold cursor-pointer">
+                            <i class="fa-solid ${p.icon || 'fa-user'} ${active ? 'text-emerald-400' : 'text-[#1D4ED8]'}"></i>
+                            <span>${escapeHTML(p.shortName)}</span>
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${active ? 'bg-[#1D4ED8] text-white' : 'bg-slate-200 text-slate-700'}">
+                                ${p.kpssType} • ${Number(p.kpssScore).toFixed(2)}
+                            </span>
+                            ${prefCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#059669] text-white">${prefCount}</span>` : ''}
+                        </button>
+                        ${p.id !== 'ersin-bulut' && p.id !== 'ekrem-bulut' ? `
+                            <button type="button" onclick="deleteCustomProfile('${p.id}')" class="pr-2.5 pl-1 py-2 text-slate-400 hover:text-rose-400 cursor-pointer" title="Sil">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderScoreAnalysisBanner() {
+            const p = getActiveProfile();
+            const el = document.getElementById("score-analysis-banner");
+            const score = Number(p.kpssScore);
+
+            if (p.id === "ersin-bulut" || (p.kpssType === "P93" && score < 60)) {
+                const diff60 = (60 - score).toFixed(5);
+                el.className = "rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50/90 via-white to-emerald-50/70 p-4 sm:p-5 shadow-xs";
+                el.innerHTML = `
+                    <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="px-2.5 py-0.5 rounded-md bg-[#1D4ED8] text-white text-[11px] font-bold">P93 Puan Analizi: ${score.toFixed(5)}</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-800 text-[11px] font-bold">Başarı Sırası: ${escapeHTML(p.kpssRank || '-')}</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[11px] font-bold">60 Barajına Fark: -${diff60} puan</span>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                <strong class="text-slate-900">Şeffaf Başvuru Analizi:</strong> P93 puanınız <strong>${score.toFixed(5)}</strong> olduğundan 60 puan barajlı 4/B ilanlarına <strong>${diff60} puan farkla</strong> başvuru yapılamamaktadır. Buna karşılık <strong>50 puan barajlı gerçek 4/B ilanları</strong> (Tarım ve Orman Bakanlığı Büro 3249 — Son 4 Gün!), <strong>baraj şartı olmayan KPSS-2026/2 merkezi ataması (Yarın başlıyor)</strong> ve <strong>KPSS şartsız İstanbul kamu iştirakleri (İSBAK / İBB / İŞKUR)</strong> öne çıkarılmıştır.
+                            </p>
+                            ${p.ongoingEducation ? `
+                                <div class="inline-flex items-start gap-2 mt-1 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+                                    <i class="fa-solid fa-triangle-exclamation text-[#D97706] mt-0.5"></i>
+                                    <span><strong>Öğrenim Uyarısı (${escapeHTML(p.ongoingEducation)}):</strong> Bazı üniversite ilanlarında "aktif örgün öğrenci olmamak" şartı bulunur; Açıköğretim/AUZEF kapsam dışıdır, örgün ise kontrol edilmelidir.</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            } else if (p.id === "ekrem-bulut" || (p.kpssType === "P94" && score >= 60)) {
+                el.className = "rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50/90 via-white to-blue-50/70 p-4 sm:p-5 shadow-xs";
+                el.innerHTML = `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 rounded-md bg-[#059669] text-white text-[11px] font-bold">P94 Puan Analizi: ${score.toFixed(5)}</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-800 text-[11px] font-bold">Başarı Sırası: ${escapeHTML(p.kpssRank || '-')}</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">50 & 60 Barajlarının Tamamını Geçiyor ✓</span>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            <strong class="text-slate-900">Güçlü Başvuru Konumu:</strong> <strong>${score.toFixed(5)}</strong> puanla hem <strong>50 hem 60 puan barajlı 4/B sözleşmeli ilanların tamamına</strong> (Marmara Üni. Göztepe Şoför, Siber Güvenlik Bşk. Şoför/Temizlik, Tarım Bakanlığı Şoför, Gazi Üni., Alanya ALKÜ, Selçuk Üni.) başvuru barajını geçmektesiniz. Ayrıca 7+ yıl VW Yetkili Servis deneyimi + B Ehliyet + SRC2 + Psikoteknik ile İBB/İETT kadrolarında %97 uyum mevcuttur.
+                        </p>
+                        <div class="inline-flex items-start gap-2 mt-1 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+                            <i class="fa-solid fa-calendar-check text-[#D97706] mt-0.5"></i>
+                            <span><strong>Yaş Şartı Hatırlatması (2010 Lise Mezunu):</strong> Siber Güvenlik Bşk. (35 yaş altı) ve Gazi Üni. (01.01.1991 ve sonrası doğumlu) ilanlarında başvuru öncesi doğum tarihinizi mutlaka teyit ediniz. Alanya ALKÜ ilanında üst yaş sınırı yoktur.</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                el.className = "rounded-2xl border border-slate-200 bg-white p-4 shadow-xs";
+                el.innerHTML = `<p class="text-xs text-slate-700"><strong>${escapeHTML(p.shortName)}</strong> (${p.kpssType}: <strong>${score.toFixed(5)}</strong>) profili için güncel kamu ilanları otomatik filtrelenmektedir.</p>`;
+            }
+        }
+
+        function switchProfile(id) {
+            state.activeProfileId = id;
+            saveState();
+            syncUI();
+            showToast(`${getActiveProfile().shortName} profiline geçildi.`, "info");
+        }
+
+        function deleteCustomProfile(id) {
+            state.profiles = state.profiles.filter(p => p.id !== id);
+            if (state.activeProfileId === id) state.activeProfileId = state.profiles[0].id;
+            saveState();
+            syncUI();
+            showToast("Özel profil silindi.", "info");
+        }
+
+        // ============================================================================
+        // 6. EŞLEŞTİRME VE UYGUNLUK HESAPLAMA MOTORU
+        // ============================================================================
+        function evaluateJobForProfile(job, profile) {
+            const score = Number(profile.kpssScore);
+            const isKpssFree = job.minScore === 0 && job.category.includes("KPSS Şartsız");
+
+            // 1. Özel hata önleyici durum (Örn: İÜ-Cerrahpaşa Makine dalı veya Munzur E+G ehliyet)
+            if (job.eligibilityOverride) {
+                return {
+                    status: job.eligibilityOverride.status, // "warning" | "ineligible"
+                    badge: job.eligibilityOverride.badge,
+                    reason: job.eligibilityOverride.reason,
+                    matchPercent: job.eligibilityOverride.status === "warning" ? 62 : 25,
+                    scorePass: score >= job.minScore
+                };
+            }
+
+            // 2. Puan Barajı Kontrolü
+            if (job.minScore > 0 && score < job.minScore) {
+                const diff = (job.minScore - score).toFixed(5);
+                return {
+                    status: "ineligible",
+                    badge: `Baraj Altı (-${diff} Puan Eksik)`,
+                    reason: `Bu ilan en az ${job.minScore} KPSS puanı istemektedir. Mevcut puanınız (${score.toFixed(5)}) barajın altındadır.`,
+                    matchPercent: 30,
+                    scorePass: false
+                };
+            }
+
+            // 3. Uyum Skoru Hesaplama
+            let matchPercent = 76;
+            if (isKpssFree) matchPercent = 94;
+            if (job.id === "ISBAK-IT-2026") matchPercent = 98;
+            if (job.id === "IBB-IETT-MEKANIK-2026") matchPercent = 97;
+            if (job.id === "MARMARA-SOFOR-2026") matchPercent = 96;
+            if (job.id === "TARIM-BURO-2026") matchPercent = 94;
+
+            const userSkillsLower = (profile.skills || []).map(s => s.toLowerCase());
+            const kwMatches = (job.keywords || []).filter(kw =>
+                userSkillsLower.some(us => us.includes(kw.toLowerCase()) || kw.toLowerCase().includes(us))
+            );
+            if (!["ISBAK-IT-2026", "IBB-IETT-MEKANIK-2026", "MARMARA-SOFOR-2026", "TARIM-BURO-2026"].includes(job.id)) {
+                matchPercent = Math.min(95, 74 + kwMatches.length * 5);
+            }
+
+            return {
+                status: "eligible",
+                badge: isKpssFree ? "KPSS Şartsız — Kesin Başvurabilir" : (job.minScore > 0 ? `Baraj Üstü (+${(score - job.minScore).toFixed(2)}p) — Kesin Başvurabilir` : "Baraj Yok — Kesin Başvurabilir"),
+                reason: "KPSS puan barajı ve temel nitelik şartları uygundur.",
+                matchPercent,
+                scorePass: true
+            };
+        }
+
+        // ============================================================================
+        // 7. İLANLARI FİLTRELEME VE EKRANA BASMA
+        // ============================================================================
+        function renderJobs() {
+            const p = getActiveProfile();
+            const container = document.getElementById("jobs-list-container");
+            const showIneligible = document.getElementById("toggle-ineligible").checked;
+            const catFilter = document.getElementById("filter-category").value;
+            const cityFilter = document.getElementById("filter-city").value;
+            const methodFilter = document.getElementById("filter-method").value;
+            const searchQ = document.getElementById("search-input").value.trim().toLowerCase();
+            const sortBy = document.getElementById("sort-by").value;
+
+            let list = getAllJobs()
+                .filter(job => job.kpssTypes.includes(p.kpssType) || job.kpssTypes.includes("NONE"))
+                .map(job => ({ ...job, eval: evaluateJobForProfile(job, p) }));
+
+            // İstatistikler (filtre öncesi tüm ilgili ilanlar üzerinden)
+            const eligibleCount = list.filter(j => j.eval.status === "eligible").length;
+            const urgentCount = list.filter(j => j.eval.status === "eligible" && daysRemaining(j.deadline) <= 7 && daysRemaining(j.deadline) >= 0).length;
+            document.getElementById("stat-eligible").textContent = eligibleCount;
+            document.getElementById("stat-urgent").textContent = urgentCount;
+            document.getElementById("stat-selected").textContent = `${(p.preferences || []).length} / 30`;
+
+            // Varsayılan temiz liste: Sadece kesin başvurabileceği ilanlar
+            if (!showIneligible) {
+                list = list.filter(j => j.eval.status === "eligible");
+            }
+
+            if (catFilter !== "ALL") list = list.filter(j => j.category === catFilter);
+            if (cityFilter !== "ALL") list = list.filter(j => j.city.toLowerCase().includes(cityFilter.toLowerCase()) || j.cityFilterKey === cityFilter);
+            if (methodFilter !== "ALL") list = list.filter(j => j.method === methodFilter);
+            if (searchQ) {
+                list = list.filter(j =>
+                    j.institution.toLowerCase().includes(searchQ) ||
+                    j.title.toLowerCase().includes(searchQ) ||
+                    j.city.toLowerCase().includes(searchQ) ||
+                    (j.qualCodes || []).some(c => c.includes(searchQ))
+                );
+            }
+
+            list.sort((a, b) => {
+                // Kesin başvurabilir olanlar her zaman üstte
+                if (a.eval.status === "eligible" && b.eval.status !== "eligible") return -1;
+                if (a.eval.status !== "eligible" && b.eval.status === "eligible") return 1;
+                if (sortBy === "match_desc") return b.eval.matchPercent - a.eval.matchPercent;
+                if (sortBy === "deadline_asc") return new Date(a.deadline) - new Date(b.deadline);
+                if (sortBy === "score_asc") return a.minScore - b.minScore;
+                return 0;
+            });
+
+            document.getElementById("matching-count-badge").textContent = `${list.length} İlan`;
+            document.getElementById("active-criteria-summary").textContent =
+                `${p.shortName} • ${p.kpssType}: ${Number(p.kpssScore).toFixed(5)} (Sıra: ${p.kpssRank || '-'}) • Kodlar: ${(p.qualCodes || []).join(", ")}`;
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+                        <i class="fa-solid fa-folder-open text-3xl text-slate-300"></i>
+                        <h3 class="text-sm font-bold text-slate-800">Seçili Filtrelere Uygun İlan Bulunamadı</h3>
+                        <p class="text-xs text-slate-500">Filtreleri sıfırlayarak tüm güncel kamu ilanlarını görebilirsiniz.</p>
+                        <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-[#1D4ED8] text-white text-xs font-bold cursor-pointer">Filtreleri Sıfırla</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(job => {
+                const isAdded = (p.preferences || []).some(pr => pr.jobId === job.id);
+                const dLeft = daysRemaining(job.deadline);
+                const isUrgent = dLeft >= 0 && dLeft <= 5;
+
+                let statusBadgeClass = "bg-emerald-50 text-[#059669] border-emerald-200";
+                let statusIcon = "fa-circle-check";
+                let cardBorder = isAdded ? "border-[#1D4ED8] ring-2 ring-blue-500/15" : "border-slate-200 hover:border-slate-300";
+
+                if (job.eval.status === "warning") {
+                    statusBadgeClass = "bg-amber-50 text-amber-800 border-amber-300";
+                    statusIcon = "fa-triangle-exclamation";
+                    cardBorder = "border-amber-300 bg-amber-50/20";
+                } else if (job.eval.status === "ineligible") {
+                    statusBadgeClass = "bg-rose-50 text-rose-700 border-rose-300";
+                    statusIcon = "fa-ban";
+                    cardBorder = "border-rose-200 bg-rose-50/20 opacity-90";
+                }
+
+                return `
+                <article class="bg-white rounded-2xl border ${cardBorder} shadow-xs hover:shadow-md transition p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div class="space-y-2 flex-1 min-w-0">
+                            <!-- Üst Rozetler -->
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#0F172A] text-white">${escapeHTML(job.category)}</span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold ${job.method === 'Mülakatsız' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-50 text-[#1D4ED8]'}">
+                                    ${escapeHTML(job.method)}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700">
+                                    <i class="fa-solid fa-location-dot text-[#1D4ED8] mr-1"></i>${escapeHTML(job.city)}
+                                </span>
+                                ${isUrgent ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-100 text-rose-700 animate-pulse">Son ${dLeft} Gün!</span>` : ''}
+                            </div>
+
+                            <!-- Kurum ve Başlık -->
+                            <div>
+                                <div class="text-xs font-bold text-[#1D4ED8]">${escapeHTML(job.institution)}</div>
+                                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug mt-0.5">${escapeHTML(job.title)}</h3>
+                            </div>
+
+                            <!-- Uygunluk Rozeti ve Tarih/Kontenjan -->
+                            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border ${statusBadgeClass}">
+                                    <i class="fa-solid ${statusIcon}"></i>
+                                    ${escapeHTML(job.eval.badge)}
+                                </span>
+                                <span class="text-[11px] text-slate-600 font-medium">
+                                    <i class="fa-regular fa-calendar mr-1 text-slate-400"></i>Son Başvuru: <strong class="text-slate-900">${escapeHTML(job.deadlineText)}</strong>
+                                </span>
+                                <span class="text-[11px] text-slate-600 font-medium">
+                                    <i class="fa-solid fa-users mr-1 text-slate-400"></i>${escapeHTML(job.quota)}
+                                </span>
+                            </div>
+
+                            <!-- Tek Pozisyon Kuralı veya Özel Uyarı -->
+                            ${job.groupCode ? `
+                                <div class="text-[11px] text-amber-800 bg-amber-50/80 border border-amber-200/80 rounded-lg px-2.5 py-1.5 inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-shield-halved text-[#D97706]"></i>
+                                    <span><strong>Tek Pozisyon Kuralı:</strong> ${escapeHTML(job.groupName)}</span>
+                                </div>
+                            ` : ''}
+
+                            ${job.eval.status !== 'eligible' ? `
+                                <div class="text-[11px] ${job.eval.status === 'warning' ? 'text-amber-900 bg-amber-50 border-amber-200' : 'text-rose-800 bg-rose-50 border-rose-200'} border rounded-lg px-3 py-2">
+                                    <strong>Hata Önleyici Uyarı:</strong> ${escapeHTML(job.eval.reason)}
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Sağ Uyum Skoru & Aksiyonlar -->
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100 shrink-0">
+                            <div class="text-left sm:text-right">
+                                <div class="inline-flex items-center px-3 py-1 rounded-xl border text-xs font-extrabold ${job.eval.status === 'eligible' ? 'bg-emerald-50 text-[#059669] border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'}">
+                                    %${job.eval.matchPercent} Uyum
+                                </div>
+                                <div class="text-[10px] text-slate-400 mt-1 hidden sm:block">Kodlar: ${(job.qualCodes || []).join(", ")}</div>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button onclick="openJobModal('${job.id}')" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition cursor-pointer">
+                                    İncele
+                                </button>
+                                ${isAdded ? `
+                                    <button onclick="removePreferenceByJobId('${job.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-rose-600 text-white text-xs font-bold transition cursor-pointer group">
+                                        <i class="fa-solid fa-check group-hover:hidden"></i>
+                                        <i class="fa-solid fa-trash-can hidden group-hover:inline"></i>
+                                        <span class="group-hover:hidden">Listede</span>
+                                        <span class="hidden group-hover:inline">Çıkar</span>
+                                    </button>
+                                ` : `
+                                    <button onclick="addPreference('${job.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl ${job.eval.status === 'ineligible' ? 'bg-slate-400 hover:bg-slate-500' : 'bg-[#1D4ED8] hover:bg-blue-700'} text-white text-xs font-bold transition cursor-pointer">
+                                        <i class="fa-solid fa-plus"></i>
+                                        <span>Listeye Ekle</span>
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join("");
+        }
+
+        function resetFilters() {
+            document.getElementById("toggle-ineligible").checked = false;
+            document.getElementById("filter-category").value = "ALL";
+            document.getElementById("filter-city").value = "ALL";
+            document.getElementById("filter-method").value = "ALL";
+            document.getElementById("search-input").value = "";
+            document.getElementById("sort-by").value = "match_desc";
+            renderJobs();
+        }
+
+        // ============================================================================
+        // 8. İLAN DETAY MODALI (PUAN ÇUBUĞU + UYUM TABLOSU)
+        // ============================================================================
+        function openJobModal(jobId) {
+            const p = getActiveProfile();
+            const job = getAllJobs().find(j => j.id === jobId);
+            if (!job) return;
+            const ev = evaluateJobForProfile(job, p);
+            const isAdded = (p.preferences || []).some(pr => pr.jobId === job.id);
+
+            document.getElementById("modal-category-badge").textContent = job.category;
+            document.getElementById("modal-city-badge").textContent = `${job.city} • ${job.quota}`;
+            document.getElementById("modal-title").textContent = `${job.institution} — ${job.title}`;
+            document.getElementById("modal-official-link").href = job.url;
+
+            const addBtn = document.getElementById("modal-add-pref-btn");
+            if (isAdded) {
+                addBtn.innerHTML = `<i class="fa-solid fa-check"></i> Tercih Listenizde Mevcut`;
+                addBtn.className = "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#059669] text-white text-xs font-bold cursor-default";
+                addBtn.onclick = null;
+            } else {
+                addBtn.innerHTML = `<i class="fa-solid fa-plus"></i> Tercih Listeme Ekle`;
+                addBtn.className = "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer";
+                addBtn.onclick = () => { addPreference(job.id); closeJobModal(); };
+            }
+
+            const scorePct = Math.min(100, Math.max(0, Number(p.kpssScore)));
+            const minPct = Math.min(100, Math.max(0, Number(job.minScore)));
+
+            document.getElementById("modal-body").innerHTML = `
+                <!-- Puan Karşılaştırma Çubuğu -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-700">KPSS Puan Karşılaştırması</span>
+                        <span class="font-extrabold ${ev.scorePass ? 'text-[#059669]' : 'text-rose-600'}">
+                            Aday: ${Number(p.kpssScore).toFixed(5)} / Baraj: ${job.minScore > 0 ? job.minScore + '.00' : 'Baraj Yok'}
+                        </span>
+                    </div>
+                    <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-3 rounded-full ${ev.scorePass ? 'bg-[#059669]' : 'bg-rose-500'}" style="width: ${scorePct}%"></div>
+                        ${job.minScore > 0 ? `<div title="Asgari Baraj: ${job.minScore}" class="absolute top-0 bottom-0 w-1 bg-[#0F172A]" style="left: ${minPct}%"></div>` : ''}
+                    </div>
+                </div>
+
+                <!-- Mezuniyet & Belge Uyum Kontrol Tablosu -->
+                <div>
+                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Mezuniyet & Belge Uyum Kontrol Tablosu</h4>
+                    <div class="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100">
+                        <div class="flex items-center justify-between px-3.5 py-2.5 bg-white">
+                            <span class="font-semibold text-slate-700">KPSS Puan Barajı (${escapeHTML(job.scoreLabel)})</span>
+                            <span class="font-bold ${ev.scorePass ? 'text-[#059669]' : 'text-rose-600'}">${ev.scorePass ? '✓ Uygun' : '✗ Baraj Altı'}</span>
+                        </div>
+                        <div class="flex items-center justify-between px-3.5 py-2.5 bg-white">
+                            <span class="font-semibold text-slate-700">Nitelik / Bölüm Kodu (${(job.qualCodes || []).join(", ")})</span>
+                            <span class="font-bold ${ev.status === 'warning' ? 'text-[#D97706]' : (ev.status === 'ineligible' ? 'text-rose-600' : 'text-[#059669]')}">
+                                ${ev.status === 'warning' ? '⚠ Dal Kodu Teyidi Gerekli' : (ev.status === 'ineligible' ? '✗ Özel Şart Eksik' : '✓ Uygun')}
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between px-3.5 py-2.5 bg-white">
+                            <span class="font-semibold text-slate-700">Alım Şekli</span>
+                            <span class="font-bold text-slate-800">${escapeHTML(job.methodDetail)}</span>
+                        </div>
+                        <div class="flex items-center justify-between px-3.5 py-2.5 bg-white">
+                            <span class="font-semibold text-slate-700">Son Başvuru Tarihi</span>
+                            <span class="font-bold text-slate-900">${escapeHTML(job.deadlineText)}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resmi Şartlar -->
+                <div>
+                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Resmi Başvuru Şartları</h4>
+                    <p class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-slate-700 leading-relaxed">${escapeHTML(job.conditions)}</p>
+                </div>
+
+                <!-- Strateji İpucu -->
+                <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 space-y-1">
+                    <div class="font-extrabold text-[#1D4ED8] flex items-center gap-1.5">
+                        <i class="fa-solid fa-chess-knight"></i>
+                        <span>Strateji & Tercih Notu</span>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed">${escapeHTML(job.strategy)}</p>
+                </div>
+            `;
+
+            const modal = document.getElementById("job-detail-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeJobModal() {
+            const modal = document.getElementById("job-detail-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // ============================================================================
+        // 9. TERCİH LİSTESİ, ÇAKIŞMA KALKANI, ÖSYM KADRO EKLEME & E-DEVLET BELGELERİ
+        // ============================================================================
+        function toggleDrawer() {
+            const drawer = document.getElementById("pref-drawer");
+            const backdrop = document.getElementById("pref-drawer-backdrop");
+            const isClosed = drawer.classList.contains("translate-x-full");
+            if (isClosed) {
+                drawer.classList.remove("translate-x-full");
+                backdrop.classList.remove("hidden");
+                renderPreferences();
+                renderDocsChecklist();
+            } else {
+                drawer.classList.add("translate-x-full");
+                backdrop.classList.add("hidden");
+            }
+        }
+
+        function switchDrawerTab(tab) {
+            ["list", "osym", "docs"].forEach(t => {
+                document.getElementById(`drawer-panel-${t}`).classList.toggle("hidden", t !== tab);
+                const btn = document.getElementById(`dtab-${t}`);
+                if (t === tab) {
+                    btn.className = "px-3 py-2 rounded-t-xl text-xs font-bold bg-white text-[#1D4ED8] border-t border-x border-slate-200 cursor-pointer";
+                } else {
+                    btn.className = "px-3 py-2 rounded-t-xl text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer";
+                }
+            });
+            if (tab === "docs") renderDocsChecklist();
+        }
+
+        function addPreference(jobId) {
+            const p = getActiveProfile();
+            if ((p.preferences || []).length >= 30) {
+                showToast("En fazla 30 tercih ekleyebilirsiniz!", "warning");
+                return;
+            }
+            if (p.preferences.some(pr => pr.jobId === jobId)) {
+                showToast("Bu ilan zaten tercih listenizde mevcut.", "info");
+                return;
+            }
+            p.preferences.push({ jobId, note: "", isOsymCustom: false });
+            saveState();
+            renderProfileTabs();
+            renderJobs();
+            renderPreferences();
+            showToast(`İlan ${p.preferences.length}. sıradan tercih listenize eklendi.`, "success");
+        }
+
+        function addOsymKadroToPrefs(event) {
+            event.preventDefault();
+            const p = getActiveProfile();
+            if ((p.preferences || []).length >= 30) {
+                showToast("En fazla 30 tercih ekleyebilirsiniz!", "warning");
+                return;
+            }
+            const code = document.getElementById("osym-code").value.trim();
+            const city = document.getElementById("osym-city").value.trim();
+            const inst = document.getElementById("osym-inst").value.trim();
+            const title = document.getElementById("osym-title").value.trim();
+            const quals = document.getElementById("osym-quals").value.trim() || (p.qualCodes || []).join(", ");
+            const note = document.getElementById("osym-note").value.trim();
+
+            p.preferences.push({
+                jobId: "OSYM-" + code + "-" + Date.now(),
+                isOsymCustom: true,
+                osymCode: code,
+                institution: inst,
+                title: title,
+                city: city,
+                qualCodes: quals,
+                deadlineText: "24.12.2026 (ÖSYM AİS)",
+                url: "https://ais.osym.gov.tr/",
+                note: note
+            });
+
+            saveState();
+            event.target.reset();
+            renderProfileTabs();
+            renderPreferences();
+            switchDrawerTab("list");
+            showToast(`ÖSYM Kadro Kodu (${code}) tercih listenize eklendi!`, "success");
+        }
+
+        function removePreferenceByIndex(idx) {
+            const p = getActiveProfile();
+            p.preferences.splice(idx, 1);
+            saveState();
+            renderProfileTabs();
+            renderJobs();
+            renderPreferences();
+            showToast("Tercih listenizden çıkarıldı.", "info");
+        }
+
+        function removePreferenceByJobId(jobId) {
+            const p = getActiveProfile();
+            p.preferences = p.preferences.filter(pr => pr.jobId !== jobId);
+            saveState();
+            renderProfileTabs();
+            renderJobs();
+            renderPreferences();
+            showToast("İlan tercih listenizden çıkarıldı.", "info");
+        }
+
+        function movePreference(idx, dir) {
+            const p = getActiveProfile();
+            const target = idx + dir;
+            if (target < 0 || target >= p.preferences.length) return;
+            const tmp = p.preferences[idx];
+            p.preferences[idx] = p.preferences[target];
+            p.preferences[target] = tmp;
+            saveState();
+            renderPreferences();
+        }
+
+        function updatePrefNote(idx, val) {
+            const p = getActiveProfile();
+            if (p.preferences[idx]) {
+                p.preferences[idx].note = val;
+                saveState();
+            }
+        }
+
+        function clearPreferences() {
+            const p = getActiveProfile();
+            if (!p.preferences.length) return;
+            p.preferences = [];
+            saveState();
+            renderProfileTabs();
+            renderJobs();
+            renderPreferences();
+            showToast("Tercih listesi temizlendi.", "info");
+        }
+
+        function checkConflicts(resolvedPrefs) {
+            const groupCounts = {};
+            resolvedPrefs.forEach(item => {
+                if (item.groupCode) {
+                    if (!groupCounts[item.groupCode]) groupCounts[item.groupCode] = { name: item.groupName, items: [] };
+                    groupCounts[item.groupCode].items.push(item.title);
+                }
+            });
+            const conflicts = Object.values(groupCounts).filter(g => g.items.length > 1);
+            const box = document.getElementById("conflict-warning-box");
+            if (conflicts.length > 0) {
+                box.classList.remove("hidden");
+                box.innerHTML = conflicts.map(c => `
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-600 mt-0.5 text-sm"></i>
+                        <div>
+                            <div class="font-extrabold text-rose-900">ÇAKIŞMA UYARISI (Hatasız Tercih Kalkanı):</div>
+                            <p class="text-[11px] leading-snug mt-0.5"><strong>${escapeHTML(c.name)}</strong> kapsamında birden fazla pozisyon eklediniz (${c.items.map(escapeHTML).join(" + ")}). Resmi ilanda aynı kurumdan yalnızca <strong>1 pozisyon</strong> seçilebilir; birini listeden çıkarınız!</p>
+                        </div>
+                    </div>
+                `).join("");
+            } else {
+                box.classList.add("hidden");
+            }
+        }
+
+        function getResolvedPreferences() {
+            const p = getActiveProfile();
+            const allJobs = getAllJobs();
+            return (p.preferences || []).map(pref => {
+                if (pref.isOsymCustom) {
+                    return {
+                        ...pref,
+                        codeLabel: pref.osymCode,
+                        groupCode: null,
+                        groupName: null
+                    };
+                }
+                const job = allJobs.find(j => j.id === pref.jobId);
+                if (!job) return null;
+                return {
+                    ...pref,
+                    codeLabel: job.id,
+                    institution: job.institution,
+                    title: job.title,
+                    city: job.city,
+                    deadlineText: job.deadlineText,
+                    url: job.url,
+                    groupCode: job.groupCode,
+                    groupName: job.groupName
+                };
+            }).filter(Boolean);
+        }
+
+        function renderPreferences() {
+            const p = getActiveProfile();
+            const resolved = getResolvedPreferences();
+            const count = resolved.length;
+
+            document.getElementById("header-pref-count").textContent = `${count}/30`;
+            document.getElementById("dtab-count").textContent = count;
+            document.getElementById("stat-selected").textContent = `${count} / 30`;
+            document.getElementById("drawer-profile-title").textContent = `Tercih Listem — ${p.shortName}`;
+            document.getElementById("drawer-profile-sub").textContent = `${p.kpssType}: ${Number(p.kpssScore).toFixed(5)} • Başarı Sırası: ${p.kpssRank || '-'}`;
+
+            checkConflicts(resolved);
+
+            const container = document.getElementById("pref-list-container");
+            if (count === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 space-y-2">
+                        <i class="fa-solid fa-clipboard-list text-3xl text-slate-300"></i>
+                        <h4 class="text-sm font-bold text-slate-800">Tercih Listeniz Henüz Boş</h4>
+                        <p class="text-xs text-slate-500">Uygun ilanların yanındaki <strong>"Listeye Ekle"</strong> butonuna tıklayın veya <strong>"ÖSYM Kadro Ekle"</strong> sekmesinden 9 haneli kadro kodu girin.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = resolved.map((item, idx) => `
+                <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-2.5 min-w-0">
+                            <span class="w-6 h-6 rounded-lg bg-[#0F172A] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    ${item.isOsymCustom ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-mono font-bold text-[10px]">ÖSYM: ${escapeHTML(item.osymCode)}</span>` : ''}
+                                    <span class="text-[11px] font-bold text-[#1D4ED8] truncate">${escapeHTML(item.institution)}</span>
+                                </div>
+                                <h4 class="text-xs font-extrabold text-slate-900 leading-snug">${escapeHTML(item.title)}</h4>
+                                <div class="text-[10px] text-slate-500 mt-0.5">${escapeHTML(item.city)} • Son: ${escapeHTML(item.deadlineText)}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="movePreference(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"><i class="fa-solid fa-arrow-up text-[10px]"></i></button>
+                            <button onclick="movePreference(${idx}, 1)" ${idx === count - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 cursor-pointer"><i class="fa-solid fa-arrow-down text-[10px]"></i></button>
+                            <button onclick="removePreferenceByIndex(${idx})" class="p-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 cursor-pointer"><i class="fa-solid fa-trash-can text-[10px]"></i></button>
+                        </div>
+                    </div>
+                    <input type="text" value="${escapeHTML(item.note || '')}" oninput="updatePrefNote(${idx}, this.value)" placeholder="Kişisel not (Örn: Şırnak 2 kontenjan seçilecek, SGK dökümü hazır)" class="w-full rounded-lg border border-slate-200 bg-slate-50 focus:bg-white px-2.5 py-1.5 text-[11px] outline-none focus:border-[#1D4ED8]">
+                </div>
+            `).join("");
+        }
+
+        function renderDocsChecklist() {
+            const p = getActiveProfile();
+            if (!p.checkedDocs) p.checkedDocs = [];
+            const container = document.getElementById("docs-checklist-container");
+            const doneCount = p.checkedDocs.length;
+            document.getElementById("docs-progress-badge").textContent = `${doneCount}/${DEFAULT_DOC_CHECKLIST.length} Hazır`;
+
+            container.innerHTML = DEFAULT_DOC_CHECKLIST.map(doc => {
+                const checked = p.checkedDocs.includes(doc.id);
+                return `
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl border ${checked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-white border-slate-200'} cursor-pointer transition">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleDocCheck('${doc.id}')" class="mt-0.5 w-4 h-4 accent-[#059669] cursor-pointer">
+                        <span class="text-xs ${checked ? 'line-through text-slate-500 font-medium' : 'text-slate-800 font-semibold'}">${escapeHTML(doc.label)}</span>
+                    </label>
+                `;
+            }).join("");
+        }
+
+        function toggleDocCheck(docId) {
+            const p = getActiveProfile();
+            if (!p.checkedDocs) p.checkedDocs = [];
+            if (p.checkedDocs.includes(docId)) {
+                p.checkedDocs = p.checkedDocs.filter(x => x !== docId);
+            } else {
+                p.checkedDocs.push(docId);
+            }
+            saveState();
+            renderDocsChecklist();
+        }
+
+        // ============================================================================
+        // 10. DIŞA AKTARMA (PDF/YAZDIR, EXCEL CSV, WHATSAPP/METİN)
+        // ============================================================================
+        function printPreferenceList() {
+            const p = getActiveProfile();
+            const resolved = getResolvedPreferences();
+            if (!resolved.length) {
+                showToast("Yazdırmak için önce tercih listenize ilan eklemelisiniz.", "warning");
+                return;
+            }
+            const printArea = document.getElementById("print-area");
+            printArea.innerHTML = `
+                <div style="font-family: Inter, sans-serif; color: #0f172a;">
+                    <div style="border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px;">
+                        <h1 style="font-size: 18px; font-weight: 800; margin: 0;">RESMÎ KPSS TERCİH & BAŞVURU ÇİZELGESİ (2026)</h1>
+                        <p style="font-size: 11px; color: #334155; margin: 4px 0 0 0;">
+                            <strong>Aday:</strong> ${escapeHTML(p.shortName)} |
+                            <strong>Sınav Türü:</strong> ${p.kpssType} |
+                            <strong>KPSS Puanı:</strong> ${Number(p.kpssScore).toFixed(5)} |
+                            <strong>Başarı Sırası:</strong> ${escapeHTML(p.kpssRank || '-')} |
+                            <strong>Tarih:</strong> 16.12.2026
+                        </p>
+                    </div>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 11px; text-align: left;">
+                        <thead>
+                            <tr style="background: #f1f5f9; border-bottom: 2px solid #0f172a;">
+                                <th style="padding: 6px; width: 32px;">Sıra</th>
+                                <th style="padding: 6px;">Kadro / İlan Kodu</th>
+                                <th style="padding: 6px;">Kurum ve Unvan</th>
+                                <th style="padding: 6px;">Şehir</th>
+                                <th style="padding: 6px;">Son Başvuru</th>
+                                <th style="padding: 6px;">Notlar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${resolved.map((item, idx) => `
+                                <tr style="border-bottom: 1px solid #cbd5e1;">
+                                    <td style="padding: 6px; font-weight: 800; text-align: center;">${idx + 1}</td>
+                                    <td style="padding: 6px; font-family: monospace; font-weight: 700;">${escapeHTML(item.codeLabel)}</td>
+                                    <td style="padding: 6px;"><strong>${escapeHTML(item.institution)}</strong><br>${escapeHTML(item.title)}<br><span style="font-size: 9px; color: #1d4ed8;">${escapeHTML(item.url)}</span></td>
+                                    <td style="padding: 6px;">${escapeHTML(item.city)}</td>
+                                    <td style="padding: 6px;">${escapeHTML(item.deadlineText)}</td>
+                                    <td style="padding: 6px;">${escapeHTML(item.note || '-')}</td>
+                                </tr>
+                            `).join("")}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            window.print();
+        }
+
+        function exportToCSV() {
+            const p = getActiveProfile();
+            const resolved = getResolvedPreferences();
+            if (!resolved.length) {
+                showToast("İndirmek için önce tercih listenize ilan eklemelisiniz.", "warning");
+                return;
+            }
+            const headers = ["Tercih Sırası", "Aday", "KPSS Puanı", "Başarı Sırası", "Kadro/İlan Kodu", "Kurum Adı", "Unvan", "Şehir", "Son Başvuru", "Başvuru Linki", "Not"];
+            const rows = resolved.map((item, idx) => [
+                idx + 1,
+                `"${p.shortName}"`,
+                `"${Number(p.kpssScore).toFixed(5)}"`,
+                `"${p.kpssRank || ''}"`,
+                `"${item.codeLabel}"`,
+                `"${item.institution.replace(/"/g, '""')}"`,
+                `"${item.title.replace(/"/g, '""')}"`,
+                `"${item.city.replace(/"/g, '""')}"`,
+                `"${item.deadlineText}"`,
+                `"${item.url}"`,
+                `"${(item.note || '').replace(/"/g, '""')}"`
+            ].join(";"));
+
+            const csv = "\uFEFF" + [headers.join(";"), ...rows].join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `KPSS_Tercih_${p.shortName.replace(/\s+/g, '_')}_${p.kpssType}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Excel (.CSV) tercih çizelgesi indirildi!", "success");
+        }
+
+        function copyPreferencesToClipboard() {
+            const p = getActiveProfile();
+            const resolved = getResolvedPreferences();
+            if (!resolved.length) {
+                showToast("Kopyalamak için önce tercih listenize ilan eklemelisiniz.", "warning");
+                return;
+            }
+            const lines = [
+                `📋 *KPSS 2026 TERCİH & BAŞVURU LİSTEM*`,
+                `👤 Aday: ${p.shortName} (${p.kpssType}: ${Number(p.kpssScore).toFixed(5)} | Sıra: ${p.kpssRank || '-'})`,
+                `📅 Tarih: 16.12.2026`,
+                `----------------------------------`
+            ];
+            resolved.forEach((item, idx) => {
+                lines.push(`${idx + 1}. *${item.institution}* — ${item.title}`);
+                lines.push(`   📍 ${item.city} | ⏳ Son: ${item.deadlineText}`);
+                if (item.isOsymCustom) lines.push(`   🔢 ÖSYM Kadro Kodu: ${item.osymCode}`);
+                if (item.note) lines.push(`   📝 Not: ${item.note}`);
+                lines.push(`   🔗 ${item.url}`);
+            });
+
+            const ta = document.createElement("textarea");
+            ta.value = lines.join("\n");
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                showToast("WhatsApp / Metin formatında panoya kopyalandı!", "success");
+            } catch (e) {
+                showToast("Kopyalama sırasında hata oluştu.", "error");
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ============================================================================
+        // 11. CV ÖNİZLEME, CV YÜKLEME, YENİ PROFİL & YENİ İLAN MODALLARI
+        // ============================================================================
+        function openCVPreviewModal() {
+            const p = getActiveProfile();
+            document.getElementById("cv-modal-title").textContent = `${p.shortName} — Özgeçmiş (CV) Özeti`;
+            document.getElementById("cv-modal-sub").textContent = `${p.roleTitle || ''} • ${p.location || ''} • ${p.email || ''} • ${p.phone || ''}`;
+
+            document.getElementById("cv-modal-body").innerHTML = `
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-1.5">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Profesyonel Özet</div>
+                    <p class="text-slate-700 leading-relaxed">${escapeHTML(p.summary || 'Özet bilgisi bulunmuyor.')}</p>
+                </div>
+
+                <div>
+                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Eğitim Bilgileri</h4>
+                    <div class="bg-white rounded-xl border border-slate-200 p-3.5 space-y-1">
+                        <div class="font-bold text-slate-900">${escapeHTML(p.education)}</div>
+                        ${p.ongoingEducation ? `<div class="text-amber-800 font-semibold">${escapeHTML(p.ongoingEducation)}</div>` : ''}
+                    </div>
+                </div>
+
+                ${(p.experiences && p.experiences.length) ? `
+                <div>
+                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">İş Deneyimi</h4>
+                    <div class="space-y-2">
+                        ${p.experiences.map(ex => `
+                            <div class="bg-white rounded-xl border border-slate-200 p-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-extrabold text-slate-900">${escapeHTML(ex.role)} — <span class="text-[#1D4ED8]">${escapeHTML(ex.company)}</span></span>
+                                    <span class="text-[11px] font-semibold text-slate-500 shrink-0">${escapeHTML(ex.period)}</span>
+                                </div>
+                                <p class="text-slate-600 mt-1">${escapeHTML(ex.desc)}</p>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>` : ''}
+
+                ${(p.certificates && p.certificates.length) ? `
+                <div>
+                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Belgeler & Sertifikalar (${p.certificates.length} Adet)</h4>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${p.certificates.map(c => `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 text-[11px] font-medium">${escapeHTML(c)}</span>`).join("")}
+                    </div>
+                </div>` : ''}
+            `;
+
+            const modal = document.getElementById("cv-preview-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeCVPreviewModal() {
+            const modal = document.getElementById("cv-preview-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const p = getActiveProfile();
+            p.uploadedFileName = file.name;
+            saveState();
+            syncUI();
+            showToast(`"${file.name}" başarıyla profile bağlandı!`, "success");
+        }
+
+        function addCustomSkill() {
+            const input = document.getElementById("new-skill-input");
+            const val = input.value.trim();
+            if (!val) return;
+            const p = getActiveProfile();
+            if (!p.skills.includes(val)) {
+                p.skills.push(val);
+                saveState();
+                renderSkills();
+                renderJobs();
+                showToast(`"${val}" eklendi.`, "success");
+            }
+            input.value = "";
+        }
+
+        function removeSkill(idx) {
+            const p = getActiveProfile();
+            p.skills.splice(idx, 1);
+            saveState();
+            renderSkills();
+            renderJobs();
+        }
+
+        function renderSkills() {
+            const p = getActiveProfile();
+            document.getElementById("skill-count").textContent = `${(p.skills || []).length} etiket`;
+            document.getElementById("cert-count-badge").textContent = `${(p.certificates || []).length} Sertifika/Belge`;
+            document.getElementById("skills-container").innerHTML = (p.skills || []).map((s, idx) => `
+                <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700">
+                    <span>${escapeHTML(s)}</span>
+                    <button type="button" onclick="removeSkill(${idx})" class="text-slate-400 hover:text-rose-600 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                </span>
+            `).join("");
+        }
+
+        function handleProfileChange() {
+            const p = getActiveProfile();
+            p.kpssType = document.getElementById("kpss-type").value;
+            const val = parseFloat(document.getElementById("kpss-score").value);
+            if (!isNaN(val) && val >= 0 && val <= 100) p.kpssScore = val;
+            saveState();
+            renderProfileTabs();
+            renderScoreAnalysisBanner();
+            renderJobs();
+            renderPreferences();
+        }
+
+        function handleRankChange() {
+            const p = getActiveProfile();
+            p.kpssRank = document.getElementById("kpss-rank").value.trim();
+            saveState();
+            renderScoreAnalysisBanner();
+            renderJobs();
+        }
+
+        function openNewProfileModal() {
+            const m = document.getElementById("new-profile-modal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+        function closeNewProfileModal() {
+            const m = document.getElementById("new-profile-modal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+
+        function createCustomProfile(event) {
+            event.preventDefault();
+            const name = document.getElementById("np-name").value.trim();
+            const type = document.getElementById("np-type").value;
+            const score = parseFloat(document.getElementById("np-score").value) || 60;
+            const rank = document.getElementById("np-rank").value.trim() || "-";
+            const codes = document.getElementById("np-codes").value.split(",").map(s => s.trim()).filter(Boolean);
+
+            const newProf = {
+                id: "custom-" + Date.now(),
+                shortName: name,
+                roleTitle: "KPSS Adayı",
+                icon: "fa-user-graduate",
+                location: "Türkiye",
+                email: "",
+                phone: "",
+                kpssType: type,
+                kpssScore: score,
+                kpssRank: rank,
+                education: `${type} Mezuniyeti`,
+                ongoingEducation: "",
+                qualCodes: codes.length ? codes : ["3001"],
+                uploadedFileName: "",
+                summary: "Özel oluşturulan aday profili.",
+                experiences: [],
+                skills: codes,
+                certificates: [],
+                preferences: [],
+                checkedDocs: []
+            };
+            state.profiles.push(newProf);
+            state.activeProfileId = newProf.id;
+            saveState();
+            closeNewProfileModal();
+            event.target.reset();
+            syncUI();
+            showToast(`"${name}" profili oluşturuldu!`, "success");
+        }
+
+        function openAddJobModal() {
+            const m = document.getElementById("add-job-modal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+        function closeAddJobModal() {
+            const m = document.getElementById("add-job-modal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+
+        function submitCustomJob(event) {
+            event.preventDefault();
+            const inst = document.getElementById("aj-inst").value.trim();
+            const title = document.getElementById("aj-title").value.trim();
+            const kpss = document.getElementById("aj-kpss").value;
+            const score = parseFloat(document.getElementById("aj-score").value) || 0;
+            const city = document.getElementById("aj-city").value.trim();
+            const cat = document.getElementById("aj-cat").value;
+            const deadline = document.getElementById("aj-deadline").value;
+            const url = document.getElementById("aj-url").value.trim();
+
+            const kpssTypes = kpss === "BOTH" ? ["P93", "P94"] : [kpss];
+            const newJob = {
+                id: "MANUEL-" + Date.now(),
+                groupCode: null,
+                institution: inst,
+                title: title,
+                category: cat,
+                method: score > 0 ? "Mülakatsız" : "Mülakatlı",
+                methodDetail: "Kullanıcı Tarafından Eklenen Güncel İlan",
+                kpssTypes,
+                minScore: score,
+                scoreLabel: score > 0 ? `En Az ${score} KPSS` : "KPSS Şartsız / Baraj Yok",
+                city,
+                cityFilterKey: city,
+                quota: "Güncel Kontenjan",
+                startDate: TODAY_STR,
+                deadline,
+                deadlineText: deadline.split("-").reverse().join("."),
+                qualCodes: kpss === "P94" ? ["2001"] : ["3001"],
+                url,
+                eligibilityOverride: null,
+                conditions: "Kullanıcı tarafından eklenen güncel kamu ilanı.",
+                strategy: "Başvuru öncesi resmi ilan kılavuzundaki özel şartları teyit ediniz.",
+                keywords: []
+            };
+            state.customJobs.unshift(newJob);
+            saveState();
+            closeAddJobModal();
+            event.target.reset();
+            renderJobs();
+            showToast(`"${inst} - ${title}" ilanı eklendi!`, "success");
+        }
+
+        function resetAllData() {
+            localStorage.removeItem(STORAGE_KEY);
+            state = {
+                activeProfileId: "ersin-bulut",
+                profiles: JSON.parse(JSON.stringify(DEFAULT_PROFILES)),
+                customJobs: []
+            };
+            syncUI();
+            showToast("Tüm profiller ve tercih listeleri varsayılana sıfırlandı.", "info");
+        }
+
+        function syncUI() {
+            const p = getActiveProfile();
+            document.getElementById("sidebar-name").textContent = p.shortName;
+            document.getElementById("sidebar-location").innerHTML = `<i class="fa-solid fa-location-dot text-[#1D4ED8] mr-1"></i>${escapeHTML(p.location || 'Türkiye')}`;
+            document.getElementById("profile-type-pill").textContent = p.kpssType;
+            document.getElementById("kpss-type").value = p.kpssType;
+            document.getElementById("kpss-score").value = Number(p.kpssScore).toFixed(5);
+            document.getElementById("kpss-rank").value = p.kpssRank || "";
+            document.getElementById("sidebar-education").textContent = p.education || "";
+            document.getElementById("sidebar-qual-codes").innerHTML = (p.qualCodes || []).map(c =>
+                `<span class="px-2 py-0.5 rounded-md bg-blue-100 text-[#1D4ED8] text-[11px] font-extrabold">${escapeHTML(c)}</span>`
+            ).join("");
+            document.getElementById("uploaded-cv-label").textContent = p.uploadedFileName ? `Yüklü: ${p.uploadedFileName}` : "PDF, DOCX veya TXT seçin";
+
+            renderProfileTabs();
+            renderScoreAnalysisBanner();
+            renderSkills();
+            renderJobs();
+            renderPreferences();
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            loadState();
+            syncUI();
+        });
+    </script>
+</body>
+</html>
