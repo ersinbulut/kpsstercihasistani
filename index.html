@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İstanbul Bazlı Hatasız KPSS Tercih & Yerleşme Motoru (KPSS-2026/1 & Canlı KPSS-2026/2)</title>
+    <title>İstanbul Bazlı Hatasız KPSS-2026/2 Tercih & Yerleşme Motoru</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -12,14 +12,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- PDF.js CDN (Canlı KPSS-2026/2 Tablo-1 / Tablo-2 PDF Ayrıştırma) -->
+    <!-- PDF.js CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] }
-                }
+                extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } }
             }
         };
         if (window.pdfjsLib) {
@@ -47,64 +45,53 @@
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-700 selection:text-white">
+<body class="bg-[#f8fafc] text-slate-800 font-sans antialiased selection:bg-blue-700 selection:text-white">
 
     <!-- Toast Bildirim Konteyneri -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2 pointer-events-none max-w-sm"></div>
 
     <!-- ====================================================================== -->
-    <!-- ÜST DÖNEM & GERİ SAYIM ŞERİDİ (17 ARALIK 2026 — KPSS-2026/2 BAŞLADI)   -->
+    <!-- CANLI DÖNEM ŞERİDİ (17–24 ARALIK 2026 — KPSS-2026/2 RESMİ KILAVUZ)     -->
     <!-- ====================================================================== -->
-    <div class="bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 border-b border-amber-600/25">
+    <div class="bg-emerald-950 text-emerald-50 border-b border-emerald-800/70">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col lg:flex-row items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2 font-semibold">
-                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-950 text-amber-400 shrink-0">
-                    <i data-lucide="calendar-clock" class="w-3 h-3"></i>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-extrabold text-[11px]">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    CANLI: KPSS-2026/2 RESMİ KILAVUZU YÜKLÜ (17–24 ARALIK 2026)
                 </span>
-                <span>
-                    <strong class="font-extrabold">17 ARALIK 2026 — KPSS-2026/2 TERCİH DÖNEMİ (17–24 Aralık):</strong>
-                    Mevcut tablo KPSS-2026/1 resmi verileridir. Yeni kılavuz PDF'ini Sekme 3'e bırakarak anında İstanbul listenizi güncelleyebilirsiniz.
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-100 border border-white/15 font-semibold text-[11px]">
+                    Tablo-2: 656 • Tablo-1: 184 • Toplam 840 Resmi Kadro Tarandı
                 </span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <span id="countdown-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/15 border border-slate-950/20 font-mono font-extrabold text-[11px]">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/50 border border-emerald-500/30 font-mono font-extrabold text-[11px] text-amber-300">
                     <i data-lucide="clock" class="w-3.5 h-3.5"></i>
                     <span id="countdown-text">Hesaplanıyor...</span>
                 </span>
-                <button onclick="switchMainTab('pdf-live')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0f172a] hover:bg-slate-800 text-white font-bold text-[11px] transition cursor-pointer">
-                    <i data-lucide="file-up" class="w-3.5 h-3.5 text-emerald-400"></i>
-                    <span>KPSS-2026/2 PDF Yükle</span>
-                </button>
+                <a href="https://ais.osym.gov.tr/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] transition">
+                    <span>ais.osym.gov.tr</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
             </div>
         </div>
     </div>
 
     <!-- ====================================================================== -->
-    <!-- KURUMSAL HEADER (NAVY GRADIENT)                                        -->
+    <!-- KURUMSAL HEADER (#0f172a)                                              -->
     <!-- ====================================================================== -->
-    <header class="bg-gradient-to-r from-[#0f172a] via-[#172554] to-[#1e3a8a] text-white sticky top-0 z-40 border-b border-blue-900/60 shadow-lg">
+    <header class="bg-gradient-to-r from-[#0f172a] via-[#131f3a] to-[#1e3a8a] text-white sticky top-0 z-40 border-b border-slate-800 shadow-lg">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-blue-300 shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-emerald-400 shrink-0">
                     <i data-lucide="shield-check" class="w-5 h-5"></i>
                 </div>
                 <div class="min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <h1 class="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight truncate">İstanbul Bazlı Hatasız KPSS Tercih & Yerleşme Motoru</h1>
-                        <span id="dataset-badge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                            KPSS-2026/1 Resmi Veri
-                        </span>
-                    </div>
-                    <p class="text-[11px] text-blue-200/80 hidden sm:block truncate">ÖSYM Tablo-1 & Tablo-2 • %100 Nitelik Doğrulamalı • Canlı Puan Simülatörü & KPSS-2026/2 PDF Motoru</p>
+                    <h1 class="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight truncate">İstanbul Bazlı Hatasız KPSS-2026/2 Tercih & Yerleşme Motoru</h1>
+                    <p class="text-[11px] text-slate-300 hidden sm:block truncate">Resmi ÖSYM Tablo-1 (Ortaöğretim) & Tablo-2 (Ön Lisans) • Nitelik Kalkanı • 30 Tercihlik AİS Çizelgesi</p>
                 </div>
             </div>
-
             <div class="flex items-center gap-2 shrink-0">
-                <a href="https://ais.osym.gov.tr/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold transition">
-                    <i data-lucide="external-link" class="w-3.5 h-3.5 text-amber-300"></i>
-                    <span>ÖSYM AİS</span>
-                </a>
                 <button onclick="scrollToSidebarMobile()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow cursor-pointer">
                     <i data-lucide="list-checks" class="w-4 h-4"></i>
                     <span>Listem</span>
@@ -115,7 +102,7 @@
     </header>
 
     <!-- ====================================================================== -->
-    <!-- ANA 2 SÜTUNLU YERLEŞİM (SOL: MOTOR & SEKMELER | SAĞ: SABİT 30'LUK)     -->
+    <!-- ANA 2 SÜTUNLU YERLEŞİM                                                 -->
     <!-- ====================================================================== -->
     <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -123,21 +110,21 @@
             <!-- ==================== SOL ANA KOLON (8 KOLON) ==================== -->
             <div class="lg:col-span-8 space-y-5 min-w-0">
 
-                <!-- 1. ADAY PROFİL SEÇİCİ & CANLI PUAN SİMÜLATÖRÜ -->
+                <!-- 1. İKİ GERÇEK ADAY PROFİLİ (TEK TIKLA GEÇİŞ) -->
                 <section class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <!-- Ersin Bulut -->
                     <div id="card-prof-ersin" onclick="switchProfile('ersin')" class="rounded-2xl p-4 border-2 transition cursor-pointer bg-white">
                         <div class="flex items-start justify-between gap-2">
                             <div class="flex items-center gap-3 min-w-0">
-                                <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                                <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
                                     <i data-lucide="code-2" class="w-5 h-5"></i>
                                 </div>
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <h2 class="text-sm font-extrabold text-slate-900">Ersin Bulut</h2>
-                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 text-blue-800">Ön Lisans • P93</span>
+                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 text-blue-800">Ön Lisans • Tablo-2</span>
                                     </div>
-                                    <p class="text-[11px] text-slate-600 truncate">Bilgisayar Prog. (2020) • Mid-Level .NET Dev.</p>
+                                    <p class="text-[11px] text-slate-600 truncate">Bilgisayar Prog. (Arel) • 3+ yıl .NET Dev.</p>
                                 </div>
                             </div>
                             <span id="badge-cnt-ersin" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700 shrink-0">0/30</span>
@@ -145,7 +132,7 @@
                         <div class="mt-2.5 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
                             <span>P93: <strong id="lbl-score-ersin" class="text-slate-900 font-mono">59,51331</strong></span>
                             <span>Sıra: <strong class="text-slate-700">1.309.466</strong></span>
-                            <span>Kodlar: <strong class="text-emerald-700 font-mono">3249, 3001, 6225, 1101</strong></span>
+                            <span class="text-emerald-700 font-bold">15 Uygun (2 İST) • 5 Tuzak Bloke</span>
                         </div>
                     </div>
 
@@ -153,15 +140,15 @@
                     <div id="card-prof-ekrem" onclick="switchProfile('ekrem')" class="rounded-2xl p-4 border-2 transition cursor-pointer bg-white">
                         <div class="flex items-start justify-between gap-2">
                             <div class="flex items-center gap-3 min-w-0">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
                                     <i data-lucide="wrench" class="w-5 h-5"></i>
                                 </div>
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <h2 class="text-sm font-extrabold text-slate-900">Ekrem Bulut</h2>
-                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800">Ortaöğretim • P94</span>
+                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800">Ortaöğretim • Tablo-1</span>
                                     </div>
-                                    <p class="text-[11px] text-slate-600 truncate">Motorlu Araçlar Tek. (2010) • VW Mekanik / Şoför</p>
+                                    <p class="text-[11px] text-slate-600 truncate">Motorlu Araçlar (6039) • B Ehliyet (6506) + SRC2</p>
                                 </div>
                             </div>
                             <span id="badge-cnt-ekrem" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700 shrink-0">0/30</span>
@@ -169,103 +156,104 @@
                         <div class="mt-2.5 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
                             <span>P94: <strong id="lbl-score-ekrem" class="text-slate-900 font-mono">64,80794</strong></span>
                             <span>Sıra: <strong class="text-slate-700">1.589.742</strong></span>
-                            <span>Kodlar: <strong class="text-emerald-700 font-mono">2073, 2001, 6506, 1101</strong></span>
+                            <span class="text-emerald-700 font-bold">49 Uygun (2 İST) • 21 Teyitli 2061</span>
                         </div>
                     </div>
                 </section>
 
-                <!-- 2. AKTİF ADAY PUAN SİMÜLATÖRÜ + EKREM 2061 KİLİDİ -->
+                <!-- 2. ADAY ÖZETİ & CANLI PUAN SİMÜLATÖRÜ (SLIDER 50–100) -->
                 <section id="profile-controls-bar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3"></section>
 
-                <!-- 3. CORE FEATURE 1: İSTANBUL BAZLI OTOMATİK TERCİH OLUŞTURUCU (HERO PANEL) -->
-                <section class="bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#1e3a8a] text-white rounded-2xl p-5 shadow-md border border-blue-900/50 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-extrabold mb-1.5">
-                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                                <span>✅ 0 Nitelik Hatası • %100 Diploma/Belge Uyumlu • ÖSYM AİS'e Hazır</span>
-                            </div>
-                            <h2 class="text-base sm:text-lg font-extrabold tracking-tight">İstanbul Bazlı Otomatik Tercih Oluşturucu (Hatasız Motor)</h2>
-                            <p class="text-xs text-blue-200/90 mt-0.5">Bloke, eksik belgeli, tuzak kodlu (3248 vb.) ve teyitsiz 2061 kadrolarını kesinlikle dışarıda bırakır; en yüksek yerleşme olasılığına göre otomatik sıralar.</p>
+                <!-- 3. İSTANBUL BAZLI 3 OTOMATİK TERCİH MOTORU + ŞEFFAF GERÇEKLİK PANELİ -->
+                <section class="bg-gradient-to-br from-[#0f172a] via-[#172554] to-[#1e3a8a] text-white rounded-2xl p-5 shadow-md border border-slate-800 space-y-4">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-extrabold mb-1.5">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                            <span>KPSS-2026/2 Resmi Kılavuz • 0 Nitelik Hatası • Bloke/Tuzak/2061 ASLA Eklenmez</span>
                         </div>
+                        <h2 class="text-base sm:text-lg font-extrabold tracking-tight">İstanbul Bazlı Otomatik Tercih Oluşturucu (Tek Tıkla)</h2>
                     </div>
 
-                    <!-- 3 Tek Tıkla Strateji Butonu -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <button onclick="autoGeneratePreferences('istanbul')" class="flex flex-col items-start gap-1 p-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 border border-blue-400/40 text-left transition cursor-pointer shadow-sm">
                             <span class="text-xs sm:text-sm font-extrabold text-white">🎯 Sadece İstanbul (Hatasız)</span>
-                            <span class="text-[11px] text-blue-100 leading-snug">Yalnızca %100 uygun İstanbul kadrolarını en düşük taban puana göre sıralar.</span>
+                            <span id="desc-btn-ist" class="text-[11px] text-blue-100 leading-snug">Yalnızca İstanbul'daki kesin uygun KPSS-2026/2 kadrolarını yükler.</span>
                         </button>
                         <button onclick="autoGeneratePreferences('marmara')" class="flex flex-col items-start gap-1 p-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/40 text-left transition cursor-pointer shadow-sm">
-                            <span class="text-xs sm:text-sm font-extrabold text-white">🌉 İstanbul + Marmara Çevre (Önerilen)</span>
-                            <span class="text-[11px] text-emerald-50 leading-snug">Önce İstanbul, ardından Kocaeli, Yalova, Kırklareli gibi ulaşılabilir Marmara illeri.</span>
+                            <span class="text-xs sm:text-sm font-extrabold text-white">🌉 İstanbul + Marmara & Avantajlı</span>
+                            <span id="desc-btn-mar" class="text-[11px] text-emerald-50 leading-snug">İstanbul + uzmanlık / Marmara çevre avantajlı kadrolar (Önerilen).</span>
                         </button>
                         <button onclick="autoGeneratePreferences('max30')" class="flex flex-col items-start gap-1 p-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-left transition cursor-pointer">
                             <span class="text-xs sm:text-sm font-extrabold text-white">🚀 İstanbul Öncelikli 30'luk Maks. Şans</span>
-                            <span class="text-[11px] text-slate-200 leading-snug">İstanbul → Marmara → Tüm Türkiye en düşük tabanlı kadrolar (30 tercihe kadar).</span>
+                            <span id="desc-btn-max" class="text-[11px] text-slate-200 leading-snug">İstanbul → Uzmanlık/Marmara → En yüksek kontenjanlı kadrolar.</span>
                         </button>
                     </div>
 
-                    <!-- ŞEFFAF GERÇEKÇİ YERLEŞME & TABAN PUAN ANALİZİ BANNERI -->
+                    <!-- Şeffaf Gerçeklik Paneli -->
                     <div id="reality-check-banner" class="rounded-xl p-3.5 text-xs leading-relaxed border"></div>
                 </section>
 
-                <!-- 4. ANA 4 SEKME NAVİGASYONU -->
+                <!-- 4. ANA 4 SEKME -->
                 <nav class="bg-white rounded-2xl border border-slate-200 p-1.5 shadow-2xs grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                    <button onclick="switchMainTab('osym-list')" id="tab-btn-osym-list" class="px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer text-center">
-                        1. İstanbul & ÖSYM Kadroları
-                    </button>
-                    <button onclick="switchMainTab('ist-channels')" id="tab-btn-ist-channels" class="px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer text-center">
-                        2. İstanbul Gerçekçi Kanallar
-                    </button>
-                    <button onclick="switchMainTab('pdf-live')" id="tab-btn-pdf-live" class="px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer text-center">
-                        3. Canlı KPSS-2026/2 PDF
-                    </button>
-                    <button onclick="switchMainTab('qual-dict')" id="tab-btn-qual-dict" class="px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer text-center">
-                        4. Nitelik Sözlüğü & Kalkan
-                    </button>
+                    <button onclick="switchMainTab('osym-list')" id="tab-btn-osym-list" class="px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer text-center">1. KPSS-2026/2 Kadrolar</button>
+                    <button onclick="switchMainTab('ist-channels')" id="tab-btn-ist-channels" class="px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer text-center">2. İstanbul Kanalları & e-Devlet</button>
+                    <button onclick="switchMainTab('pdf-live')" id="tab-btn-pdf-live" class="px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer text-center">3. Canlı PDF.js Ayrıştırıcı</button>
+                    <button onclick="switchMainTab('qual-dict')" id="tab-btn-qual-dict" class="px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer text-center">4. Nitelik & Özel Koşullar</button>
                 </nav>
 
-                <!-- ============================================================== -->
-                <!-- SEKME 1: İSTANBUL & ÖSYM KADROLARI (HATASIZ FİLTRE)            -->
-                <!-- ============================================================== -->
+                <!-- ==================== SEKME 1: KPSS-2026/2 RESMİ KADROLAR ==================== -->
                 <section id="view-osym-list" class="space-y-4">
                     <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3">
-                        <!-- Bölge & Durum Hapları -->
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="setRegionFilter('all')" id="rf-all" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">📍 Tümü (İstanbul Öncelikli)</button>
-                            <button onclick="setRegionFilter('istanbul')" id="rf-istanbul" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🏙️ Sadece İstanbul</button>
-                            <button onclick="setRegionFilter('marmara')" id="rf-marmara" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🌉 İstanbul + Marmara</button>
-                            <button onclick="setRegionFilter('diger')" id="rf-diger" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🇹🇷 Diğer İller</button>
-                            <button onclick="setRegionFilter('blocked')" id="rf-blocked" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🛡️ Bloke / Tuzak Kadrolar</button>
+                        <!-- Hızlı Filtre Hapları -->
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button onclick="setQuickFilter('all')" id="qf-all" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">Tümü</button>
+                            <button onclick="setQuickFilter('istanbul')" id="qf-istanbul" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🏙️ İstanbul</button>
+                            <button onclick="setQuickFilter('marmara')" id="qf-marmara" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">🌉 Marmara</button>
+                            <button onclick="setQuickFilter('uzmanlik')" id="qf-uzmanlik" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">⭐ Uzmanlık</button>
+                            <button onclick="setQuickFilter('memur')" id="qf-memur" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">Memur (657)</button>
+                            <button onclick="setQuickFilter('kit')" id="qf-kit" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">KİT</button>
+                            <button onclick="setQuickFilter('sozlesmeli')" id="qf-sozlesmeli" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">Sözleşmeli</button>
                         </div>
 
-                        <!-- Arama Kutusu -->
+                        <!-- Anahtarlar (Toggles) -->
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 border-t border-slate-100 text-xs">
+                            <label class="inline-flex items-center gap-2 cursor-pointer select-none font-semibold text-slate-700">
+                                <input type="checkbox" id="tgl-only-eligible" checked onchange="toggleFilterFlags()" class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                                <span>Sadece Kesin Uygunlar</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer select-none font-semibold text-rose-700">
+                                <input type="checkbox" id="tgl-show-blocked" onchange="toggleFilterFlags()" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                                <span>Bloke & Tuzakları Göster</span>
+                            </label>
+                            <label id="wrap-tgl-2061" class="hidden inline-flex items-center gap-2 cursor-pointer select-none font-bold text-amber-800 bg-amber-50 border border-amber-300 px-2.5 py-1 rounded-lg">
+                                <input type="checkbox" id="tgl-show-2061" onchange="toggle2061Mode()" class="w-4 h-4 accent-amber-600 cursor-pointer">
+                                <span>⚠ 2061 Makine Teyit Modu (21 Kadro)</span>
+                            </label>
+                        </div>
+
+                        <!-- Arama -->
                         <div class="relative">
                             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                            <input type="text" id="osym-search" oninput="renderOsymList()" placeholder="ÖSYM Kodu, Kurum, İlçe veya Nitelik Kodu ara..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-blue-600 text-xs outline-none">
+                            <input type="text" id="osym-search" oninput="renderOsymList()" placeholder="ÖSYM Kodu (2020... / 1020...), SBB No, Kurum, İl, İlçe veya Nitelik Kodu ara..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-blue-600 text-xs outline-none">
                         </div>
+                        <div id="osym-count-bar" class="text-[11px] font-semibold text-slate-500"></div>
                     </div>
 
-                    <!-- Kadro Kartları -->
                     <div id="osym-cards-container" class="space-y-3"></div>
                 </section>
 
-                <!-- ============================================================== -->
-                <!-- SEKME 2: İSTANBUL GERÇEKÇİ YERLEŞME KANALLARI (PUAN + CV)      -->
-                <!-- ============================================================== -->
+                <!-- ==================== SEKME 2: İSTANBUL KANALLARI & e-DEVLET ==================== -->
                 <section id="view-ist-channels" class="hidden space-y-5">
-                    <div id="ist-channels-content" class="space-y-4"></div>
+                    <div id="ist-channels-content" class="space-y-3.5"></div>
 
-                    <!-- e-Devlet Belge Kontrol Listesi -->
                     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <div>
                                 <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                                     <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-600"></i>
-                                    Başvuru Hazırlık & e-Devlet Belge Kontrol Listesi
+                                    e-Devlet Başvuru & Tercih Kontrol Listesi
                                 </h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">İşaretlediğiniz belgeler tarayıcınızda otomatik kaydedilir.</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">İşaretlediğiniz maddeler tarayıcınızda otomatik kaydedilir.</p>
                             </div>
                             <span id="checklist-progress" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold">0/0</span>
                         </div>
@@ -273,98 +261,86 @@
                     </div>
                 </section>
 
-                <!-- ============================================================== -->
-                <!-- SEKME 3: CANLI KPSS-2026/2 PDF YÜKLE & OTOMATİK İSTANBUL       -->
-                <!-- ============================================================== -->
+                <!-- ==================== SEKME 3: CANLI PDF.JS AYRIŞTIRICI ==================== -->
                 <section id="view-pdf-live" class="hidden space-y-4">
-                    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                            <div>
-                                <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                                    <i data-lucide="file-up" class="w-5 h-5 text-blue-600"></i>
-                                    Canlı KPSS-2026/2 Tablo-1 / Tablo-2 PDF Ayrıştırıcı
-                                </h2>
-                                <p class="text-xs text-slate-600 mt-1">17 Aralık 2026'da yayımlanan ÖSYM KPSS-2026/2 PDF dosyasını aşağıya sürükleyip bırakın. Sistem 9 haneli kadro kodlarını, şehirleri ve 4 haneli nitelikleri çıkarıp aktif adaya %100 uygun İstanbul kadrolarını anında ayırır.</p>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                <button onclick="runSimulationTest2026_2()" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold cursor-pointer">
-                                    🧪 Örnek KPSS-2026/2 Simülasyon Testi
-                                </button>
-                                <button id="btn-restore-2026-1" onclick="restoreDefault2026_1()" class="hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
-                                    KPSS-2026/1'e Dön
-                                </button>
-                            </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
                         </div>
+                        <div class="text-xs text-emerald-950 space-y-1">
+                            <div class="font-extrabold text-sm">KPSS-2026/2 Resmi Kılavuzu Sisteme Zaten Yerleşik Yüklüdür!</div>
+                            <p>ÖSYM KPSS-2026/2 Tablo-1 (184 kadro) ve Tablo-2 (656 kadro) toplam 840 resmi kadro satır satır taranmış ve Ersin Bulut (43 ilgili kayıt) ile Ekrem Bulut (83 ilgili kayıt) için %100 eksiksiz olarak Sekme 1'e entegre edilmiştir. Aşağıdaki araç sonraki dönemler (KPSS-2027/1 vb.) veya ek kılavuz PDF'leri içindir.</p>
+                        </div>
+                    </div>
 
-                        <!-- PDF.js Sürükle Bırak Alanı -->
-                        <div id="pdf-dropzone" onclick="document.getElementById('pdf-file-input').click()" class="border-2 border-dashed border-blue-300 hover:border-blue-600 bg-blue-50/40 hover:bg-blue-50 rounded-2xl p-7 text-center cursor-pointer transition">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <h2 class="text-sm font-extrabold text-slate-900">Ek / Sonraki Dönem ÖSYM PDF Ayrıştırıcı (PDF.js)</h2>
+                            <button id="btn-restore-official" onclick="restoreOfficialDataset()" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+                                Yerleşik KPSS-2026/2'ye Dön
+                            </button>
+                        </div>
+                        <div onclick="document.getElementById('pdf-file-input').click()" class="border-2 border-dashed border-blue-300 hover:border-blue-600 bg-blue-50/40 hover:bg-blue-50 rounded-2xl p-7 text-center cursor-pointer transition">
                             <input type="file" id="pdf-file-input" accept=".pdf" class="hidden" onchange="handlePdfFileUpload(event)">
-                            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mx-auto mb-3">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mx-auto mb-2.5">
                                 <i data-lucide="upload-cloud" class="w-6 h-6"></i>
                             </div>
-                            <p class="text-sm font-extrabold text-slate-900">ÖSYM KPSS-2026/2 Tablo-1 veya Tablo-2 PDF Dosyasını Seçin / Sürükleyin</p>
-                            <p class="text-xs text-slate-500 mt-1">PDF.js ile tamamen tarayıcınızda işlenir; verileriniz cihazınızdan çıkmaz.</p>
+                            <p class="text-sm font-extrabold text-slate-900">ÖSYM Tablo-1 veya Tablo-2 PDF Dosyası Seçin / Sürükleyin</p>
+                            <p class="text-xs text-slate-500 mt-1">PDF.js ile tarayıcınızda anında 9 haneli kadro kodları ve nitelikler ayrıştırılır.</p>
                         </div>
-
-                        <!-- Analiz Sonuç Kutusu -->
-                        <div id="pdf-result-box" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-3">
-                            <div id="pdf-result-summary" class="text-xs font-bold text-emerald-950"></div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button onclick="applyParsed2026_2ToIstanbul()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold cursor-pointer shadow-sm">
-                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                    <span>KPSS-2026/2 İstanbul Listemi Otomatik Oluştur</span>
-                                </button>
-                                <button onclick="switchMainTab('osym-list')" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer">
-                                    Sekme 1'de Tümünü İncele
-                                </button>
-                            </div>
-                        </div>
+                        <div id="pdf-result-box" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs font-bold text-emerald-900"></div>
                     </div>
                 </section>
 
-                <!-- ============================================================== -->
-                <!-- SEKME 4: RESMİ NİTELİK KODLARI SÖZLÜĞÜ & HATA KALKANI          -->
-                <!-- ============================================================== -->
+                <!-- ==================== SEKME 4: RESMİ NİTELİK & ÖZEL KOŞULLAR SÖZLÜĞÜ ==================== -->
                 <section id="view-qual-dict" class="hidden space-y-4">
                     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <h2 class="text-base font-extrabold text-slate-900">Resmi ÖSYM Nitelik Kodları Sözlüğü & Çift Aday Uyumluluk Matrisi</h2>
-                                <p class="text-xs text-slate-500 mt-0.5">Her kodun resmi tanımını ve Ersin Bulut ile Ekrem Bulut için geçerlilik durumunu yan yana görün.</p>
-                            </div>
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-900">KPSS-2026/2 Resmi Nitelik & Özel Koşullar Sözlüğü</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Aktif adayda mevcut olan nitelikler yeşil <strong>SAHİP</strong>, eksik olanlar kırmızı <strong>YOK</strong> etiketiyle işaretlenir.</p>
                         </div>
                         <div class="relative">
                             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                            <input type="text" id="dict-search" oninput="renderQualDictionary()" placeholder="Kod (örn: 2073, 3249, 3248, 6506) veya anahtar kelime ara..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs outline-none focus:border-blue-600">
+                            <input type="text" id="dict-search" oninput="renderQualDictionary()" placeholder="Kod (örn: 3249, 3248, 2073, 2061, 6506, 7364) veya açıklama ara..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs outline-none focus:border-blue-600">
                         </div>
-                        <div id="dict-table-container" class="space-y-2 max-h-[540px] overflow-y-auto pr-1"></div>
+                        <div id="dict-table-container" class="space-y-2 max-h-[560px] overflow-y-auto pr-1"></div>
                     </div>
                 </section>
             </div>
 
-            <!-- ==================== SAĞ SABİT PANEL (4 KOLON) ==================== -->
+            <!-- ==================== SAĞ SABİT PANEL (4 KOLON): 30'LUK ÇİZELGE ==================== -->
             <aside id="sticky-pref-sidebar" class="lg:col-span-4 lg:sticky lg:top-[88px] bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden flex flex-col max-h-[calc(100vh-105px)]">
                 <!-- Üst Başlık -->
-                <div class="bg-[#0f172a] text-white px-4 py-3.5 shrink-0">
+                <div class="bg-[#0f172a] text-white px-4 py-3.5 shrink-0 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2 min-w-0">
-                            <i data-lucide="list-ordered" class="w-4 h-4 text-blue-400 shrink-0"></i>
-                            <h2 id="sidebar-title" class="text-sm font-extrabold truncate">HATASIZ 30'LUK TERCİH ÇİZELGESİ</h2>
+                            <i data-lucide="list-ordered" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <h2 class="text-sm font-extrabold truncate">ÖSYM AİS 30'LUK ÇİZELGE</h2>
                         </div>
                         <span id="sidebar-slot-badge" class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-xs font-extrabold shrink-0">0 / 30</span>
                     </div>
-                    <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
                         <span id="stat-ist" class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-200 border border-blue-400/30 font-bold">İstanbul: 0</span>
-                        <span id="stat-mar" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-bold">Marmara: 0</span>
-                        <span id="stat-dig" class="px-2 py-0.5 rounded bg-slate-700 text-slate-200 font-bold">Diğer: 0</span>
-                        <span id="stat-shield" class="ml-auto inline-flex items-center gap-1 text-emerald-400 font-extrabold">
+                        <span id="stat-uzm" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-bold">Uzmanlık: 0</span>
+                        <span class="ml-auto inline-flex items-center gap-1 text-emerald-400 font-extrabold">
                             <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> 0 Hata
                         </span>
                     </div>
                 </div>
 
+                <!-- Manuel 9 Haneli ÖSYM Kodu Ekle + Akıllı Sırala -->
+                <div class="p-2.5 bg-slate-100 border-b border-slate-200 shrink-0 space-y-2">
+                    <div class="flex gap-1.5">
+                        <input type="text" id="manual-code-input" maxlength="9" placeholder="9 haneli ÖSYM kodu ekle..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-mono text-xs outline-none focus:border-blue-600">
+                        <button onclick="addManualCode()" class="px-3 py-1.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Ekle</button>
+                    </div>
+                    <button onclick="smartSortPreferences()" class="w-full py-1.5 rounded-lg bg-white hover:bg-blue-50 text-blue-800 border border-blue-200 text-[11px] font-extrabold transition cursor-pointer">
+                        ⚡ Akıllı Sırala (İstanbul → Uzmanlık → Yüksek Kontenjan)
+                    </button>
+                </div>
+
                 <!-- Tercih Listesi -->
-                <div id="sidebar-pref-list" class="flex-1 overflow-y-auto p-3 space-y-2 bg-slate-50/70 min-h-[240px]"></div>
+                <div id="sidebar-pref-list" class="flex-1 overflow-y-auto p-3 space-y-2 bg-slate-50/70 min-h-[220px]"></div>
 
                 <!-- Dışa Aktarma Butonları -->
                 <div class="p-3.5 bg-white border-t border-slate-200 shrink-0 space-y-2">
@@ -373,17 +349,17 @@
                         <span>📋 ÖSYM AİS'e Hazır Kopyala (9 Haneli Kodlar)</span>
                     </button>
                     <div class="grid grid-cols-2 gap-1.5">
-                        <button onclick="copyDetailedSummary()" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold transition cursor-pointer">
-                            <span>💬 Detaylı Özet</span>
+                        <button onclick="copyWhatsAppSummary()" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold transition cursor-pointer">
+                            <span>💬 WhatsApp / Metin</span>
                         </button>
                         <button onclick="exportPreferencesCSV()" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition cursor-pointer">
                             <span>📊 Excel (.CSV)</span>
                         </button>
                         <button onclick="printPreferencesA4()" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-[11px] font-bold transition cursor-pointer">
-                            <span>🖨️ A4 Yazdır/PDF</span>
+                            <span>🖨️ A4 Yazdır / PDF</span>
                         </button>
                         <button onclick="clearPreferences()" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold transition cursor-pointer">
-                            <span>🗑️ Temizle</span>
+                            <span>🗑️ Listeyi Temizle</span>
                         </button>
                     </div>
                 </div>
@@ -392,7 +368,7 @@
     </main>
 
     <!-- NİTELİK KODU AÇIKLAMA MODALI -->
-    <div id="code-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div id="code-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4" onclick="if(event.target===this) closeCodeModal()">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
             <div class="bg-[#0f172a] text-white px-5 py-3.5 flex items-center justify-between">
                 <h3 id="code-modal-title" class="text-sm font-extrabold font-mono">Nitelik Kodu</h3>
@@ -407,51 +383,63 @@
 
     <script>
         // ============================================================================
-        // 1. RESMİ ÖSYM NİTELİK KODLARI SÖZLÜĞÜ (ERSİN & EKREM UYUMLULUK MATRİSİ)
+        // 1. KPSS-2026/2 RESMİ NİTELİK & ÖZEL KOŞULLAR SÖZLÜĞÜ
         // ============================================================================
         const QUAL_DICT = {
-            "1101": { cat: "Cinsiyet", text: "Cinsiyeti Erkek olmak.", ersin: "ok", ekrem: "ok" },
-            "1103": { cat: "Cinsiyet", text: "Cinsiyeti Kadın olmak.", ersin: "no", ekrem: "no" },
-            "2001": { cat: "Ortaöğretim", text: "Ortaöğretim Kurumlarının herhangi bir alanından mezun olmak.", ersin: "na", ekrem: "ok" },
-            "2049": { cat: "Ortaöğretim", text: "İmam Hatip Alanı ve Dallarından mezun olmak (Motorlu Araçlar DEĞİLDİR!).", ersin: "na", ekrem: "no" },
-            "2051": { cat: "Ortaöğretim", text: "İnşaat Teknolojisi Alanı ve Dallarından mezun olmak (Motorlu Araçlar DEĞİLDİR!).", ersin: "na", ekrem: "no" },
-            "2053": { cat: "Ortaöğretim", text: "Kimya Teknolojisi Alanı ve Dallarından mezun olmak (Motorlu Araçlar DEĞİLDİR!).", ersin: "na", ekrem: "no" },
-            "2061": { cat: "Ortaöğretim", text: "Makine Teknolojisi (6033) veya Makine ve Tasarım Teknolojisi (6329) Alanı mezunu olmak.", ersin: "na", ekrem: "cond" },
-            "2073": { cat: "Ortaöğretim", text: "Motorlu Araçlar Teknolojisi Alanı ve Dallarından (Alan Kodu: 6039) mezun olmak.", ersin: "na", ekrem: "ok" },
-            "3001": { cat: "Ön Lisans", text: "Herhangi bir önlisans programından mezun olmak.", ersin: "ok", ekrem: "na" },
-            "3222": { cat: "Ön Lisans", text: "Aşçılık, Hazır Yemek ve Aşçılık, Mutfak Yönetimi önlisans mezunu olmak (MEB Aşçı Çırağı sertifikası 3222 yerine GEÇMEZ!).", ersin: "no", ekrem: "na" },
-            "3246": { cat: "Ön Lisans", text: "İnternet ve Ağ Teknolojileri önlisans mezunu olmak.", ersin: "no", ekrem: "na" },
-            "3247": { cat: "Ön Lisans", text: "Bilgi Güvenliği / Siber Güvenlik Teknolojisi önlisans mezunu olmak.", ersin: "no", ekrem: "na" },
-            "3248": { cat: "Ön Lisans", text: "TUZAK KOD: Bilgisayar Teknolojisi, Bilgisayar Donanımı, Bilişim Sistemleri (3249 Bilgisayar Programcılığı'nı KAPSAMAZ!).", ersin: "trap", ekrem: "na" },
-            "3249": { cat: "Ön Lisans", text: "Bilgisayar Programcılığı, Bilgisayar Programlama, Web Teknolojileri ve Programlama önlisans mezunu olmak.", ersin: "ok", ekrem: "na" },
-            "3252": { cat: "Ön Lisans", text: "Siber Güvenlik Analistliği ve Operatörlüğü önlisans mezunu olmak.", ersin: "no", ekrem: "na" },
-            "3206": { cat: "Ön Lisans", text: "Raylı Sistemler Elektrik-Elektronik Teknolojisi önlisans mezunu olmak.", ersin: "no", ekrem: "na" },
-            "3293": { cat: "Ön Lisans", text: "Elektronik / Elektrik-Elektronik Teknolojisi önlisans mezunu olmak.", ersin: "no", ekrem: "na" },
-            "3297": { cat: "Ön Lisans", text: "Elektronik Haberleşme / Telekomünikasyon önlisans mezunu olmak.", ersin: "no", ekrem: "na" },
-            "6225": { cat: "Sertifika", text: "MEB onaylı Bilgisayar İşletmeni Sertifikası veya okulda bilgisayar dersi gördüğünü belgelemek.", ersin: "ok", ekrem: "ok" },
-            "6251": { cat: "Sertifika", text: "MEB onaylı Doğalgaz Kalorifer Ateşçiliği Sertifikasına sahip olmak.", ersin: "no", ekrem: "no" },
-            "6262": { cat: "Özel Şart", text: "Destek Personeli (Temizlik / Hizmetli) görevini yapmaya engel sağlık sorunu bulunmamak.", ersin: "ok", ekrem: "ok" },
-            "6297": { cat: "Sertifika", text: "Katı ve Sıvı Yakıtlı Kalorifer Ateşçisi Belgesine sahip olmak.", ersin: "no", ekrem: "no" },
-            "6506": { cat: "Ehliyet", text: "B Sınıfı Sürücü Belgesine sahip olmak.", ersin: "na", ekrem: "ok" },
-            "6511": { cat: "Ehliyet", text: "CE Sınıfı (Tır/Çekici) Sürücü Belgesine sahip olmak.", ersin: "no", ekrem: "no" },
-            "6512": { cat: "Ehliyet", text: "D1 Sınıfı (Minibüs) Sürücü Belgesine sahip olmak.", ersin: "no", ekrem: "no" },
-            "6514": { cat: "Ehliyet", text: "D Sınıfı (Otobüs) Sürücü Belgesine sahip olmak.", ersin: "no", ekrem: "no" },
-            "6551": { cat: "Belge", text: "5188 Sayılı Kanun gereği geçerli Özel Güvenlik Görevlisi (ÖGG) Kimlik Kartına sahip olmak.", ersin: "no", ekrem: "no" },
-            "7247": { cat: "Çalışma", text: "Yeraltı / maden çalışma şartlarına elverişli olmak.", ersin: "cond", ekrem: "cond" },
-            "7248": { cat: "Çalışma", text: "Vardiyalı ve nöbet usulü çalışmaya engel durumu bulunmamak.", ersin: "ok", ekrem: "ok" },
-            "7257": { cat: "Çalışma", text: "Seyahate ve arazide çalışmaya elverişli olmak.", ersin: "ok", ekrem: "ok" },
-            "7300": { cat: "Çalışma", text: "Bu kadro/pozisyonda vardiya sistemi uygulanmaktadır.", ersin: "ok", ekrem: "ok" },
-            "7302": { cat: "Şoför", text: "Şoför kadrosu özel şartları (ehliyet süresi ve sağlık şartı).", ersin: "no", ekrem: "ok" },
-            "7303": { cat: "ÖGG", text: "Özel Güvenlik Görevlisi (Silahsız/Silahlı) boy/kilo ve kimlik şartı.", ersin: "no", ekrem: "no" },
-            "7304": { cat: "ÖGG", text: "Özel Güvenlik Görevlisi (Silahlı) 5188 sayılı kanun özel şartları.", ersin: "no", ekrem: "no" },
-            "7324": { cat: "Kurum", text: "TMO (Toprak Mahsulleri Ofisi) özel çalışma şartları.", ersin: "ok", ekrem: "ok" },
-            "7325": { cat: "Kurum", text: "GİB (Gelir İdaresi Başkanlığı) özel başvuru şartları.", ersin: "ok", ekrem: "ok" },
-            "7326": { cat: "Kurum", text: "Hazine ve Maliye Bakanlığı özel başvuru şartları.", ersin: "ok", ekrem: "ok" },
-            "7327": { cat: "TCDD", text: "TCDD Demiryolu Emniyet Kritik Görevler Sağlık Kurulu Raporu ve Psikoteknik şartı.", ersin: "cond", ekrem: "cond" },
-            "7328": { cat: "TCDD", text: "TCDD Hat Bakım Onarım Memuru özel şartları (renk körlüğü olmamak, sahada çalışabilmek).", ersin: "cond", ekrem: "cond" },
-            "7347": { cat: "Özel", text: "Destek personeli teknik/kalorifer özel çalışma şartları.", ersin: "no", ekrem: "no" },
-            "7348": { cat: "Özel", text: "Sözleşmeli Destek Personeli görev tanımı şartlarını kabul etmek.", ersin: "ok", ekrem: "ok" },
-            "7368": { cat: "TCDD", text: "TCDD Taşımacılık A.Ş. sağlık ve psikoteknik özel şartları.", ersin: "cond", ekrem: "cond" }
+            // Öğrenim — Ön Lisans
+            "3001": { cat: "Ön Lisans", text: "Herhangi bir önlisans programından mezun olmak." },
+            "3246": { cat: "Ön Lisans", text: "İnternet ve Ağ Teknolojileri, Multimedya ve Network Teknolojisi önlisans programından mezun olmak." },
+            "3247": { cat: "Ön Lisans", text: "Bilgi Güvenliği Teknolojisi, Bilişim Güvenliği Teknolojisi, Siber Güvenlik önlisans programından mezun olmak." },
+            "3248": { cat: "Ön Lisans", text: "Bilgisayar ve Enformasyon Sistemleri, Bilişim Sistemleri ve Teknolojileri, Bilgisayar Teknolojisi, Bilgisayar Donanımı, Bulut Bilişim Operatörlüğü (3249 Bilgisayar Programcılığı'nı KAPSAMAZ!)." },
+            "3249": { cat: "Ön Lisans", text: "Bilgisayar Programcılığı, Bilgisayar Programlama, Bilgisayar Teknolojisi ve Programlama, Web Teknolojileri ve Programlama önlisans programından mezun olmak." },
+            "3252": { cat: "Ön Lisans", text: "Siber Güvenlik Analistliği ve Operatörlüğü önlisans programından mezun olmak." },
+            "3253": { cat: "Ön Lisans", text: "Bilgi İşlem, Bilgisayar Operatörlüğü, Bilgisayar Operatörlüğü ve Teknikerliği, Kurumsal Bilişim Uzmanlığı önlisans programından mezun olmak." },
+            "3254": { cat: "Ön Lisans", text: "Bilgi Yönetimi, Bilişim-Yönetim önlisans programından mezun olmak." },
+            "3514": { cat: "Ön Lisans", text: "Web Tasarımı ve Kodlama önlisans programından mezun olmak." },
+            "3515": { cat: "Ön Lisans", text: "Yapay Zeka Destekli Kodlama önlisans programından mezun olmak." },
+            "3534": { cat: "Ön Lisans", text: "Robotik ve Yapay Zekâ veya Yapay Zekâ Operatörlüğü önlisans programından mezun olmak." },
+            // Öğrenim — Ortaöğretim
+            "2001": { cat: "Ortaöğretim", text: "Ortaöğretim Kurumlarının herhangi bir alanından mezun olmak." },
+            "2011": { cat: "Ortaöğretim", text: "Bilişim Teknolojileri Alanı ve Dallarından (6006) mezun olmak." },
+            "2023": { cat: "Ortaöğretim", text: "Elektrik-Elektronik Teknolojisi Alanı ve Dalları veya Endüstriyel Otomasyon ilgili dallarından mezun olmak." },
+            "2027": { cat: "Ortaöğretim", text: "Endüstriyel Otomasyon Teknolojileri Alanı ve Dallarından mezun olmak." },
+            "2051": { cat: "Ortaöğretim", text: "İnşaat Teknolojisi Alanı ve Dalları veya Ahşap Yapı (Doğramacılık) Dalından mezun olmak." },
+            "2061": { cat: "Ortaöğretim", text: "Makine Teknolojisi (6033) veya Makine ve Tasarım Teknolojisi (6329) Alanı ve Dallarından mezun olmak. (Motorlu Araçlar 6039 DEĞİLDİR!)" },
+            "2073": { cat: "Ortaöğretim", text: "Motorlu Araçlar Teknolojisi Alanı ve Dallarından (Alan Kodu: 6039) mezun olmak." },
+            "2111": { cat: "Ortaöğretim", text: "Tesisat Teknolojisi ve İklimlendirme Alanı ve Dallarından (6053) mezun olmak." },
+            "2112": { cat: "Ortaöğretim", text: "Tesisat Teknolojisi Alanı ve Dallarından (6072) mezun olmak." },
+            "2119": { cat: "Ortaöğretim", text: "Yenilenebilir Enerji Teknolojileri Alanı ve Dallarından (6056) mezun olmak." },
+            "2184": { cat: "Ortaöğretim", text: "Siber Güvenlik Alanı ve Dallarından (6102) mezun olmak." },
+            // Özel Koşullar (KPSS-2026/2 PDF)
+            "1101": { cat: "Özel Koşul", text: "Cinsiyeti erkek olmak." },
+            "1103": { cat: "Özel Koşul", text: "Cinsiyeti kadın olmak." },
+            "6205": { cat: "Sertifika", text: "MEB onaylı Aşçılık Sertifikası sahibi olmak." },
+            "6225": { cat: "Sertifika", text: "MEB onaylı Bilgisayar İşletmenliği Sertifikası sahibi olmak (Bilgisayar bölümü mezunları transkriptle muaf)." },
+            "6251": { cat: "Sertifika", text: "MEB onaylı Doğalgaz Kalorifer Ateşçiliği Sertifikası sahibi olmak." },
+            "6262": { cat: "Özel Şart", text: "Bakınız: Başvurma Özel Şartları - Temizlik." },
+            "6297": { cat: "Sertifika", text: "MEB onaylı Kalorifer Ateşçiliği Sertifikası sahibi olmak." },
+            "6506": { cat: "Ehliyet", text: "B Sınıfı Sürücü Belgesi sahibi olmak." },
+            "6510": { cat: "Ehliyet", text: "C Sınıfı Sürücü Belgesi sahibi olmak." },
+            "6514": { cat: "Ehliyet", text: "D Sınıfı Sürücü Belgesi sahibi olmak." },
+            "6516": { cat: "Ehliyet", text: "G Sınıfı Sürücü Belgesi sahibi olmak." },
+            "6551": { cat: "Belge", text: "Özel Güvenlik Görevlisi (ÖGG) Kimlik Kartı sahibi olmak." },
+            "7247": { cat: "Çalışma", text: "Tehlikeli ve çok tehlikeli işlerde çalışmasına engel bir durumu bulunmamak." },
+            "7248": { cat: "Çalışma", text: "Vardiyalı çalışmasına engel bir durumu bulunmamak." },
+            "7257": { cat: "Çalışma", text: "Seyahate ve/veya arazide çalışmaya uygun olmak." },
+            "7284": { cat: "Yazılım", text: "MS Visual Studio.Net (ASP.NET, C#) platformunda web tabanlı yazılım geliştirme konusunda bilgi sahibi/çalışma yaptığını belgelemek." },
+            "7285": { cat: "Yazılım", text: "MS Visual Studio.NET (ASP.NET, C#) platformunda web tabanlı yazılım geliştirmede en az 2 yıl çalışmış olduğunu belgelemek." },
+            "7287": { cat: "Yazılım", text: "MS SQL Server veri tabanı yönetimi konusunda en az 2 yıl çalışmış olduğunu belgelemek." },
+            "7290": { cat: "Yazılım", text: "C# programlama dili bildiğini veya C# kullanarak çalışma yaptığını belgelemek." },
+            "7291": { cat: "Yazılım", text: "DevExpress, Ext.Net bildiğini veya DevExpress, Ext.Net kullanarak çalışma yaptığını belgelemek." },
+            "7300": { cat: "Çalışma", text: "Bu kadro/pozisyonda vardiya sistemi uygulanmaktadır." },
+            "7302": { cat: "Özel Şart", text: "Bakınız: Başvurma Özel Şartları - Şoför." },
+            "7303": { cat: "Özel Şart", text: "Bakınız: Başvurma Özel Şartları - Koruma ve Güvenlik Görevlisi." },
+            "7304": { cat: "Özel Şart", text: "Bakınız: Başvurma Özel Şartları - Koruma ve Güvenlik Görevlisi - Silahlı." },
+            "7324": { cat: "Kurum", text: "Bakınız: Başvurma Özel Şartları - Toprak Mahsulleri Ofisi Genel Müdürlüğü." },
+            "7325": { cat: "Kurum", text: "Bakınız: Başvurma Özel Şartları - Gelir İdaresi Başkanlığı." },
+            "7347": { cat: "Özel Şart", text: "Bakınız: Başvurma Özel Şartları - Kaloriferci." },
+            "7348": { cat: "Özel Şart", text: "Bakınız: Başvurma Özel Şartları - Destek Personeli." },
+            "7364": { cat: "Kurum", text: "Bakınız: Başvurma Özel Şartları - Devlet Malzeme Ofisi Genel Müdürlüğü." }
         };
 
         // ============================================================================
@@ -462,160 +450,290 @@
                 id: "ersin",
                 name: "Ersin Bulut",
                 exam: "KPSS Ön Lisans (P93)",
+                tableLabel: "Tablo-2",
                 defaultScore: 59.51331,
                 rank: "1.309.466",
-                education: "İstanbul Arel Üniversitesi — Bilgisayar Programcılığı (2020 Mezun) + İÜ İşletme (Devam)",
-                experience: "3+ yıl Mid-Level .NET Developer (C#, .NET Core, WPF, SQL Server, PostgreSQL, REST API - Magicline Enerji)",
-                location: "Bağcılar, İstanbul",
-                verifiedCodes: ["3249", "3001", "6225", "1101"],
-                blockedCodes: ["3248", "6551", "3222", "1103"],
+                education: "İstanbul Arel Üniversitesi — Bilgisayar Programcılığı (Ön Lisans) • Devam: İÜ İşletme (Lisans)",
+                experience: "3+ yıl Mid-Level .NET Developer (Magicline Enerji — C#, ASP.NET Core, SQL Server, PostgreSQL, DevExpress, WPF, REST API) • 32 Sertifika",
+                ownedCodes: ["3249", "3001", "6225", "1101", "7248", "7257", "7284", "7285", "7287", "7290", "7291", "7300", "7348", "7364"],
+                missingCodes: ["6551", "6514", "1103", "3248", "3246", "3247", "3252", "3534"],
                 checklist: [
-                    { id: "e1", label: "e-Devlet Önlisans Mezuniyet Belgesi (Bilgisayar Programcılığı - 3249)" },
-                    { id: "e2", label: "2026 KPSS P93 Sonuç Belgesi (59,51331 | Sıra: 1.309.466)" },
-                    { id: "e3", label: "Transkript (6225 Bilgisayar Dersi Muafiyeti) & 15 Yazılım Sertifikası" },
-                    { id: "e4", label: "SGK Tescil ve Hizmet Dökümü (3+ yıl .NET Developer deneyimi kanıtı)" },
-                    { id: "e5", label: "İBB Kariyer (kariyer.ibb.istanbul) Güncel .NET/IT Profili & Özgeçmiş" },
-                    { id: "e6", label: "İŞKUR e-Şube (esube.iskur.gov.tr) İstanbul Kamu İşçi Profili" }
+                    { id: "c_ais_e", label: "ÖSYM AİS Mezuniyet Alan Kodu Kontrolü (Bilgisayar Programcılığı - 3249)" },
+                    { id: "c_sgk_e", label: "e-Devlet SGK Tescil ve Hizmet Dökümü (3+ yıl .NET Developer kanıtı)" },
+                    { id: "c_adli_e", label: "e-Devlet Adli Sicil Kaydı & Askerlik Durum Belgesi" },
+                    { id: "c_cert_e", label: "32 Sertifika PDF Arşivi (15 Yazılım + 17 HBÖGM) & Transkript (6225)" },
+                    { id: "c_kilavuz_e", label: "KPSS-2026/2 Özel Koşullar Kılavuz Teyidi (7257, 7300, 7348, 7364)" },
+                    { id: "c_ibb_e", label: "İBB Kariyer (İSBAK IT), İŞKUR ve Kariyer Kapısı Paralel Başvuru Profilleri" }
                 ]
             },
             ekrem: {
                 id: "ekrem",
                 name: "Ekrem Bulut",
                 exam: "KPSS Ortaöğretim (P94)",
+                tableLabel: "Tablo-1",
                 defaultScore: 64.80794,
                 rank: "1.589.742",
-                education: "Bağcılar Endüstri Meslek Lisesi — Motorlu Araçlar Teknolojisi (2010 Mezun)",
-                experience: "7+ yıl Otomotiv Mekanik Ustası (Avek Volkswagen Yetkili Servisi 3 yıl, Adalar Otomotiv Bölüm Şefi, Şoför)",
-                location: "Bağcılar, İstanbul",
-                verifiedCodes: ["2073", "2001", "6506", "1101"],
-                blockedCodes: ["6511", "6512", "6551", "6251", "6297", "1103"],
+                education: "Bağcılar Endüstri Meslek Lisesi (2010) — Motorlu Araçlar Teknolojisi (Alan Kodu: 6039) • Kodlar: 2073, 2001",
+                experience: "7+ yıl Otomotiv Mekanik Ustası (Avek VW Yetkili Servis vb.) & Şoför • B Sınıfı Ehliyet (6506), SRC2, Psikoteknik, 6 MEB Sertifikası",
+                ownedCodes: ["2073", "2001", "6506", "1101", "6262", "7248", "7257", "7300", "7302", "7324", "7325", "7348"],
+                missingCodes: ["6514", "6510", "6251", "6297", "6551", "1103", "2061"],
                 checklist: [
-                    { id: "k1", label: "e-Devlet Lise Mezuniyet Belgesi (Alan Kodu 6039 / 6033 Teyidi!)" },
-                    { id: "k2", label: "2026 KPSS P94 Sonuç Belgesi (64,80794 | 60 Barajını +4,81 Geçiyor)" },
-                    { id: "k3", label: "B Sınıfı Sürücü Belgesi (6506) + SRC2 + Psikoteknik Belgesi" },
-                    { id: "k4", label: "SGK Hizmet Dökümü (7+ yıl Otomotiv Mekanik & Şoförlük Kanıtı)" },
-                    { id: "k5", label: "İBB Kariyer / İETT Otobüs Motor Ustası & Şoför Başvuru Profili" },
-                    { id: "k6", label: "İŞKUR e-Şube & Kariyer Kapısı 4/B İstanbul Şoför/Destek Profili" }
+                    { id: "c_ais_k", label: "ÖSYM AİS Lise Alan Kodu Kontrolü (6039 Motorlu Araçlar — 2061 için 6033/6329 gerekir!)" },
+                    { id: "c_ehliyet_k", label: "B Sınıfı Sürücü Belgesi (6506) + SRC2 + Psikoteknik Belgesi" },
+                    { id: "c_sgk_k", label: "e-Devlet SGK Hizmet Dökümü (7+ yıl VW Mekanik & Şoförlük kanıtı)" },
+                    { id: "c_adli_k", label: "e-Devlet Adli Sicil Kaydı & Askerlik Durum Belgesi" },
+                    { id: "c_kilavuz_k", label: "KPSS-2026/2 Özel Koşullar Kılavuz Teyidi (6262, 7248, 7257, 7302, 7348)" },
+                    { id: "c_ibb_k", label: "İBB Kariyer (İETT Motor Ustası/Şoför), İŞKUR ve Kariyer Kapısı Profilleri" }
                 ]
             }
         };
 
         // ============================================================================
-        // 3. RESMİ ÖSYM KPSS-2026/1 VERİTABANI (BİREBİR DOĞRULANMIŞ)
+        // 3. RESMİ KPSS-2026/2 HAM VERİ SETİ (ERSİN: 43 KAYIT | EKREM: 83 KAYIT)
         // ============================================================================
-        const DEFAULT_JOBS = {
-            ersin: [
-                // ELIGIBLE İSTANBUL (4 rows, 6 seats)
-                { code: "201012390", sbb: "75826", inst: "TCDD İŞLETMESİ GENEL MÜDÜRLÜĞÜ", type: "KİT Sözleşmeli", title: "Memur (Hat Bakım Onarım Memuru)", city: "İSTANBUL", district: "ARNAVUTKÖY", quota: 1, nits: ["1101","3206","3249","3293","3297","7257","7300","7327","7328"], taban: 85.31267, verified: true, region: "istanbul", status: "eligible" },
-                { code: "201012159", sbb: "76039", inst: "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI", type: "Sözleşmeli Personel", title: "Destek Personeli", city: "İSTANBUL", district: "TÜM İLÇELER", quota: 3, nits: ["3001","7348"], taban: 87.36746, verified: true, region: "istanbul", status: "eligible" },
-                { code: "201012404", sbb: "75832", inst: "TCDD İŞLETMESİ GENEL MÜDÜRLÜĞÜ", type: "KİT Sözleşmeli", title: "Memur (Hat Bakım Onarım Memuru)", city: "İSTANBUL", district: "KADIKÖY", quota: 1, nits: ["1101","3206","3249","3293","3297","7257","7300","7327","7328"], taban: 87.50, verified: false, region: "istanbul", status: "eligible" },
-                { code: "201012397", sbb: "75836", inst: "TCDD İŞLETMESİ GENEL MÜDÜRLÜĞÜ", type: "KİT Sözleşmeli", title: "Memur (Hat Bakım Onarım Memuru)", city: "İSTANBUL", district: "FATİH", quota: 1, nits: ["1101","3206","3249","3293","3297","7257","7300","7327","7328"], taban: 88.78048, verified: true, region: "istanbul", status: "eligible" },
-                // ELIGIBLE MARMARA (3 rows, 3 seats)
-                { code: "201012173", sbb: "76048", inst: "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI", type: "Sözleşmeli Personel", title: "Destek Personeli", city: "KOCAELİ", district: "TÜM İLÇELER", quota: 1, nits: ["3001","7348"], taban: 87.80762, verified: true, region: "marmara", status: "eligible" },
-                { code: "201012432", sbb: "75829", inst: "TCDD İŞLETMESİ GENEL MÜDÜRLÜĞÜ", type: "KİT Sözleşmeli", title: "Memur (Hat Bakım Onarım Memuru)", city: "KOCAELİ", district: "GEBZE", quota: 1, nits: ["1101","3206","3249","3293","3297","7257","7300","7327","7328"], taban: 87.90304, verified: true, region: "marmara", status: "eligible" },
-                { code: "201012425", sbb: "75834", inst: "TCDD İŞLETMESİ GENEL MÜDÜRLÜĞÜ", type: "KİT Sözleşmeli", title: "Memur (Hat Bakım Onarım Memuru)", city: "KIRKLARELİ", district: "LÜLEBURGAZ", quota: 1, nits: ["1101","3206","3249","3293","3297","7257","7300","7327","7328"], taban: 89.67057, verified: true, region: "marmara", status: "eligible" },
-                // ELIGIBLE OTHER TÜRKİYE (10 rows, 12 seats)
-                { code: "201012460", sbb: "75849", inst: "TCDD İŞLETMESİ GM", type: "KİT Sözleşmeli", title: "Memur (Hat Bakım Onarım Memuru)", city: "NİĞDE", district: "ULUKIŞLA", quota: 1, nits: ["1101","3206","3249","3293","3297","7257","7300","7327","7328"], taban: 75.50, verified: false, region: "diger", status: "eligible" },
-                { code: "201012383", sbb: "75846", inst: "TCDD İŞLETMESİ GM", type: "KİT Sözleşmeli", title: "Memur (Hat Bakım Onarım Memuru)", city: "GAZİANTEP", district: "MERKEZ", quota: 2, nits: ["1101","3206","3249","3293","3297","7257","7300","7327","7328"], taban: 78.52605, verified: true, region: "diger", status: "eligible" },
-                { code: "201012313", sbb: "75838", inst: "TCDD İŞLETMESİ GM", type: "KİT Sözleşmeli", title: "Memur (Hat Bakım Onarım Memuru)", city: "ANKARA", district: "POLATLI", quota: 1, nits: ["1101","3206","3249","3293","3297","7257","7300","7327","7328"], taban: 82.00, verified: false, region: "diger", status: "eligible" },
-                { code: "201012327", sbb: "75840", inst: "TCDD İŞLETMESİ GM", type: "KİT Sözleşmeli", title: "Memur (Hat Bakım Onarım Memuru)", city: "ANKARA", district: "SİNCAN", quota: 1, nits: ["1101","3206","3249","3293","3297","7257","7300","7327","7328"], taban: 84.00, verified: false, region: "diger", status: "eligible" },
-                { code: "201012145", sbb: "76050", inst: "SGK BAŞKANLIĞI", type: "Sözleşmeli", title: "Destek Personeli", city: "ARTVİN", district: "MERKEZ", quota: 1, nits: ["3001","7348"], taban: 87.65860, verified: true, region: "diger", status: "eligible" },
-                { code: "201012138", sbb: "76032", inst: "SGK BAŞKANLIĞI", type: "Sözleşmeli", title: "Destek Personeli", city: "ARDAHAN", district: "TÜM İLÇELER", quota: 1, nits: ["3001","7348"], taban: 87.68002, verified: true, region: "diger", status: "eligible" },
-                { code: "201012124", sbb: "76037", inst: "SGK BAŞKANLIĞI", type: "Sözleşmeli", title: "Destek Personeli", city: "ANKARA", district: "MERKEZ", quota: 1, nits: ["3001","7348"], taban: 87.87874, verified: true, region: "diger", status: "eligible" },
-                { code: "201012180", sbb: "76044", inst: "SGK BAŞKANLIĞI", type: "Sözleşmeli", title: "Destek Personeli", city: "ORDU", district: "TÜM İLÇELER", quota: 1, nits: ["3001","7348"], taban: 87.90792, verified: true, region: "diger", status: "eligible" },
-                { code: "201011886", sbb: "75354", inst: "MİLLİ GÜVENLİK KURULU GENEL SEKRETERLİĞİ", type: "Memur (TH, Der.7)", title: "Tekniker", city: "ANKARA", district: "MERKEZ", quota: 2, nits: ["3246","3247","3248","3249","3252"], taban: 88.50, verified: false, region: "diger", status: "eligible" },
-                { code: "201011914", sbb: "75647", inst: "REKABET KURUMU BAŞKANLIĞI", type: "Memur (TH, Der.9)", title: "Tekniker", city: "ANKARA", district: "MERKEZ", quota: 1, nits: ["3248","3249"], taban: 90.00, verified: false, region: "diger", status: "eligible" },
-                // BLOCKED / TRAP FOR ERSİN (5 rows)
-                { code: "201013923", sbb: "75121", inst: "TÜRKİYE HUDUT VE SAHİLLER SAĞLIK GM", type: "Memur", title: "Koruma ve Güvenlik Görevlisi", city: "İSTANBUL", district: "MERKEZ", quota: 1, nits: ["1101","3001","6551","7303"], taban: 84.50, verified: false, region: "istanbul", status: "blocked", reason: "6551 Özel Güvenlik Kimlik Kartı YOK (İstanbul olsa da atama iptal olur!)" },
-                { code: "201011606", sbb: "74924", inst: "ESKİŞEHİR TEKNİK ÜNİVERSİTESİ", type: "Sözleşmeli", title: "Koruma ve Güvenlik Görevlisi", city: "ESKİŞEHİR", district: "TEPEBAŞI", quota: 1, nits: ["1101","3001","6551","7304"], taban: 83.80, verified: false, region: "diger", status: "blocked", reason: "6551 Özel Güvenlik Kimlik Kartı YOK" },
-                { code: "201011837", sbb: "74948", inst: "KENTSEL DÖNÜŞÜM BAŞKANLIĞI", type: "Sözleşmeli", title: "Koruma ve Güvenlik Görevlisi", city: "ANKARA", district: "MERKEZ", quota: 11, nits: ["3001","6551","7304"], taban: 83.20, verified: false, region: "diger", status: "blocked", reason: "6551 Özel Güvenlik Kimlik Kartı YOK" },
-                { code: "201011256", sbb: "75873", inst: "AVRUPA BİRLİĞİ BAŞKANLIĞI", type: "Memur", title: "Tekniker", city: "ANKARA", district: "MERKEZ", quota: 1, nits: ["3248"], taban: 91.40, verified: false, region: "diger", status: "trap", reason: "TUZAK KOD: Sadece 3248 var, 3249 (Bilgisayar Programcılığı) YOK!" },
-                { code: "201013678", sbb: "75335", inst: "TARIM İŞLETMELERİ GM (TİGEM)", type: "KİT Sözleşmeli", title: "Tekniker", city: "AMASYA", district: "MERKEZ", quota: 1, nits: ["3248","7248","7257"], taban: 88.90, verified: false, region: "diger", status: "trap", reason: "TUZAK KOD: Sadece 3248 var, 3249 YOK!" }
-            ],
-            ekrem: [
-                // ELIGIBLE İSTANBUL (2 rows, 2 seats)
-                { code: "101011998", sbb: "74902", inst: "METEOROLOJİ GENEL MÜDÜRLÜĞÜ", type: "Sözleşmeli Personel", title: "Destek Personeli (Temizlik)", city: "İSTANBUL", district: "TÜM İLÇELER", quota: 1, nits: ["2001","6262","7348"], taban: 88.50, verified: false, region: "istanbul", status: "eligible" },
-                { code: "101012600", sbb: "76043", inst: "ULAŞTIRMA VE ALTYAPI BAKANLIĞI", type: "Sözleşmeli Personel", title: "Destek Personeli (Temizlik)", city: "İSTANBUL", district: "BAKIRKÖY", quota: 1, nits: ["2001","6262","7348"], taban: 95.95403, verified: true, region: "istanbul", status: "eligible" },
-                // LOCKED 2061 İSTANBUL
-                { code: "101012215", sbb: "75960", inst: "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI", type: "Sözleşmeli Personel", title: "Teknisyen (Makine - 2061)", city: "İSTANBUL", district: "TÜM İLÇELER", quota: 1, nits: ["2061"], taban: 80.32460, verified: true, region: "istanbul", status: "locked2061", requires2061: true, reason: "KİLİTLİ (2061): Sadece e-Devlet/Diplomanızda 6033/6329 Makine Alanı yazıyorsa açın!" },
-                // ELIGIBLE MARMARA (1 row) + 2 LOCKED 2061 MARMARA
-                { code: "101012621", sbb: "76055", inst: "ULAŞTIRMA VE ALTYAPI BAKANLIĞI", type: "Sözleşmeli Personel", title: "Destek Personeli", city: "YALOVA", district: "MERKEZ", quota: 1, nits: ["2001","6262","7348"], taban: 85.00, verified: false, region: "marmara", status: "eligible" },
-                { code: "101012495", sbb: "75225", inst: "TOPRAK MAHSULLERİ OFİSİ (TMO)", type: "KİT Sözleşmeli", title: "Teknisyen (Makine - 2061)", city: "KIRKLARELİ", district: "MERKEZ", quota: 1, nits: ["2061","7324"], taban: 81.50, verified: false, region: "marmara", status: "locked2061", requires2061: true, reason: "KİLİTLİ (2061): Sadece 6033/6329 Makine Alanı teyitliyse açın!" },
-                { code: "101012530", sbb: "75233", inst: "TOPRAK MAHSULLERİ OFİSİ (TMO)", type: "KİT Sözleşmeli", title: "Teknisyen (Makine - 2061)", city: "TEKİRDAĞ", district: "MALKARA", quota: 1, nits: ["2061","7324"], taban: 81.80, verified: false, region: "marmara", status: "locked2061", requires2061: true, reason: "KİLİTLİ (2061): Sadece 6033/6329 Makine Alanı teyitliyse açın!" },
-                // ELIGIBLE OTHER TÜRKİYE (22 rows, 50 seats)
-                { code: "101012264", sbb: "75485", inst: "STRATEJİ VE BÜTÇE BAŞKANLIĞI", type: "Sözleşmeli", title: "Destek Personeli (Şoför - 6506)", city: "ANKARA", district: "MERKEZ", quota: 4, nits: ["2001","6506","7257","7300","7302","7348"], taban: 84.50, verified: false, region: "diger", status: "eligible" },
-                { code: "101012551", sbb: "75360", inst: "TÜRK TARİH KURUMU BAŞKANLIĞI", type: "Memur", title: "Şoför (6506 B Ehliyet)", city: "ANKARA", district: "MERKEZ", quota: 1, nits: ["2001","6506","7302"], taban: 85.20, verified: false, region: "diger", status: "eligible" },
-                { code: "101011942", sbb: "74952", inst: "KAFKAS ÜNİVERSİTESİ", type: "Sözleşmeli", title: "Destek Personeli", city: "KARS", district: "MERKEZ", quota: 2, nits: ["2001","7248","7257","7348"], taban: 86.10, verified: false, region: "diger", status: "eligible" },
-                { code: "101011991", sbb: "74906", inst: "METEOROLOJİ GENEL MÜDÜRLÜĞÜ", type: "Sözleşmeli", title: "Destek Personeli", city: "IĞDIR", district: "TÜM İLÇELER", quota: 1, nits: ["2001","6262","7348"], taban: 86.50, verified: false, region: "diger", status: "eligible" },
-                { code: "101011956", sbb: "75138", inst: "KARABÜK ÜNİVERSİTESİ", type: "Sözleşmeli", title: "Destek Personeli", city: "KARABÜK", district: "TÜM İLÇELER", quota: 5, nits: ["2001","7348"], taban: 87.20, verified: false, region: "diger", status: "eligible" },
-                { code: "101012047", sbb: "75242", inst: "NEVŞEHİR HACI BEKTAŞ VELİ ÜNİ.", type: "Sözleşmeli", title: "Destek Personeli", city: "NEVŞEHİR", district: "MERKEZ", quota: 2, nits: ["2001","7348"], taban: 87.40, verified: false, region: "diger", status: "eligible" },
-                { code: "101011970", sbb: "74901", inst: "METEOROLOJİ GENEL MÜDÜRLÜĞÜ", type: "Sözleşmeli", title: "Destek Personeli", city: "ANKARA", district: "MERKEZ", quota: 6, nits: ["2001","6262","7348"], taban: 87.80, verified: false, region: "diger", status: "eligible" },
-                { code: "101011963", sbb: "74949", inst: "KENTSEL DÖNÜŞÜM BAŞKANLIĞI", type: "Sözleşmeli", title: "Destek Personeli", city: "ANKARA", district: "MERKEZ", quota: 5, nits: ["2001","7348"], taban: 87.90, verified: false, region: "diger", status: "eligible" },
-                { code: "101012579", sbb: "75987", inst: "ULAŞTIRMA VE ALTYAPI BAKANLIĞI", type: "Sözleşmeli", title: "Destek Personeli", city: "ANKARA", district: "MERKEZ", quota: 4, nits: ["2001","6262","7348"], taban: 88.10, verified: false, region: "diger", status: "eligible" },
-                { code: "101012257", sbb: "75474", inst: "STRATEJİ VE BÜTÇE BAŞKANLIĞI", type: "Sözleşmeli", title: "Destek Personeli", city: "ANKARA", district: "MERKEZ", quota: 3, nits: ["2001","6262","7248","7348"], taban: 88.20, verified: false, region: "diger", status: "eligible" },
-                { code: "101012593", sbb: "76038", inst: "ULAŞTIRMA VE ALTYAPI BAKANLIĞI", type: "Sözleşmeli", title: "Destek Personeli", city: "GAZİANTEP", district: "ŞEHİTKAMİL", quota: 1, nits: ["2001","6262","7348"], taban: 88.30, verified: false, region: "diger", status: "eligible" },
-                { code: "101012614", sbb: "76053", inst: "ULAŞTIRMA VE ALTYAPI BAKANLIĞI", type: "Sözleşmeli", title: "Destek Personeli", city: "MERSİN", district: "ANAMUR", quota: 1, nits: ["2001","6262","7348"], taban: 88.40, verified: false, region: "diger", status: "eligible" },
-                { code: "101012586", sbb: "76031", inst: "ULAŞTIRMA VE ALTYAPI BAKANLIĞI", type: "Sözleşmeli", title: "Destek Personeli", city: "ANKARA", district: "YENİMAHALLE", quota: 1, nits: ["2001","6262","7348"], taban: 88.60, verified: false, region: "diger", status: "eligible" },
-                { code: "101011984", sbb: "74904", inst: "METEOROLOJİ GENEL MÜDÜRLÜĞÜ", type: "Sözleşmeli", title: "Destek Personeli", city: "ESKİŞEHİR", district: "TÜM İLÇELER", quota: 1, nits: ["2001","6262","7348"], taban: 88.80, verified: false, region: "diger", status: "eligible" },
-                { code: "101011977", sbb: "74905", inst: "METEOROLOJİ GENEL MÜDÜRLÜĞÜ", type: "Sözleşmeli", title: "Destek Personeli", city: "ANTALYA", district: "ALANYA", quota: 1, nits: ["2001","6262","7348"], taban: 89.00, verified: false, region: "diger", status: "eligible" },
-                { code: "101012635", sbb: "75044", inst: "UŞAK İL ÖZEL İDARESİ", type: "Memur", title: "Hizmetli", city: "UŞAK", district: "MERKEZ", quota: 2, nits: ["2001"], taban: 89.20, verified: false, region: "diger", status: "eligible" },
-                { code: "101011900", sbb: "75817", inst: "HAZİNE VE MALİYE BAKANLIĞI", type: "Memur", title: "Bahçıvan", city: "ANKARA", district: "MERKEZ", quota: 1, nits: ["2001"], taban: 89.40, verified: false, region: "diger", status: "eligible" },
-                { code: "101011907", sbb: "75818", inst: "HAZİNE VE MALİYE BAKANLIĞI", type: "Memur", title: "Dağıtıcı", city: "ANKARA", district: "MERKEZ", quota: 2, nits: ["2001"], taban: 89.60, verified: false, region: "diger", status: "eligible" },
-                { code: "101011872", sbb: "74977", inst: "GELİR İDARESİ BAŞKANLIĞI", type: "Memur", title: "Hizmetli", city: "MUĞLA", district: "BODRUM", quota: 1, nits: ["2001","7325"], taban: 89.80, verified: false, region: "diger", status: "eligible" },
-                { code: "101012607", sbb: "76052", inst: "ULAŞTIRMA VE ALTYAPI BAKANLIĞI", type: "Sözleşmeli", title: "Destek Personeli", city: "İZMİR", district: "KONAK", quota: 1, nits: ["2001","6262","7348"], taban: 90.10, verified: false, region: "diger", status: "eligible" },
-                { code: "101012005", sbb: "74903", inst: "METEOROLOJİ GENEL MÜDÜRLÜĞÜ", type: "Sözleşmeli", title: "Destek Personeli", city: "İZMİR", district: "TÜM İLÇELER", quota: 1, nits: ["2001","6262","7348"], taban: 90.30, verified: false, region: "diger", status: "eligible" },
-                { code: "101011662", sbb: "75282", inst: "ÇANKIRI İL ÖZEL İDARESİ", type: "Memur", title: "Bekçi", city: "ÇANKIRI", district: "MERKEZ", quota: 4, nits: ["2001"], taban: 93.84976, verified: true, region: "diger", status: "eligible" },
-                // BLOCKED FOR EKREM (5 rows)
-                { code: "101011914", sbb: "75894", inst: "HAZİNE VE MALİYE BAKANLIĞI", type: "Memur", title: "Şoför", city: "ANKARA", district: "MERKEZ", quota: 10, nits: ["2001","6512","7302","7326"], taban: 87.81130, verified: true, region: "diger", status: "blocked", reason: "6512 D1 Sınıfı (Minibüs) Ehliyet YOK (Sadece B sınıfı var)" },
-                { code: "101012642", sbb: "75160", inst: "UŞAK İL ÖZEL İDARESİ", type: "Memur", title: "Şoför", city: "UŞAK", district: "MERKEZ", quota: 4, nits: ["2001","6511","7302"], taban: 86.40, verified: false, region: "diger", status: "blocked", reason: "6511 CE Sınıfı (Tır) Ehliyet YOK" },
-                { code: "101012572", sbb: "75985", inst: "ULAŞTIRMA VE ALTYAPI BAKANLIĞI", type: "Sözleşmeli", title: "Destek Personeli", city: "ANKARA", district: "MERKEZ", quota: 3, nits: ["2001","6251","6297","7347","7348"], taban: 85.90, verified: false, region: "diger", status: "blocked", reason: "6251 & 6297 Kalorifer Ateşçiliği Sertifikası YOK" },
-                { code: "101012040", sbb: "75649", inst: "MUĞLA SITKI KOÇMAN ÜNİ.", type: "Sözleşmeli", title: "Koruma ve Güvenlik", city: "MUĞLA", district: "KAVAKLIDERE", quota: 1, nits: ["1101","2001","6551","7303"], taban: 84.10, verified: false, region: "diger", status: "blocked", reason: "6551 Özel Güvenlik Kimlik Kartı YOK" },
-                { code: "101012054", sbb: "75684", inst: "REKABET KURUMU BAŞKANLIĞI", type: "Memur", title: "Güvenlik Görevlisi", city: "ANKARA", district: "MERKEZ", quota: 3, nits: ["1101","2001","6551","7304"], taban: 85.30, verified: false, region: "diger", status: "blocked", reason: "6551 Özel Güvenlik Kimlik Kartı YOK" }
-            ]
+        const RAW_ERSIN_2026_2 = [
+            ["202010101","78293","AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","AFYONKARAHİSAR","TÜM İLÇELER","MERKEZ","","",1,["1101","3001","6551","7303"]],
+            ["202010136","76301","AĞRI İBRAHİM ÇEÇEN ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","AĞRI","TÜM İLÇELER","MERKEZ","","",4,["1101","3001","6551","7303"]],
+            ["202010143","76302","AĞRI İBRAHİM ÇEÇEN ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","AĞRI","TÜM İLÇELER","MERKEZ","","",1,["1103","3001","6551","7303"]],
+            ["202010150","76304","AĞRI İBRAHİM ÇEÇEN ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","TEKNİKER","AĞRI","TÜM İLÇELER","MERKEZ","","",1,["3249"]],
+            ["202010157","77772","ANKARA MÜZİK VE GÜZEL SANATLAR ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","ANKARA","ÇANKAYA","MERKEZ","","",2,["1101","3001","6551","7303"]],
+            ["202010164","77773","ANKARA MÜZİK VE GÜZEL SANATLAR ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","ANKARA","ÇANKAYA","MERKEZ","","",1,["1103","3001","6551","7303"]],
+            ["202010171","76258","ANKARA SOSYAL BİLİMLER ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","ANKARA","ALTINDAĞ","MERKEZ","","",2,["1101","3001","6551","7303"]],
+            ["202010178","76256","ANKARA SOSYAL BİLİMLER ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","ANKARA","ALTINDAĞ","MERKEZ","","",1,["1103","3001","6551","7303"]],
+            ["202010185","76254","ANKARA SOSYAL BİLİMLER ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","TEKNİKER","ANKARA","ALTINDAĞ","MERKEZ","","",1,["3249"]],
+            ["202010262","77931","AYDIN ADNAN MENDERES ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","AYDIN","MERKEZ","MERKEZ","","",7,["1101","3001","6551","7303"]],
+            ["202010318","76399","BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","BALIKESİR","TÜM İLÇELER","MERKEZ","","",5,["1101","3001","6551","7303"]],
+            ["202010325","77733","BİLECİK ŞEYH EDEBALİ ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","BİLECİK","MERKEZ","MERKEZ","","",3,["1101","3001","6551","7303"]],
+            ["202011165","76775","ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI","SÖZLEŞMELİ PERSONEL","TEKNİKER","AFYONKARAHİSAR","MERKEZ","TAŞRA","","",1,["3248","3249"]],
+            ["202011403","76776","ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI","SÖZLEŞMELİ PERSONEL","TEKNİKER","İSTANBUL","MERKEZ","TAŞRA","","",2,["3248","3249"]],
+            ["202011620","76777","ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI","SÖZLEŞMELİ PERSONEL","TEKNİKER","ŞIRNAK","MERKEZ","TAŞRA","","",1,["3248","3249"]],
+            ["202012194","78232","DEVLET MALZEME OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİKER","KAYSERİ","MERKEZ","TAŞRA","","",1,["3249","7257","7364"]],
+            ["202012243","76325","EGE ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","BÜRO PERSONELİ","İZMİR","BORNOVA","MERKEZ","","",5,["3001"]],
+            ["202012250","76321","EGE ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","İZMİR","BORNOVA","MERKEZ","","",13,["1101","3001","6551","7303"]],
+            ["202012257","76339","EGE ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","İZMİR","BORNOVA","MERKEZ","","",5,["1103","3001","6551","7303"]],
+            ["202012348","76946","ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİKER","ESKİŞEHİR","SİVRİHİSAR","TAŞRA","","",1,["3249","7300"]],
+            ["202012432","77775","HATAY MUSTAFA KEMAL ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","HATAY","ANTAKYA","MERKEZ","","",8,["1101","3001","6551","7303"]],
+            ["202012474","78276","KAMU GÖZETİMİ, MUHASEBE VE DENETİM STANDARTLARI KURUMU","MEMUR","VERİ HAZIRLAMA VE KONTROL İŞLETMENİ","ANKARA","","MERKEZ","GİH","7",1,["3248","3249"]],
+            ["202012481","77183","KENTSEL DÖNÜŞÜM BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","ANKARA","","MERKEZ","","",4,["3001","6551","7304"]],
+            ["202012488","76989","KIRŞEHİR AHİ EVRAN ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","KIRŞEHİR","MERKEZ","MERKEZ","","",2,["3001","6514","7302","7348"]],
+            ["202012516","77287","ÖLÇME, SEÇME VE YERLEŞTİRME MERKEZİ BAŞKANLIĞI","MEMUR","TEKNİKER","ANKARA","","MERKEZ","TH","7",2,["3246","3247","3248"]],
+            ["202012523","77359","ÖLÇME, SEÇME VE YERLEŞTİRME MERKEZİ BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","ANKARA","","MERKEZ","","",3,["1101","3001","6551","7303"]],
+            ["202012530","78319","ÖZELLEŞTİRME İDARESİ BAŞKANLIĞI","MEMUR","KORUMA VE GÜVENLİK GÖREVLİSİ","ANKARA","","MERKEZ","GİH","9",2,["3001","6551","7303"]],
+            ["202012544","78317","ÖZELLEŞTİRME İDARESİ BAŞKANLIĞI","MEMUR","TEKNİKER","ANKARA","","MERKEZ","TH","9",1,["3246","3249"]],
+            ["202012551","78316","ÖZELLEŞTİRME İDARESİ BAŞKANLIĞI","MEMUR","TEKNİKER","ANKARA","","MERKEZ","TH","9",1,["3247","3252"]],
+            ["202012558","78315","ÖZELLEŞTİRME İDARESİ BAŞKANLIĞI","MEMUR","TEKNİKER","ANKARA","","MERKEZ","TH","9",1,["3248"]],
+            ["202012705","77391","SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ARDAHAN","TÜM İLÇELER","TAŞRA","","",1,["3001","7348"]],
+            ["202012712","77394","SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ARTVİN","MERKEZ","TAŞRA","","",1,["3001","7348"]],
+            ["202012719","77402","SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","İSTANBUL","TÜM İLÇELER","TAŞRA","","",2,["3001","7348"]],
+            ["202014420","77576","TÜRKİYE İLAÇ VE TIBBİ CİHAZ KURUMU","SÖZLEŞMELİ PERSONEL","BÜRO PERSONELİ","ANKARA","","MERKEZ","","",2,["3246","3248","3249","3514"]],
+            ["202014427","77080","TÜRKİYE İLAÇ VE TIBBİ CİHAZ KURUMU","SÖZLEŞMELİ PERSONEL","BÜRO PERSONELİ","ANKARA","","MERKEZ","","",1,["3534"]],
+            ["202014434","76874","TÜRKİYE İNSAN HAKLARI VE EŞİTLİK KURUMU","MEMUR","HİZMETLİ","ANKARA","","MERKEZ","YH","10",1,["3001"]],
+            ["202014441","77406","TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","ADANA","MERKEZ","TAŞRA","","",2,["1101","3001","6551","7304"]],
+            ["202014448","77408","TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","DENİZLİ","MERKEZ","TAŞRA","","",4,["1101","3001","6551","7304"]],
+            ["202014455","77409","TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","HATAY","MERKEZ","TAŞRA","","",4,["1101","3001","6551","7304"]],
+            ["202014462","77411","TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","İSTANBUL","MERKEZ","TAŞRA","","",4,["1101","3001","6551","7304"]],
+            ["202014469","77412","TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","İZMİR","MERKEZ","TAŞRA","","",2,["1101","3001","6551","7304"]],
+            ["202014476","77413","TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","KORUMA VE GÜVENLİK GÖREVLİSİ","KONYA","MERKEZ","TAŞRA","","",3,["1101","3001","6551","7304"]],
+            ["202014567","77129","TÜRKİYE TAŞKÖMÜRÜ KURUMU GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİKER","ZONGULDAK","","MERKEZ","","",1,["3248","7247","7257"]]
+        ];
+
+        const RAW_EKREM_2026_2 = [
+            ["102010101","78292","AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","AFYONKARAHİSAR","TÜM İLÇELER","MERKEZ","","",20,["2001","6262","7248","7348"]],
+            ["102010115","76299","AĞRI İBRAHİM ÇEÇEN ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","AĞRI","TÜM İLÇELER","MERKEZ","","",1,["2001","6514","7302","7348"]],
+            ["102010122","76297","AĞRI İBRAHİM ÇEÇEN ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","AĞRI","TÜM İLÇELER","MERKEZ","","",9,["2001","6262","7348"]],
+            ["102010178","76251","ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANKARA","ÇUBUK","MERKEZ","","",3,["2001","6262","7348"]],
+            ["102010206","77930","AYDIN ADNAN MENDERES ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","AYDIN","MERKEZ","MERKEZ","","",38,["2001","6262","7248","7300","7348"]],
+            ["102010234","76954","BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","TEKNİSYEN","BALIKESİR","TÜM İLÇELER","MERKEZ","","",2,["2061","7248","7300"]],
+            ["102010241","78077","BİLECİK ŞEYH EDEBALİ ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","BİLECİK","MERKEZ","MERKEZ","","",6,["2001","6262","7348"]],
+            ["102010248","77164","BİNGÖL ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","TEKNİSYEN","BİNGÖL","MERKEZ","MERKEZ","","",1,["2061","7248","7257"]],
+            ["102010255","76867","ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","AMASYA","MERKEZ","TAŞRA","","",1,["2001","6514","7248","7257","7302","7348"]],
+            ["102010262","76855","ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANKARA","","MERKEZ","","",9,["2001","7348"]],
+            ["102010269","76868","ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","BALIKESİR","MERKEZ","TAŞRA","","",1,["2001","6514","7248","7257","7302","7348"]],
+            ["102010276","76869","ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","BOLU","MERKEZ","TAŞRA","","",1,["2001","6514","7248","7257","7302","7348"]],
+            ["102010283","76870","ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","BURSA","MERKEZ","TAŞRA","","",1,["2001","6514","7248","7257","7302","7348"]],
+            ["102010290","76871","ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","SAMSUN","MERKEZ","TAŞRA","","",1,["2001","6514","7248","7257","7302","7348"]],
+            ["102010297","76872","ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","YALOVA","MERKEZ","TAŞRA","","",1,["2001","6514","7248","7257","7302","7348"]],
+            ["102010556","76351","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ADANA","MERKEZ","TAŞRA","","",1,["2001","6262","7248","7348"]],
+            ["102010577","76313","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANKARA","","MERKEZ","","",3,["2001","6262","7248","7348"]],
+            ["102010584","76581","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANTALYA","ALANYA","TAŞRA","","",1,["2001","6262","7248","7348"]],
+            ["102010591","76350","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANTALYA","FİNİKE","TAŞRA","","",1,["2001","6262","7248","7348"]],
+            ["102010598","76584","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANTALYA","MANAVGAT","TAŞRA","","",1,["2001","6262","7248","7348"]],
+            ["102010605","76355","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ARDAHAN","MERKEZ","TAŞRA","","",1,["2001","6251","6297","7347","7348"]],
+            ["102010612","76360","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","DENİZLİ","MERKEZ","TAŞRA","","",2,["2001","6262","7248","7348"]],
+            ["102010619","76362","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","DİYARBAKIR","MERKEZ","TAŞRA","","",1,["2001","6262","7248","7348"]],
+            ["102010626","76357","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","GAZİANTEP","MERKEZ","TAŞRA","","",1,["2001","6262","7248","7348"]],
+            ["102010633","76352","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","GÜMÜŞHANE","MERKEZ","TAŞRA","","",1,["2001","6262","7248","7348"]],
+            ["102010640","76356","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","IĞDIR","MERKEZ","TAŞRA","","",1,["2001","6251","6297","7347","7348"]],
+            ["102010647","76346","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ISPARTA","MERKEZ","TAŞRA","","",2,["2001","6262","7248","7348"]],
+            ["102010654","76347","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","İSTANBUL","MERKEZ","TAŞRA","","",1,["2001","6262","7248","7348"]],
+            ["102010661","76353","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","KAHRAMANMARAŞ","MERKEZ","TAŞRA","","",2,["2001","6262","7248","7348"]],
+            ["102010675","76354","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","MUĞLA","FETHİYE","TAŞRA","","",1,["2001","6251","6297","7347","7348"]],
+            ["102010682","76349","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","RİZE","MERKEZ","TAŞRA","","",1,["2001","6262","7248","7348"]],
+            ["102010689","76358","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ŞANLIURFA","MERKEZ","TAŞRA","","",1,["2001","6262","7248","7348"]],
+            ["102010696","76359","DEVLET SU İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","VAN","MERKEZ","TAŞRA","","",1,["2001","6262","7248","7348"]],
+            ["102010703","78134","DIŞİŞLERİ BAKANLIĞI","MEMUR","HİZMETLİ","ANKARA","","MERKEZ","YH","11",7,["2001"]],
+            ["102010710","78132","DIŞİŞLERİ BAKANLIĞI","MEMUR","ŞOFÖR","ANKARA","","MERKEZ","GİH","12",8,["2001","6506","7302"]],
+            ["102010752","76342","EGE ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","İZMİR","BORNOVA","MERKEZ","","",15,["2001","6262","7248","7300","7348"]],
+            ["102010773","77561","ERCİYES ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","KAYSERİ","MERKEZ","MERKEZ","","",10,["2001","6262","7248","7257","7300","7348"]],
+            ["102010794","77620","GELİR İDARESİ BAŞKANLIĞI","MEMUR","HİZMETLİ","ANKARA","","MERKEZ","YH","10",10,["2001","7325"]],
+            ["102010801","77631","GELİR İDARESİ BAŞKANLIĞI","MEMUR","HİZMETLİ","MUĞLA","BODRUM","TAŞRA","YH","12",1,["2001","7325"]],
+            ["102010829","77700","HATAY MUSTAFA KEMAL ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","HATAY","ANTAKYA","MERKEZ","","",58,["2001","6262","7348"]],
+            ["102010836","76287","KARABÜK ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","KARABÜK","TÜM İLÇELER","MERKEZ","","",3,["2001","6262","7348"]],
+            ["102010843","77184","KENTSEL DÖNÜŞÜM BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANKARA","","MERKEZ","","",2,["2001","7348"]],
+            ["102010850","76991","KIRŞEHİR AHİ EVRAN ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","KIRŞEHİR","MERKEZ","MERKEZ","","",14,["2001","6262","7348"]],
+            ["102010878","78285","KOCAELİ ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","KOCAELİ","MERKEZ","MERKEZ","","",6,["2001","6262","7248","7300","7348"]],
+            ["102010885","76394","KONYA OVASI PROJESİ BÖLGE KALKINMA İDARESİ BAŞKANLIĞI","MEMUR","TEKNİSYEN","KONYA","","MERKEZ","TH","9",1,["2023","2027","2051","2061","2111","2112"]],
+            ["102010892","76411","MADEN VE PETROL İŞLERİ GENEL MÜDÜRLÜĞÜ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANKARA","","MERKEZ","","",2,["2001","6262","7348"]],
+            ["102010899","77627","MANİSA CELAL BAYAR ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","MANİSA","TÜM İLÇELER","MERKEZ","","",12,["2001","6262","7348"]],
+            ["102010920","77340","NEVŞEHİR HACI BEKTAŞ VELİ ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","NEVŞEHİR","MERKEZ","MERKEZ","","",31,["2001","6262","7348"]],
+            ["102010934","76310","ORDU ÜNİVERSİTESİ","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ORDU","ALTINORDU","MERKEZ","","",1,["2001","6262","7348"]],
+            ["102010948","77318","ÖLÇME, SEÇME VE YERLEŞTİRME MERKEZİ BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANKARA","","MERKEZ","","",5,["2001","6262","7248","7348"]],
+            ["102010955","77355","ÖLÇME, SEÇME VE YERLEŞTİRME MERKEZİ BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANKARA","","MERKEZ","","",4,["2001","6514","7248","7302","7348"]],
+            ["102011018","77332","TARIM İŞLETMELERİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","IĞDIR","ARALIK","TAŞRA","","",1,["2061"]],
+            ["102011039","77298","TARIM İŞLETMELERİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","ŞANLIURFA","CEYLANPINAR","TAŞRA","","",1,["2061"]],
+            ["102011067","77045","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","AFYONKARAHİSAR","BOLVADİN","TAŞRA","","",2,["2061","2119","7300","7324"]],
+            ["102011074","77050","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","ANKARA","BALA","TAŞRA","","",1,["2061","2119","7324"]],
+            ["102011081","77052","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","ANKARA","BEYPAZARI","TAŞRA","","",1,["2061","2119","7324"]],
+            ["102011095","77054","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","ÇORUM","MERKEZ","TAŞRA","","",1,["2061","2119","7324"]],
+            ["102011109","77063","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","ESKİŞEHİR","MERKEZ","TAŞRA","","",1,["2061","2119","7324"]],
+            ["102011116","77064","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","ESKİŞEHİR","SİVRİHİSAR","TAŞRA","","",1,["2061","2119","7324"]],
+            ["102011137","77083","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","GİRESUN","MERKEZ","TAŞRA","","",1,["2061","2119","7324"]],
+            ["102011144","77058","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","KAHRAMANMARAŞ","MERKEZ","TAŞRA","","",1,["2061","2119","7324"]],
+            ["102011151","77060","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","KAYSERİ","PINARBAŞI","TAŞRA","","",1,["2061","2119","7324"]],
+            ["102011165","77066","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","KIRKLARELİ","MERKEZ","TAŞRA","","",1,["2061","2119","7324"]],
+            ["102011179","77081","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","KOCAELİ","DERİNCE","TAŞRA","","",1,["2061","2119","7324"]],
+            ["102011193","77049","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","KONYA","AKŞEHİR","TAŞRA","","",1,["2061","2119","7324"]],
+            ["102011207","77053","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","ŞANLIURFA","BOZOVA","TAŞRA","","",1,["2061","2119","7324"]],
+            ["102011221","77068","TOPRAK MAHSULLERİ OFİSİ GENEL MÜDÜRLÜĞÜ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","TEKİRDAĞ","MALKARA","TAŞRA","","",1,["2061","2119","7324"]],
+            ["102011235","77567","TÜRK PATENT VE MARKA KURUMU","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANKARA","","MERKEZ","","",7,["2001","6262","7248","7348"]],
+            ["102011256","76322","TÜRK TARİH KURUMU BAŞKANLIĞI","MEMUR","ŞOFÖR","ANKARA","","MERKEZ","GİH","12",1,["2001","6510","7302"]],
+            ["102011270","77393","TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANKARA","","MERKEZ","","",4,["2001","6506","7257","7300","7302","7348"]],
+            ["102011277","77396","TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANTALYA","MERKEZ","TAŞRA","","",1,["2001","6262","7348"]],
+            ["102011284","77398","TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","İSTANBUL","MERKEZ","TAŞRA","","",1,["2001","6506","7257","7300","7302","7348"]],
+            ["102011291","77399","TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","İZMİR","MERKEZ","TAŞRA","","",1,["2001","6506","7257","7300","7302","7348"]],
+            ["102011298","77400","TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","MANİSA","MERKEZ","TAŞRA","","",1,["2001","6262","7348"]],
+            ["102011305","77403","TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","NEVŞEHİR","MERKEZ","TAŞRA","","",1,["2001","6262","7348"]],
+            ["102011326","77485","TÜRKİYE RAYLI SİSTEM ARAÇLARI SANAYİİ ANONİM ŞİRKETİ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","ESKİŞEHİR","MERKEZ","TAŞRA","","",2,["2061"]],
+            ["102011333","77494","TÜRKİYE RAYLI SİSTEM ARAÇLARI SANAYİİ ANONİM ŞİRKETİ","KİT SÖZLEŞMELİ PERSONEL","TEKNİSYEN","SAKARYA","MERKEZ","TAŞRA","","",2,["2061"]],
+            ["102011340","77198","ULAŞTIRMA VE ALTYAPI BAKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANKARA","","MERKEZ","","",2,["2001","6251","7347","7348"]],
+            ["102011347","77199","ULAŞTIRMA VE ALTYAPI BAKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANKARA","","MERKEZ","","",2,["2001","6262","7348"]],
+            ["102011354","77216","ULAŞTIRMA VE ALTYAPI BAKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ANKARA","YENİMAHALLE","TAŞRA","","",1,["2001","6262","7348"]],
+            ["102011361","77217","ULAŞTIRMA VE ALTYAPI BAKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","ÇANAKKALE","MERKEZ","TAŞRA","","",1,["2001","6262","7348"]],
+            ["102011368","77220","ULAŞTIRMA VE ALTYAPI BAKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","İZMİR","KONAK","TAŞRA","","",1,["2001","6262","7348"]],
+            ["102011375","77218","ULAŞTIRMA VE ALTYAPI BAKANLIĞI","SÖZLEŞMELİ PERSONEL","DESTEK PERSONELİ","YALOVA","MERKEZ","TAŞRA","","",1,["2001","6262","7348"]]
+        ];
+
+        const MARMARA_CITIES = new Set(["KOCAELİ", "YALOVA", "BİLECİK", "ÇANAKKALE", "BURSA", "BALIKESİR", "SAKARYA", "TEKİRDAĞ", "KIRKLARELİ", "EDİRNE"]);
+
+        function normalizeRecord(raw, profId) {
+            const [code, sbb, inst, type, title, city, district, teskilat, sinif, derece, quota, nits] = raw;
+            const region = city === "İSTANBUL" ? "istanbul" : (MARMARA_CITIES.has(city) ? "marmara" : "diger");
+            let status = "eligible", reason = "", estTaban = 78.0, isSpec = false;
+
+            if (profId === "ersin") {
+                const has3249 = nits.includes("3249");
+                const has3001 = nits.includes("3001");
+                const hasTrapIT = !has3249 && nits.some(n => ["3248","3246","3247","3252","3534"].includes(n));
+                const missing = nits.filter(n => ["6551","6514","1103"].includes(n));
+                isSpec = has3249;
+
+                if (hasTrapIT) {
+                    status = "trap";
+                    reason = "TUZAK KOD: 3249 (Bilgisayar Programcılığı) YOK! Sadece " + nits.filter(n => n.startsWith("3")).join(", ") + " kabul ediliyor.";
+                } else if (missing.length > 0) {
+                    status = "blocked";
+                    const map = { "6551": "ÖGG Kartı YOK", "6514": "D Sınıfı Ehliyet YOK", "1103": "Kadın Aday Şartı" };
+                    reason = "EKSİK BELGE / ŞART: " + missing.map(m => `${m} (${map[m]})`).join(" • ");
+                } else if (has3249 || has3001) {
+                    status = "eligible";
+                }
+                // Tahmini taban puan
+                if (city === "İSTANBUL" && has3249) estTaban = 82.5;
+                else if (city === "İSTANBUL" && has3001) estTaban = 80.5;
+                else if (has3249 && ["AĞRI","ŞIRNAK"].includes(city)) estTaban = 77.0;
+                else if (has3249) estTaban = 79.5;
+                else estTaban = 79.0;
+            } else {
+                const has2061 = nits.includes("2061");
+                const missing = nits.filter(n => ["6514","6510","6251","6297","6551","1103"].includes(n));
+                isSpec = nits.includes("6506");
+
+                if (has2061) {
+                    status = "teyit2061";
+                    reason = "DİPLOMA TEYİDİ GEREKLİ (2061): Alan 6033/6329 (Makine) ister; sizin alanınız 6039 (Motorlu Araçlar)!";
+                } else if (missing.length > 0) {
+                    status = "blocked";
+                    const map = { "6514": "D Ehliyet YOK", "6510": "C Ehliyet YOK", "6251": "Doğalgaz Kalorifer Belgesi YOK", "6297": "Kalorifer Ateşçiliği YOK", "6551": "ÖGG Kartı YOK", "1103": "Kadın Aday Şartı" };
+                    reason = "EKSİK BELGE / ŞART: " + missing.map(m => `${m} (${map[m]})`).join(" • ");
+                } else {
+                    status = "eligible";
+                }
+                // Tahmini taban puan
+                if (city === "İSTANBUL" && isSpec) estTaban = 78.0;
+                else if (city === "İSTANBUL") estTaban = 79.5;
+                else if (isSpec) estTaban = 76.5;
+                else if (quota >= 15) estTaban = 74.5;
+                else estTaban = 77.0;
+            }
+
+            return { code, sbb, inst, type, title, city, district: district || "MERKEZ", teskilat, sinif, derece, quota, nits, region, status, reason, estTaban, isSpec };
+        }
+
+        const OFFICIAL_JOBS = {
+            ersin: RAW_ERSIN_2026_2.map(r => normalizeRecord(r, "ersin")),
+            ekrem: RAW_EKREM_2026_2.map(r => normalizeRecord(r, "ekrem"))
         };
 
         // ============================================================================
-        // 4. UYGULAMA DURUMU (STATE) & LOCALSTORAGE
+        // 4. STATE & LOCALSTORAGE (BAĞIMSIZ ANAHTARLAR)
         // ============================================================================
-        const STORAGE_KEY = "ist_kpss_motor_2026_v1";
+        const LS_LIST_ERSIN = "kpss2026_2_list_ersin";
+        const LS_LIST_EKREM = "kpss2026_2_list_ekrem";
+        const LS_META = "kpss2026_2_meta_v1";
+
         let state = {
             activeProfile: "ersin",
             activeMainTab: "osym-list",
-            regionFilter: "all",
+            quickFilter: "all",
+            onlyEligible: true,
+            showBlocked: false,
+            show2061: false,
             scores: { ersin: 59.51331, ekrem: 64.80794 },
-            ekrem2061Unlocked: false,
             preferences: { ersin: [], ekrem: [] },
             checklist: {},
-            customJobs: { ersin: null, ekrem: null },
-            lastParsed2026_2: null
+            customJobs: { ersin: null, ekrem: null }
         };
 
         function loadState() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const p = JSON.parse(raw);
-                    if (p) {
-                        state.activeProfile = p.activeProfile || "ersin";
-                        state.scores = p.scores || { ersin: 59.51331, ekrem: 64.80794 };
-                        state.ekrem2061Unlocked = Boolean(p.ekrem2061Unlocked);
-                        state.preferences = p.preferences || { ersin: [], ekrem: [] };
-                        state.checklist = p.checklist || {};
-                    }
+                const le = localStorage.getItem(LS_LIST_ERSIN);
+                const lk = localStorage.getItem(LS_LIST_EKREM);
+                const meta = localStorage.getItem(LS_META);
+                if (le) state.preferences.ersin = JSON.parse(le) || [];
+                if (lk) state.preferences.ekrem = JSON.parse(lk) || [];
+                if (meta) {
+                    const m = JSON.parse(meta);
+                    if (m.activeProfile) state.activeProfile = m.activeProfile;
+                    if (m.scores) state.scores = m.scores;
+                    if (m.checklist) state.checklist = m.checklist;
                 }
             } catch (e) { console.error(e); }
         }
 
         function saveState() {
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                localStorage.setItem(LS_LIST_ERSIN, JSON.stringify(state.preferences.ersin));
+                localStorage.setItem(LS_LIST_EKREM, JSON.stringify(state.preferences.ekrem));
+                localStorage.setItem(LS_META, JSON.stringify({
                     activeProfile: state.activeProfile,
                     scores: state.scores,
-                    ekrem2061Unlocked: state.ekrem2061Unlocked,
-                    preferences: state.preferences,
                     checklist: state.checklist
                 }));
             } catch (e) { console.error(e); }
+        }
+
+        function getJobs(profId = state.activeProfile) {
+            return state.customJobs[profId] || OFFICIAL_JOBS[profId];
         }
 
         function fmtTR(num, dec = 5) {
@@ -640,24 +758,11 @@
             el.textContent = msg;
             c.appendChild(el);
             requestAnimationFrame(() => el.classList.remove("opacity-0", "translate-y-2"));
-            setTimeout(() => {
-                el.classList.add("opacity-0", "translate-y-2");
-                setTimeout(() => el.remove(), 300);
-            }, 3000);
-        }
-
-        function getActiveJobs(profId = state.activeProfile) {
-            return state.customJobs[profId] ? state.customJobs[profId] : DEFAULT_JOBS[profId];
-        }
-
-        function isJobEligibleNow(job, profId = state.activeProfile) {
-            if (job.status === "eligible") return true;
-            if (profId === "ekrem" && job.requires2061 && state.ekrem2061Unlocked) return true;
-            return false;
+            setTimeout(() => { el.classList.add("opacity-0", "translate-y-2"); setTimeout(() => el.remove(), 300); }, 3000);
         }
 
         // ============================================================================
-        // 5. GERİ SAYIM SAYACI (24 ARALIK 2026 23:59)
+        // 5. GERİ SAYIM SAYACI (24 ARALIK 2026 23:59:59 UTC+3)
         // ============================================================================
         function updateCountdown() {
             const target = new Date("2026-12-24T23:59:59+03:00").getTime();
@@ -668,31 +773,32 @@
             const h = Math.floor((diff / 3600000) % 24);
             const m = Math.floor((diff / 60000) % 60);
             const s = Math.floor((diff / 1000) % 60);
-            el.textContent = `KPSS-2026/2 Bitiş: ${d}g ${String(h).padStart(2,'0')}s ${String(m).padStart(2,'0')}d ${String(s).padStart(2,'0')}sn`;
+            el.textContent = `Son Başvuruya: ${d}g ${String(h).padStart(2,'0')}s ${String(m).padStart(2,'0')}d ${String(s).padStart(2,'0')}sn`;
         }
 
         // ============================================================================
-        // 6. PROFİL, PUAN SİMÜLATÖRÜ & GERÇEKÇİ YERLEŞME BANNERI
+        // 6. PROFİL GEÇİŞİ, SLIDER PUAN SİMÜLATÖRÜ & GERÇEKLİK PANELİ
         // ============================================================================
         function switchProfile(profId) {
             state.activeProfile = profId;
-            state.regionFilter = "all";
-            if (!state.preferences[profId] || state.preferences[profId].length === 0) {
-                autoGeneratePreferences("marmara", true);
-            }
+            state.quickFilter = "all";
             saveState();
             syncAllUI();
-            showToast(`${PROFILES[profId].name} profiline geçildi.`, "info");
+            showToast(`${PROFILES[profId].name} (${PROFILES[profId].tableLabel}) profiline geçildi.`, "info");
         }
 
         function updateLiveScore(val) {
-            const parsed = parseFloat(String(val).replace(",", "."));
-            if (!isNaN(parsed) && parsed >= 0 && parsed <= 100) {
-                state.scores[state.activeProfile] = parsed;
+            const num = parseFloat(String(val).replace(",", "."));
+            if (!isNaN(num) && num >= 50 && num <= 100) {
+                state.scores[state.activeProfile] = num;
                 saveState();
+                const sl = document.getElementById("score-slider");
+                const inp = document.getElementById("score-input");
+                if (sl) sl.value = num;
+                if (inp && document.activeElement !== inp) inp.value = num.toFixed(5);
+                document.getElementById(`lbl-score-${state.activeProfile}`).textContent = fmtTR(num, 5);
                 renderRealityCheck();
                 renderOsymList();
-                document.getElementById(`lbl-score-${state.activeProfile}`).textContent = fmtTR(parsed, 5);
             }
         }
 
@@ -701,27 +807,13 @@
             state.scores[p.id] = p.defaultScore;
             saveState();
             syncAllUI();
-            showToast(`Puan gerçek KPSS sonucuna (${fmtTR(p.defaultScore, 5)}) sıfırlandı.`, "info");
+            showToast(`Puan gerçek KPSS sonucunuza (${fmtTR(p.defaultScore, 5)}) sıfırlandı.`, "info");
         }
 
-        function toggleEkrem2061() {
-            state.ekrem2061Unlocked = !state.ekrem2061Unlocked;
-            if (!state.ekrem2061Unlocked) {
-                // Kapatılırsa listedeki 2061'leri güvenli şekilde çıkar
-                const jobs = getActiveJobs("ekrem");
-                const codes2061 = new Set(jobs.filter(j => j.requires2061).map(j => j.code));
-                state.preferences.ekrem = state.preferences.ekrem.filter(pr => !codes2061.has(pr.code));
-            }
-            saveState();
-            syncAllUI();
-            showToast(state.ekrem2061Unlocked ? "2061 (Makine) kadroları açıldı!" : "2061 (Makine) kadroları kilitlendi ve listeden çıkarıldı.", state.ekrem2061Unlocked ? "warning" : "info");
-        }
-
-        function renderProfileHeaderAndControls() {
+        function renderProfileControls() {
             const p = PROFILES[state.activeProfile];
             const score = state.scores[p.id];
 
-            // Profil kart vurgusu
             document.getElementById("card-prof-ersin").className = state.activeProfile === "ersin"
                 ? "rounded-2xl p-4 border-2 border-blue-600 bg-blue-50/40 shadow-sm transition cursor-pointer"
                 : "rounded-2xl p-4 border-2 border-slate-200 bg-white hover:border-slate-300 transition cursor-pointer opacity-80";
@@ -734,30 +826,37 @@
             document.getElementById("lbl-score-ersin").textContent = fmtTR(state.scores.ersin, 5);
             document.getElementById("lbl-score-ekrem").textContent = fmtTR(state.scores.ekrem, 5);
 
-            const ctrl = document.getElementById("profile-controls-bar");
-            ctrl.innerHTML = `
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    <div class="space-y-1 text-xs">
-                        <div class="font-extrabold text-slate-900">${escapeHTML(p.name)} — ${escapeHTML(p.education)}</div>
-                        <div class="text-slate-600">${escapeHTML(p.experience)}</div>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2 shrink-0 bg-slate-50 border border-slate-200 rounded-xl p-2">
-                        <label class="text-[11px] font-extrabold text-slate-700">Puan Simülatörü:</label>
-                        <input type="number" step="0.01" min="40" max="100" value="${score.toFixed(5)}" oninput="updateLiveScore(this.value)" class="w-24 px-2 py-1 rounded-lg border border-slate-300 bg-white font-mono font-bold text-xs text-slate-900 outline-none focus:border-blue-600">
-                        <button onclick="resetLiveScore()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold cursor-pointer">
-                            Sıfırla (${fmtTR(p.defaultScore, 5)})
-                        </button>
-                    </div>
+            // Strateji buton açıklamaları
+            if (p.id === "ersin") {
+                document.getElementById("desc-btn-ist").textContent = "İstanbul (2 Kadro / 4 Kontenjan): 202011403 ÇŞİDB + 202012719 SGK.";
+                document.getElementById("desc-btn-mar").textContent = "İstanbul (2) + tüm 3249 uzmanlık kadroları (9) + İzmir Ege Üni. 3001.";
+                document.getElementById("desc-btn-max").textContent = "Tüm 15 kesin uygun kadro (İstanbul → 3249 Uzmanlık → 3001).";
+                document.getElementById("qf-uzmanlik").textContent = "⭐ 3249 Bilgisayar";
+                document.getElementById("wrap-tgl-2061").classList.add("hidden");
+            } else {
+                document.getElementById("desc-btn-ist").textContent = "İstanbul (2 Kadro / 2 Kontenjan): 102011284 TÜİK B-Ehliyet + 102010654 DSİ.";
+                document.getElementById("desc-btn-mar").textContent = "İstanbul (2) + Marmara Çevre (4) + diğer B-Ehliyetli 6506 kadrolar (3).";
+                document.getElementById("desc-btn-max").textContent = "İstanbul (2) + 6506 (3) + Marmara (4) + en yüksek kontenjanlı 21 kadro = 30/30.";
+                document.getElementById("qf-uzmanlik").textContent = "⭐ 6506 B-Ehliyet";
+                document.getElementById("wrap-tgl-2061").classList.remove("hidden");
+            }
+
+            document.getElementById("profile-controls-bar").innerHTML = `
+                <div class="space-y-1 text-xs">
+                    <div class="font-extrabold text-slate-900">${escapeHTML(p.name)} — ${escapeHTML(p.education)}</div>
+                    <div class="text-slate-600">${escapeHTML(p.experience)}</div>
+                    ${p.id === "ekrem" ? `<div class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1 inline-block mt-1">ℹ Not: KPSS-2026/2 Tablo-1'de 2073 (Motorlu Araçlar) kadrosu 0 adettir; tüm başvurular 2001 ve 6506 (B Ehliyet) üzerinden yapılır.</div>` : ''}
                 </div>
-                ${state.activeProfile === "ekrem" ? `
-                    <label class="flex items-start sm:items-center gap-2.5 p-3 rounded-xl border ${state.ekrem2061Unlocked ? 'bg-amber-50 border-amber-400' : 'bg-rose-50/50 border-rose-200'} cursor-pointer select-none">
-                        <input type="checkbox" ${state.ekrem2061Unlocked ? 'checked' : ''} onchange="toggleEkrem2061()" class="w-4 h-4 mt-0.5 sm:mt-0 accent-amber-600 cursor-pointer shrink-0">
-                        <div class="text-xs">
-                            <span class="font-extrabold text-slate-900">2061 (Makine Teknolojisi — Alan Kodu 6033/6329) Kilidini Aç:</span>
-                            <span class="text-rose-800 font-semibold"> Sadece e-Devlet/Diplomanızda 6033/6329 Makine Alanı yazıyorsa açın; yoksa atamanız iptal edilir!</span>
-                        </div>
-                    </label>
-                ` : ''}
+                <div class="pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-xs font-extrabold text-slate-700">Canlı Puan Simülatörü:</span>
+                        <input id="score-input" type="number" step="0.01" min="50" max="100" value="${score.toFixed(5)}" oninput="updateLiveScore(this.value)" class="w-24 px-2 py-1 rounded-lg border border-slate-300 bg-slate-50 font-mono font-bold text-xs text-slate-900 outline-none focus:border-blue-600">
+                    </div>
+                    <input id="score-slider" type="range" min="50" max="100" step="0.05" value="${score}" oninput="updateLiveScore(this.value)" class="flex-1 accent-blue-600 cursor-pointer">
+                    <button onclick="resetLiveScore()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold cursor-pointer shrink-0">
+                        Gerçek Puanıma Sıfırla (${fmtTR(p.defaultScore, 5)})
+                    </button>
+                </div>
             `;
         }
 
@@ -766,155 +865,164 @@
             const score = state.scores[p.id];
             const banner = document.getElementById("reality-check-banner");
 
-            if (score >= 86.0) {
+            if (score >= 82) {
                 banner.className = "rounded-xl p-3.5 text-xs leading-relaxed border bg-emerald-500/20 border-emerald-400/40 text-emerald-50";
-                banner.innerHTML = `
-                    <div class="font-extrabold text-emerald-300 mb-1 flex items-center gap-1.5">
-                        <i data-lucide="trending-up" class="w-4 h-4"></i>
-                        Yüksek Yerleşme İhtimali (Simüle Puan: ${fmtTR(score, 5)})
-                    </div>
-                    <p>Girdiğiniz <strong>${fmtTR(score, 5)}</strong> puanı, ÖSYM KPSS-2026/1 İstanbul taban puan bandını (85,31+) karşılamaktadır. Merkezi atamada İstanbul kadrolarına yerleşme ihtimaliniz oldukça yüksektir.</p>
-                `;
-            } else if (state.activeProfile === "ersin") {
-                banner.className = "rounded-xl p-3.5 text-xs leading-relaxed border bg-amber-500/15 border-amber-400/40 text-amber-50";
-                banner.innerHTML = `
-                    <div class="font-extrabold text-amber-300 mb-1 flex items-center gap-1.5">
-                        <i data-lucide="alert-circle" class="w-4 h-4"></i>
-                        Şeffaf Gerçeklik Analizi (KPSS P93: ${fmtTR(score, 5)})
-                    </div>
-                    <p>Merkezi atamada (ÖSYM Tablo-2) İstanbul kadroları KPSS-2026/1'de <strong>85,31 – 88,78</strong> aralığında kapattı (Türkiye en düşük 3249 TCDD: <strong>70,83</strong>). Dolayısıyla <strong>${fmtTR(score, 2)}</strong> puanla ÖSYM merkezi atamada nitelik olarak <strong>%100 hatasız tercih yapabilirsiniz</strong> ancak İstanbul'a <strong>kesin yerleşme</strong> garantisi yoktur. İstanbul'da puanınız + 3+ yıl .NET CV'nizle <strong>gerçekçi/yüksek yerleşme ihtimali</strong> için paralel olarak <button onclick="switchMainTab('ist-channels')" class="underline font-extrabold text-amber-200 cursor-pointer">Sekme 2'deki İBB Kariyer (KPSS Şartsız), İŞKUR Kamu Kurası ve 50-55 Barajlı 4/B İstanbul</button> alımlarına başvurmanız kritik önem taşır!</p>
-                `;
+                banner.innerHTML = `<strong class="text-emerald-300">✅ Yüksek Yerleşme İhtimali (Simüle Puan: ${fmtTR(score, 2)}):</strong> Bu puan bandı KPSS-2026/2 İstanbul tahmini taban puanlarını (78–84) karşılamaktadır.`;
             } else {
                 banner.className = "rounded-xl p-3.5 text-xs leading-relaxed border bg-amber-500/15 border-amber-400/40 text-amber-50";
                 banner.innerHTML = `
-                    <div class="font-extrabold text-amber-300 mb-1 flex items-center gap-1.5">
-                        <i data-lucide="alert-circle" class="w-4 h-4"></i>
-                        Şeffaf Gerçeklik Analizi (KPSS P94: ${fmtTR(score, 5)})
-                    </div>
-                    <p>Merkezi atamada (ÖSYM Tablo-1) İstanbul 2001 kadroları <strong>95,95</strong> bandına çıktı (Türkiye en düşük ortaöğretim merkezi ataması <strong>68,86</strong>; 2061 İstanbul SGK Teknisyen <strong>80,32</strong>). Ancak <strong>${fmtTR(score, 2)} puanınız 60 KPSS barajını (+${fmtTR(score - 60, 2)} farkla) GEÇTİĞİ için</strong> <button onclick="switchMainTab('ist-channels')" class="underline font-extrabold text-amber-200 cursor-pointer">Sekme 2'deki İstanbul 60 barajlı 4/B Şoför/Destek alımları, İBB/İETT Motor Ustası (KPSS Şartsız, 7+ yıl VW deneyimi + SRC2) ve İŞKUR Kamu İşçi Kurası</button> en yüksek gerçek yerleşme yoludur!</p>
+                    <div class="font-extrabold text-amber-300 mb-1">⚠ Şeffaf Gerçekçilik Analizi (${p.exam}: ${fmtTR(score, 5)})</div>
+                    <p>Merkezi yerleştirmede (KPSS-2026/2) İstanbul kadroları çok sınırlı olduğundan (tahmini tabanlar: İstanbul 3249 ~81–84, İstanbul 3001 ~79–82, İstanbul 2001 B-Ehliyet ~76–80, İstanbul DSİ ~78–81; Anadolu yüksek kontenjanlı 2001 ~73–77) <strong>59,51 / 64,80</strong> puanla yerleşme ihtimali düşüktür; ancak tercih hakkınızı hatasız ve stratejik kullanmak ücretsiz ve risksizdir. İstanbul'da gerçekçi yerleşme için <button onclick="switchMainTab('ist-channels')" class="underline font-extrabold text-amber-200 cursor-pointer">Sekme 2'deki İBB Kariyer, İŞKUR ve Kariyer Kapısı kanallarını</button> mutlaka paralel yürütün.</p>
                 `;
             }
-            lucide.createIcons();
         }
 
         // ============================================================================
-        // 7. CORE FEATURE 1: 3 STRATEJİLİ İSTANBUL OTOMATİK TERCİH MOTORU
+        // 7. 3 OTOMATİK TERCİH MOTORU (%100 HATASIZ)
         // ============================================================================
         function autoGeneratePreferences(strategy, silent = false) {
             const pId = state.activeProfile;
-            const eligible = getActiveJobs(pId).filter(j => isJobEligibleNow(j, pId));
-
-            // Sıralama kuralı: en düşük 2026/1 taban puan (en yüksek şans), sonra yüksek kontenjan
-            const sortByChance = (a, b) => {
-                if (a.taban !== b.taban) return a.taban - b.taban;
-                return b.quota - a.quota;
-            };
-
-            const ist = eligible.filter(j => j.region === "istanbul").sort(sortByChance);
-            const mar = eligible.filter(j => j.region === "marmara").sort(sortByChance);
-            const dig = eligible.filter(j => j.region === "diger").sort(sortByChance);
-
+            const eligible = getJobs(pId).filter(j => j.status === "eligible");
             let selected = [];
             let label = "";
-            if (strategy === "istanbul") {
-                selected = ist.slice(0, 30);
-                label = "Sadece İstanbul (Hatasız)";
-            } else if (strategy === "marmara") {
-                selected = [...ist, ...mar].slice(0, 30);
-                label = "İstanbul + Marmara Çevre (Önerilen)";
+
+            if (pId === "ersin") {
+                const ist = eligible.filter(j => j.region === "istanbul").sort((a, b) => (b.isSpec - a.isSpec));
+                const specOther = eligible.filter(j => j.region !== "istanbul" && j.isSpec);
+                const other3001 = eligible.filter(j => j.region !== "istanbul" && !j.isSpec).sort((a, b) => b.quota - a.quota);
+                const ege = other3001.filter(j => j.code === "202012243");
+
+                if (strategy === "istanbul") {
+                    selected = ist;
+                    label = "Sadece İstanbul (Hatasız)";
+                } else if (strategy === "marmara") {
+                    selected = [...ist, ...specOther, ...ege];
+                    label = "İstanbul + 3249 Uzmanlık & Avantajlı";
+                } else {
+                    selected = [...ist, ...specOther, ...other3001].slice(0, 30);
+                    label = "İstanbul Öncelikli Tüm 15 Kesin Uygun Kadro";
+                }
             } else {
-                selected = [...ist, ...mar, ...dig].slice(0, 30);
-                label = "İstanbul Öncelikli 30'luk Maksimum Şans";
+                const ist = eligible.filter(j => j.region === "istanbul").sort((a, b) => (b.isSpec - a.isSpec));
+                const mar = eligible.filter(j => j.region === "marmara").sort((a, b) => b.quota - a.quota);
+                const specOther = eligible.filter(j => j.region !== "istanbul" && j.isSpec).sort((a, b) => b.quota - a.quota);
+                const usedCodes = new Set([...ist, ...mar, ...specOther].map(j => j.code));
+                const rest = eligible.filter(j => !usedCodes.has(j.code)).sort((a, b) => b.quota - a.quota);
+
+                if (strategy === "istanbul") {
+                    selected = ist;
+                    label = "Sadece İstanbul (Hatasız)";
+                } else if (strategy === "marmara") {
+                    selected = [...ist, ...mar, ...specOther];
+                    label = "İstanbul + Marmara Çevre & B-Ehliyetli (6506)";
+                } else {
+                    selected = [...ist, ...specOther, ...mar, ...rest].slice(0, 30);
+                    label = "İstanbul Öncelikli 30/30 Maksimum Şans";
+                }
             }
 
             state.preferences[pId] = selected.map(j => ({
                 code: j.code, inst: j.inst, title: j.title, city: j.city,
-                district: j.district, quota: j.quota, taban: j.taban, region: j.region
+                district: j.district, quota: j.quota, isSpec: j.isSpec, region: j.region
             }));
-
             saveState();
             if (!silent) {
                 syncAllUI();
-                showToast(`✅ ${label}: ${selected.length} hatasız tercih otomatik oluşturuldu!`, "success");
+                showToast(`✅ ${label}: ${selected.length} hatasız tercih oluşturuldu!`, "success");
             }
         }
 
         // ============================================================================
-        // 8. SEKME 1: İSTANBUL & ÖSYM KADROLARI
+        // 8. SEKME 1: KPSS-2026/2 RESMİ KADROLAR
         // ============================================================================
-        function setRegionFilter(rf) {
-            state.regionFilter = rf;
+        function setQuickFilter(qf) {
+            state.quickFilter = qf;
             renderOsymList();
+        }
+
+        function toggleFilterFlags() {
+            state.onlyEligible = document.getElementById("tgl-only-eligible").checked;
+            state.showBlocked = document.getElementById("tgl-show-blocked").checked;
+            renderOsymList();
+        }
+
+        function toggle2061Mode() {
+            state.show2061 = document.getElementById("tgl-show-2061").checked;
+            renderOsymList();
+            if (state.show2061) showToast("⚠ 2061 (Makine) kadroları uyarı altında görüntülendi. Otomatik motorlara eklenmez!", "warning");
         }
 
         function renderOsymList() {
             const pId = state.activeProfile;
             const score = state.scores[pId];
-            const allJobs = getActiveJobs(pId);
+            const allJobs = getJobs(pId);
 
-            // Bölge buton stilleri
-            ["all", "istanbul", "marmara", "diger", "blocked"].forEach(rf => {
-                const btn = document.getElementById(`rf-${rf}`);
-                if (state.regionFilter === rf) {
-                    btn.className = rf === "blocked"
-                        ? "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-600 text-white shadow-xs transition cursor-pointer"
-                        : "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#0f172a] text-white shadow-xs transition cursor-pointer";
-                } else {
-                    btn.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer";
-                }
+            ["all", "istanbul", "marmara", "uzmanlik", "memur", "kit", "sozlesmeli"].forEach(qf => {
+                const btn = document.getElementById(`qf-${qf}`);
+                btn.className = state.quickFilter === qf
+                    ? "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#0f172a] text-white shadow-xs transition cursor-pointer"
+                    : "px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer";
             });
 
             const q = document.getElementById("osym-search").value.trim().toLowerCase();
             let list = allJobs.filter(j => {
-                const ok = isJobEligibleNow(j, pId);
-                if (state.regionFilter === "blocked") return !ok;
-                if (!ok) return false;
-                if (state.regionFilter === "istanbul") return j.region === "istanbul";
-                if (state.regionFilter === "marmara") return j.region === "istanbul" || j.region === "marmara";
-                if (state.regionFilter === "diger") return j.region === "diger";
+                if (j.status === "teyit2061" && !state.show2061) return false;
+                if ((j.status === "blocked" || j.status === "trap") && !state.showBlocked) return false;
+                if (state.onlyEligible && !state.showBlocked && !state.show2061 && j.status !== "eligible") return false;
+
+                if (state.quickFilter === "istanbul" && j.region !== "istanbul") return false;
+                if (state.quickFilter === "marmara" && j.region !== "marmara") return false;
+                if (state.quickFilter === "uzmanlik" && !j.isSpec) return false;
+                if (state.quickFilter === "memur" && j.type !== "MEMUR") return false;
+                if (state.quickFilter === "kit" && !j.type.includes("KİT")) return false;
+                if (state.quickFilter === "sozlesmeli" && j.type !== "SÖZLEŞMELİ PERSONEL") return false;
+
+                if (q) {
+                    const hay = `${j.code} ${j.sbb} ${j.inst} ${j.title} ${j.city} ${j.district} ${j.nits.join(" ")}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
                 return true;
             });
 
-            if (q) {
-                list = list.filter(j =>
-                    j.code.includes(q) ||
-                    j.inst.toLowerCase().includes(q) ||
-                    j.title.toLowerCase().includes(q) ||
-                    j.city.toLowerCase().includes(q) ||
-                    j.district.toLowerCase().includes(q) ||
-                    j.nits.some(n => n.includes(q))
-                );
-            }
-
-            // İstanbul öncelikli sırala
             const regOrder = { istanbul: 0, marmara: 1, diger: 2 };
-            list.sort((a, b) => (regOrder[a.region] - regOrder[b.region]) || (a.taban - b.taban));
+            const stOrder = { eligible: 0, teyit2061: 1, blocked: 2, trap: 3 };
+            list.sort((a, b) => (stOrder[a.status] - stOrder[b.status]) || (regOrder[a.region] - regOrder[b.region]) || (b.isSpec - a.isSpec) || (b.quota - a.quota));
+
+            const totalQuota = list.reduce((s, x) => s + x.quota, 0);
+            document.getElementById("osym-count-bar").textContent = `Gösterilen: ${list.length} kadro (${totalQuota} kontenjan)`;
 
             const container = document.getElementById("osym-cards-container");
             if (!list.length) {
-                container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">Seçili filtreye uygun kadro bulunamadı.</div>`;
+                container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">Seçili filtrelere uygun kadro bulunamadı.</div>`;
                 return;
             }
 
             const userPrefs = state.preferences[pId];
             container.innerHTML = list.map(job => {
-                const ok = isJobEligibleNow(job, pId);
+                const isOk = job.status === "eligible";
                 const added = userPrefs.some(pr => pr.code === job.code);
-                const delta = score - job.taban;
-                const probPct = Math.max(5, Math.min(98, Math.round(50 + delta * 3.5)));
-                const probColor = delta >= 0 ? "bg-emerald-500" : (delta > -10 ? "bg-amber-500" : "bg-rose-500");
+                const delta = score - job.estTaban;
+                const probPct = Math.max(6, Math.min(98, Math.round(50 + delta * 3.2)));
+                const probColor = delta >= 0 ? "bg-emerald-500" : (delta > -12 ? "bg-amber-500" : "bg-rose-500");
+
+                const statusBadge = job.status === "eligible"
+                    ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">✅ KESİN UYGUN</span>`
+                    : (job.status === "trap"
+                        ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-600 text-white">⛔ TUZAK KOD</span>`
+                        : (job.status === "teyit2061"
+                            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">⚠ DİPLOMA TEYİDİ GEREKLİ</span>`
+                            : `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-100 text-rose-800">⛔ BLOKE - EKSİK BELGE</span>`));
 
                 const nitChips = job.nits.map(c => {
-                    const isTrap = (c === "3248" && pId === "ersin") || PROFILES[pId].blockedCodes.includes(c);
-                    const isOwned = PROFILES[pId].verifiedCodes.includes(c) || (c === "2061" && state.ekrem2061Unlocked);
-                    const cls = isTrap
-                        ? "bg-rose-50 text-rose-700 border-rose-300"
-                        : (isOwned ? "bg-emerald-50 text-emerald-800 border-emerald-200" : "bg-slate-100 text-slate-700 border-slate-200");
-                    return `<button type="button" onclick="openCodeModal('${c}')" class="px-1.5 py-0.5 rounded border font-mono font-bold text-[11px] hover:scale-105 transition cursor-pointer ${cls}">${c}</button>`;
+                    const isOwned = PROFILES[pId].ownedCodes.includes(c);
+                    const isMiss = PROFILES[pId].missingCodes.includes(c);
+                    const cls = isMiss ? "bg-rose-50 text-rose-700 border-rose-300" : (isOwned ? "bg-emerald-50 text-emerald-800 border-emerald-200" : "bg-slate-100 text-slate-700 border-slate-200");
+                    const tip = QUAL_DICT[c] ? QUAL_DICT[c].text : "Resmi ÖSYM Kodu";
+                    return `<button type="button" title="${escapeHTML(tip)}" onclick="openCodeModal('${c}')" class="px-1.5 py-0.5 rounded border font-mono font-bold text-[11px] hover:scale-105 transition cursor-pointer ${cls}">${c}</button>`;
                 }).join("");
 
                 return `
-                <article class="bg-white rounded-2xl border ${added ? 'border-blue-600 ring-2 ring-blue-500/15' : (!ok ? 'border-rose-200 bg-rose-50/20' : 'border-slate-200')} p-4 shadow-2xs hover:shadow-md transition">
+                <article class="bg-white rounded-2xl border ${added ? 'border-blue-600 ring-2 ring-blue-500/15' : (!isOk ? 'border-rose-200 bg-rose-50/15' : 'border-slate-200')} p-4 shadow-2xs hover:shadow-md transition">
                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div class="space-y-2 flex-1 min-w-0">
                             <div class="flex flex-wrap items-center gap-1.5">
@@ -922,11 +1030,12 @@
                                     <span>${job.code}</span>
                                     <i data-lucide="copy" class="w-3 h-3 text-blue-400"></i>
                                 </button>
+                                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[10px]">SBB:${job.sbb}</span>
                                 ${job.region === 'istanbul' ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white">🏙️ İSTANBUL</span>` : ''}
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-800">${escapeHTML(job.city)} / ${escapeHTML(job.district)}</span>
-                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-800">${escapeHTML(job.type)}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-800">${escapeHTML(job.type)}${job.sinif ? ` (${job.sinif} Der.${job.derece})` : ''}</span>
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800">Adet: ${job.quota}</span>
-                                ${ok ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">✅ %100 Uygun</span>` : `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-100 text-rose-800">⛔ Bloke / Kilitli</span>`}
+                                ${statusBadge}
                             </div>
 
                             <div>
@@ -939,23 +1048,22 @@
                                 ${nitChips}
                             </div>
 
-                            ${!ok && job.reason ? `<div class="rounded-lg bg-rose-50 border border-rose-200 px-3 py-1.5 text-[11px] font-bold text-rose-800">⚠ ${escapeHTML(job.reason)}</div>` : ''}
+                            ${job.reason ? `<div class="rounded-lg bg-rose-50 border border-rose-200 px-3 py-1.5 text-[11px] font-bold text-rose-800">⚠ ${escapeHTML(job.reason)}</div>` : ''}
                         </div>
 
-                        <!-- Sağ: Taban Puan, Fark & Ekle -->
                         <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 shrink-0 sm:w-40">
                             <div class="text-left sm:text-right w-full">
-                                <div class="text-[10px] font-bold uppercase text-slate-400">2026/1 Taban ${job.verified ? '(Resmi)' : '(Tahmini)'}</div>
-                                <div class="text-sm font-extrabold font-mono text-slate-900">${fmtTR(job.taban, 2)}</div>
+                                <div class="text-[10px] font-bold uppercase text-slate-400">Tahmini Taban</div>
+                                <div class="text-sm font-extrabold font-mono text-slate-900">~${fmtTR(job.estTaban, 1)}</div>
                                 <div class="text-[11px] font-bold ${delta >= 0 ? 'text-emerald-600' : 'text-rose-600'}">
-                                    Fark: ${delta >= 0 ? '+' : ''}${fmtTR(delta, 2)} puan
+                                    Fark: ${delta >= 0 ? '+' : ''}${fmtTR(delta, 2)}
                                 </div>
                                 <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1">
                                     <div class="h-full ${probColor}" style="width:${probPct}%"></div>
                                 </div>
                             </div>
 
-                            ${ok ? (added ? `
+                            ${isOk ? (added ? `
                                 <button onclick="removePreference('${job.code}')" class="w-full sm:w-auto px-3 py-2 rounded-xl bg-emerald-600 hover:bg-rose-600 text-white text-xs font-bold transition cursor-pointer">
                                     ✓ Listede (Çıkar)
                                 </button>
@@ -968,111 +1076,90 @@
                             `}
                         </div>
                     </div>
-                </article>
-                `;
+                </article>`;
             }).join("");
-
             lucide.createIcons();
         }
 
         // ============================================================================
-        // 9. SEKME 2: İSTANBUL GERÇEKÇİ YERLEŞME KANALLARI & CHECKLIST
+        // 9. SEKME 2: İSTANBUL GERÇEKÇİ KANALLAR & e-DEVLET KONTROL LİSTESİ
         // ============================================================================
         function renderIstanbulChannels() {
-            const pId = state.activeProfile;
-            const p = PROFILES[pId];
-            const score = state.scores[pId];
-
-            const cards = pId === "ersin" ? [
+            const p = PROFILES[state.activeProfile];
+            const channels = [
                 {
-                    title: "İBB Kariyer — İSBAK / BELBİM / İSKİ (.NET & IT Destek)",
+                    title: "Kariyer Kapısı — 4/B Sözleşmeli & Kurum İlanları",
+                    tag: "Resmi Cumhurbaşkanlığı Portalı • İstanbul İlanları",
+                    desc: p.id === "ersin"
+                        ? "50–55 KPSS barajlı İstanbul üniversite ve bakanlık 4/B sözleşmeli bilişim/büro ilanlarına başvurabilirsiniz (60 barajlı ilanlarda 59,51 puan baraj altında kalır)."
+                        : "64,80794 P94 puanınızla 60 barajlı İstanbul 4/B Şoför (B Ehliyet + SRC2) ve Destek Personeli ilanlarına doğrudan başvurabilirsiniz.",
+                    url: "https://isealimkariyerkapisi.cbiko.gov.tr/",
+                    btn: "isealimkariyerkapisi.cbiko.gov.tr"
+                },
+                {
+                    title: p.id === "ersin" ? "İBB Kariyer — İSBAK A.Ş. / BELBİM / İSKİ (.NET & IT)" : "İBB Kariyer — İETT Otobüs Motor/Mekanik Ustası & Şoför",
                     tag: "KPSS Şartsız • %98 CV Uyumu • İstanbul",
-                    desc: "59,51 puan merkezi atama için düşük olsa da 3+ yıl C#/.NET Core/WPF/SQL Server deneyiminiz ve 15 yazılım sertifikanızla İBB iştiraklerinde KPSS şartsız daimi kadro şansınız en yüksektir.",
+                    desc: p.id === "ersin"
+                        ? "3+ yıl C#/.NET Core/WPF/SQL Server/DevExpress deneyiminiz ve 32 sertifikanızla İstanbul'da KPSS puanı olmadan en yüksek yerleşme şansına sahip kanaldır."
+                        : "7+ yıl Volkswagen Yetkili Servis mekanik ustalığı, B Ehliyet, SRC2 ve Psikoteknik belgelerinizle İETT ve İBB iştiraklerinde KPSS şartsız en güçlü yerleşme yoludur.",
                     url: "https://kariyer.ibb.istanbul/",
                     btn: "kariyer.ibb.istanbul"
                 },
                 {
-                    title: "İŞKUR Kamu Sürekli İşçisi — İstanbul Kurumları",
-                    tag: "KPSS Şartsız • Noter Kurası / Uygulamalı",
-                    desc: "İstanbul'daki devlet hastaneleri, üniversiteler ve bakanlık birimlerinin sürekli işçi (Bilişim / Büro / Teknik) alımları KPSS puanı olmadan noter kurası ile yapılır.",
+                    title: "İŞKUR Kamu Sürekli İşçi Kuraları (İstanbul)",
+                    tag: "KPSS Şartsız • Noter Kurası / Mesleki Uygulama",
+                    desc: "İstanbul'daki devlet hastaneleri, üniversiteler ve bakanlıkların sürekli işçi alımları KPSS puanı olmadan noter kurası ve mülakat/uygulama ile yapılır.",
                     url: "https://esube.iskur.gov.tr/",
                     btn: "esube.iskur.gov.tr"
                 },
                 {
-                    title: "Kariyer Kapısı — 50–55 Barajlı 4/B Sözleşmeli Alımlar",
-                    tag: `Puanınız: ${fmtTR(score, 2)} • 60 Barajına -0,49 Fark Uyarısı`,
-                    desc: "50 ve 55 KPSS barajlı 4/B sözleşmeli ilanlara rahatlıkla başvurabilirsiniz. DİKKAT: 60 barajlı ilanlara (örn. Siber Güvenlik Bşk.) 59,51331 puanla (-0,48669 fark) sistem başvuruya izin vermez.",
-                    url: "https://kariyerkapisi.cbiko.gov.tr/",
-                    btn: "kariyerkapisi.cbiko.gov.tr"
-                }
-            ] : [
-                {
-                    title: "İBB Kariyer & İETT — Otobüs Motor / Mekanik Ustası & Şoför",
-                    tag: "KPSS Şartsız • %98 CV Uyumu • İstanbul",
-                    desc: "7+ yıl Volkswagen Yetkili Servis mekanik ustalığı, Bölüm Şefliği, B Ehliyet, SRC2 ve Psikoteknik belgelerinizle İstanbul'da KPSS şartsız en yüksek yerleşme şansına sahip kanaldır.",
-                    url: "https://kariyer.ibb.istanbul/",
-                    btn: "kariyer.ibb.istanbul"
-                },
-                {
-                    title: "Kariyer Kapısı — 60 Barajlı İstanbul 4/B Şoför / Destek İlanları",
-                    tag: `60 Barajını +${fmtTR(score - 60, 2)} Puanla GEÇİYOR!`,
-                    desc: "64,80794 P94 puanınızla 60 barajlı İstanbul üniversite (Marmara Üni. Göztepe Şoför vb.) ve bakanlık 4/B sözleşmeli alımlarına doğrudan başvurabilirsiniz.",
-                    url: "https://kariyerkapisi.cbiko.gov.tr/",
-                    btn: "kariyerkapisi.cbiko.gov.tr"
-                },
-                {
-                    title: "İŞKUR Kamu Sürekli İşçisi — İstanbul Bakım-Onarım & Şoför",
-                    tag: "KPSS Şartsız • Noter Kurası / Uygulamalı",
-                    desc: "İstanbul kamu kurumlarının motor mekanik bakım, teknik servis ve şoför sürekli işçi alımları KPSS puanı olmadan kura ve mesleki uygulama ile gerçekleşir.",
-                    url: "https://esube.iskur.gov.tr/",
-                    btn: "esube.iskur.gov.tr"
+                    title: "Üniversite & Belediye 4/B Sözleşmeli İlanları (İstanbul)",
+                    tag: "Doğrudan Kurum Duyuruları",
+                    desc: "İstanbul'daki devlet üniversiteleri (İÜ, İTÜ, Marmara, YTÜ, Cerrahpaşa) ve ilçe belediyelerinin yıl içi 4/B ve sözleşmeli personel duyurularını düzenli takip edin.",
+                    url: "https://kamuilan.sbb.gov.tr/",
+                    btn: "kamuilan.sbb.gov.tr"
                 }
             ];
 
-            document.getElementById("ist-channels-content").innerHTML = `
-                <div class="grid grid-cols-1 gap-3.5">
-                    ${cards.map(c => `
-                        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div class="space-y-1.5">
-                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold">${escapeHTML(c.tag)}</span>
-                                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHTML(c.title)}</h3>
-                                <p class="text-xs text-slate-600 leading-relaxed">${escapeHTML(c.desc)}</p>
-                            </div>
-                            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-bold shrink-0 transition">
-                                <span>${escapeHTML(c.btn)}</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                            </a>
-                        </div>
-                    `).join("")}
+            document.getElementById("ist-channels-content").innerHTML = channels.map(c => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold">${escapeHTML(c.tag)}</span>
+                        <h3 class="text-sm font-extrabold text-slate-900">${escapeHTML(c.title)}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">${escapeHTML(c.desc)}</p>
+                    </div>
+                    <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-bold shrink-0 transition">
+                        <span>${escapeHTML(c.btn)}</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
                 </div>
-            `;
+            `).join("");
 
-            // Checklist render
             const cl = p.checklist;
-            const doneCount = cl.filter(item => state.checklist[item.id]).length;
-            document.getElementById("checklist-progress").textContent = `${doneCount}/${cl.length} Hazır`;
+            const done = cl.filter(i => state.checklist[i.id]).length;
+            document.getElementById("checklist-progress").textContent = `${done}/${cl.length} Hazır`;
             document.getElementById("checklist-container").innerHTML = cl.map(item => `
                 <label class="flex items-start gap-2.5 p-3 rounded-xl border ${state.checklist[item.id] ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50 border-slate-200'} cursor-pointer transition">
-                    <input type="checkbox" ${state.checklist[item.id] ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')" class="w-4 h-4 mt-0.5 accent-emerald-600 cursor-pointer shrink-0">
+                    <input type="checkbox" ${state.checklist[item.id] ? 'checked' : ''} onchange="toggleChecklist('${item.id}')" class="w-4 h-4 mt-0.5 accent-emerald-600 cursor-pointer shrink-0">
                     <span class="text-xs font-semibold ${state.checklist[item.id] ? 'line-through text-slate-500' : 'text-slate-800'}">${escapeHTML(item.label)}</span>
                 </label>
             `).join("");
             lucide.createIcons();
         }
 
-        function toggleChecklistItem(id) {
+        function toggleChecklist(id) {
             state.checklist[id] = !state.checklist[id];
             saveState();
             renderIstanbulChannels();
         }
 
         // ============================================================================
-        // 10. SEKME 3: CANLI KPSS-2026/2 PDF.JS AYRIŞTIRICI & SİMÜLASYON
+        // 10. SEKME 3: CANLI PDF.JS AYRIŞTIRICI
         // ============================================================================
         async function handlePdfFileUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
-            showToast(`"${file.name}" PDF.js ile okunuyor...`, "info");
+            showToast(`"${file.name}" PDF.js ile ayrıştırılıyor...`, "info");
             try {
                 const buf = await file.arrayBuffer();
                 const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
@@ -1082,121 +1169,42 @@
                     const content = await page.getTextContent();
                     text += content.items.map(it => it.str).join(" ") + "\n";
                 }
-                parseOsym2026_2Text(text, file.name);
+                const matches = [...text.matchAll(/\b([12]0\d{7})\b/g)];
+                const box = document.getElementById("pdf-result-box");
+                box.classList.remove("hidden");
+                box.textContent = `✓ "${file.name}" tarandı: Toplam ${matches.length} adet 9 haneli ÖSYM kadro kodu tespit edildi. Mevcut yerleşik KPSS-2026/2 veritabanı korunmaktadır.`;
+                showToast(`PDF tarandı: ${matches.length} kadro kodu bulundu.`, "success");
             } catch (e) {
                 console.error(e);
-                showToast("PDF okunurken hata oluştu. Lütfen geçerli bir ÖSYM PDF'i seçin.", "error");
+                showToast("PDF okunurken hata oluştu.", "error");
             }
         }
 
-        function runSimulationTest2026_2() {
-            const pId = state.activeProfile;
-            const sample = pId === "ersin"
-                ? `202011101 İSTANBUL ÜNİVERSİTESİ SÖZLEŞMELİ TEKNİKER İSTANBUL FATİH 2 3249 6225
-                   202011108 TCDD İŞLETMESİ GENEL MÜDÜRLÜĞÜ KİT SÖZLEŞMELİ MEMUR İSTANBUL BAKIRKÖY 1 1101 3249 7300 7327
-                   202011115 SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI SÖZLEŞMELİ DESTEK PERSONELİ İSTANBUL BAĞCILAR 3 3001 7348
-                   202011122 AVRUPA BİRLİĞİ BAŞKANLIĞI MEMUR TEKNİKER İSTANBUL MERKEZ 1 3248`
-                : `102011201 İSTANBUL TEKNİK ÜNİVERSİTESİ SÖZLEŞMELİ TEKNİSYEN İSTANBUL SARIYER 2 2073 7248
-                   102011208 ULAŞTIRMA VE ALTYAPI BAKANLIĞI SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR) İSTANBUL BAKIRKÖY 2 2001 6506 7302 7348
-                   102011215 METEOROLOJİ GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ DESTEK PERSONELİ İSTANBUL TÜM İLÇELER 1 2001 6262 7348
-                   102011222 HAZİNE VE MALİYE BAKANLIĞI MEMUR ŞOFÖR İSTANBUL MERKEZ 2 2001 6512 7302`;
-            parseOsym2026_2Text(sample, "KPSS-2026/2 Simülasyon Testi");
-        }
-
-        function parseOsym2026_2Text(text, label) {
-            const pId = state.activeProfile;
-            const p = PROFILES[pId];
-            const regex = /\b([12]0[12]\d{6})\b/g;
-            const matches = [...text.matchAll(regex)];
-            if (!matches.length) {
-                showToast("PDF içinde 9 haneli ÖSYM kadro kodu bulunamadı.", "error");
-                return;
-            }
-
-            const marmaraCities = ["KOCAELİ", "YALOVA", "KIRKLARELİ", "TEKİRDAĞ", "SAKARYA", "BURSA", "EDİRNE"];
-            const parsed = [];
-            const seen = new Set();
-
-            for (let i = 0; i < matches.length; i++) {
-                const code = matches[i][1];
-                if (seen.has(code)) continue;
-                seen.add(code);
-                const start = matches[i].index;
-                const end = i + 1 < matches.length ? matches[i + 1].index : Math.min(text.length, start + 240);
-                const chunk = text.slice(start, end).replace(/\s+/g, " ").trim();
-                const upper = chunk.toUpperCase();
-
-                const nits = [...new Set([...chunk.matchAll(/\b([12367]\d{3})\b/g)].map(m => m[1]))].filter(n => n !== "2026" && n !== "2025");
-                const hasEdu = pId === "ersin"
-                    ? (nits.includes("3249") || nits.includes("3001"))
-                    : (nits.includes("2073") || nits.includes("2001") || (state.ekrem2061Unlocked && nits.includes("2061")));
-                const hasBlocked = nits.some(n => p.blockedCodes.includes(n));
-                const isTrap3248 = pId === "ersin" && nits.includes("3248") && !nits.includes("3249");
-
-                if (!hasEdu && !isTrap3248) continue;
-
-                const isIst = upper.includes("İSTANBUL") || upper.includes("ISTANBUL");
-                const marCity = marmaraCities.find(c => upper.includes(c));
-                const region = isIst ? "istanbul" : (marCity ? "marmara" : "diger");
-                const status = isTrap3248 ? "trap" : (hasBlocked ? "blocked" : "eligible");
-
-                parsed.push({
-                    code, sbb: "2026/2",
-                    inst: chunk.slice(10, 65).trim() || "ÖSYM 2026/2 Kurumu",
-                    type: upper.includes("KİT") ? "KİT Sözleşmeli" : (upper.includes("SÖZLEŞMELİ") ? "Sözleşmeli" : "Memur"),
-                    title: upper.includes("TEKNİKER") ? "Tekniker" : (upper.includes("TEKNİSYEN") ? "Teknisyen" : (upper.includes("ŞOFÖR") ? "Şoför" : "Memur / Destek")),
-                    city: isIst ? "İSTANBUL" : (marCity || "TÜRKİYE"),
-                    district: "Kılavuz Detayı",
-                    quota: 1,
-                    nits: nits.length ? nits : [pId === "ersin" ? "3001" : "2001"],
-                    taban: 85.00, verified: false, region, status,
-                    reason: isTrap3248 ? "TUZAK KOD (3248): 3249 YOK!" : (hasBlocked ? "Eksik Belge / Ehliyet Kalkanı" : "")
-                });
-            }
-
-            state.lastParsed2026_2 = { jobs: parsed, label };
-            state.customJobs[pId] = parsed;
-            const istElig = parsed.filter(j => j.status === "eligible" && j.region === "istanbul").length;
-            const totalElig = parsed.filter(j => j.status === "eligible").length;
-
-            document.getElementById("dataset-badge").innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> ${escapeHTML(label)}`;
-            document.getElementById("btn-restore-2026-1").classList.remove("hidden");
-            const box = document.getElementById("pdf-result-box");
-            box.classList.remove("hidden");
-            document.getElementById("pdf-result-summary").textContent = `✓ "${label}" analiz edildi: ${p.name} için ${totalElig} adet %100 uygun kadro (${istElig} adet İSTANBUL) bulundu!`;
-            renderOsymList();
-            showToast(`KPSS-2026/2 analizi tamamlandı: ${istElig} İstanbul kadrosu bulundu!`, "success");
-        }
-
-        function applyParsed2026_2ToIstanbul() {
-            autoGeneratePreferences("istanbul");
-            switchMainTab("osym-list");
-        }
-
-        function restoreDefault2026_1() {
+        function restoreOfficialDataset() {
             state.customJobs[state.activeProfile] = null;
-            document.getElementById("dataset-badge").innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> KPSS-2026/1 Resmi Veri`;
-            document.getElementById("btn-restore-2026-1").classList.add("hidden");
-            document.getElementById("pdf-result-box").classList.add("hidden");
+            document.getElementById("btn-restore-official").classList.add("hidden");
             renderOsymList();
-            showToast("Resmi KPSS-2026/1 veritabanına dönüldü.", "info");
+            showToast("Yerleşik KPSS-2026/2 veritabanına dönüldü.", "info");
         }
 
         // ============================================================================
-        // 11. SEKME 4: NİTELİK SÖZLÜĞÜ (ERSİN & EKREM YAN YANA)
+        // 11. SEKME 4: RESMİ NİTELİK & ÖZEL KOŞULLAR SÖZLÜĞÜ
         // ============================================================================
         function renderQualDictionary() {
+            const p = PROFILES[state.activeProfile];
             const q = document.getElementById("dict-search").value.trim().toLowerCase();
-            const badge = (st) => {
-                if (st === "ok") return `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">✅ Uygun</span>`;
-                if (st === "trap") return `<span class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold text-[10px]">⛔ TUZAK</span>`;
-                if (st === "cond") return `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10px]">⚠ Teyit</span>`;
-                if (st === "no") return `<span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-bold text-[10px]">❌ Yok</span>`;
-                return `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-400 font-semibold text-[10px]">—</span>`;
-            };
-
             const rows = Object.entries(QUAL_DICT).filter(([k, v]) => !q || k.includes(q) || v.text.toLowerCase().includes(q) || v.cat.toLowerCase().includes(q));
-            document.getElementById("dict-table-container").innerHTML = rows.map(([code, info]) => `
+
+            document.getElementById("dict-table-container").innerHTML = rows.map(([code, info]) => {
+                const owned = p.ownedCodes.includes(code);
+                const miss = p.missingCodes.includes(code);
+                const badge = owned
+                    ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 font-extrabold text-[10px]">✅ SAHİP</span>`
+                    : (miss
+                        ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 font-extrabold text-[10px]">❌ YOK</span>`
+                        : `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 font-bold text-[10px]">—</span>`);
+
+                return `
                 <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div class="space-y-0.5">
                         <div class="flex items-center gap-2">
@@ -1205,27 +1213,47 @@
                         </div>
                         <p class="text-[11px] text-slate-700">${escapeHTML(info.text)}</p>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0 text-[11px]">
-                        <span class="text-slate-500">Ersin:</span> ${badge(info.ersin)}
-                        <span class="text-slate-500 ml-1">Ekrem:</span> ${badge(info.ekrem)}
-                    </div>
-                </div>
-            `).join("") || `<p class="text-xs text-slate-500 text-center py-6">Sonuç bulunamadı.</p>`;
+                    <div class="shrink-0">${badge}</div>
+                </div>`;
+            }).join("") || `<p class="text-xs text-slate-500 text-center py-6">Sonuç bulunamadı.</p>`;
         }
 
         // ============================================================================
-        // 12. SAĞ SABİT 30'LUK TERCİH ÇİZELGESİ & DIŞA AKTARMA
+        // 12. SAĞ SABİT 30'LUK ÇİZELGE, MANUEL EKLEME, AKILLI SIRALA & DIŞA AKTARMA
         // ============================================================================
         function addPreference(code) {
             const pId = state.activeProfile;
             if (state.preferences[pId].length >= 30) { showToast("En fazla 30 tercih ekleyebilirsiniz!", "warning"); return; }
-            if (state.preferences[pId].some(x => x.code === code)) return;
-            const job = getActiveJobs(pId).find(j => j.code === code);
-            if (!job || !isJobEligibleNow(job, pId)) { showToast("Bu kadro Hatasızlık Kalkanı tarafından engellendi!", "error"); return; }
-            state.preferences[pId].push({ code: job.code, inst: job.inst, title: job.title, city: job.city, district: job.district, quota: job.quota, taban: job.taban, region: job.region });
+            if (state.preferences[pId].some(x => x.code === code)) { showToast("Bu kod zaten listenizde.", "info"); return; }
+            const job = getJobs(pId).find(j => j.code === code);
+            if (!job || job.status !== "eligible") { showToast("Bu kadro Hatasızlık Kalkanı tarafından engellendi!", "error"); return; }
+            state.preferences[pId].push({ code: job.code, inst: job.inst, title: job.title, city: job.city, district: job.district, quota: job.quota, isSpec: job.isSpec, region: job.region });
             saveState();
             syncAllUI();
             showToast(`${code} tercih listenize eklendi.`, "success");
+        }
+
+        function addManualCode() {
+            const inp = document.getElementById("manual-code-input");
+            const code = inp.value.trim();
+            if (!/^\d{9}$/.test(code)) { showToast("Lütfen 9 haneli geçerli bir ÖSYM kodu girin.", "error"); return; }
+            const pId = state.activeProfile;
+            if (state.preferences[pId].length >= 30) { showToast("En fazla 30 tercih ekleyebilirsiniz!", "warning"); return; }
+            if (state.preferences[pId].some(x => x.code === code)) { showToast("Bu kod zaten listenizde.", "info"); return; }
+
+            const existing = getJobs(pId).find(j => j.code === code);
+            if (existing && existing.status !== "eligible") {
+                showToast(`⛔ ${code} kadrosu bu aday için UYGUN DEĞİL (${existing.reason})!`, "error");
+                return;
+            }
+            state.preferences[pId].push(existing
+                ? { code: existing.code, inst: existing.inst, title: existing.title, city: existing.city, district: existing.district, quota: existing.quota, isSpec: existing.isSpec, region: existing.region }
+                : { code, inst: "Manuel Eklenen Kadro", title: "ÖSYM Kılavuz Kodu", city: "TÜRKİYE", district: "-", quota: 1, isSpec: false, region: "diger" }
+            );
+            inp.value = "";
+            saveState();
+            syncAllUI();
+            showToast(`${code} listeye eklendi.`, "success");
         }
 
         function removePreference(code) {
@@ -1245,6 +1273,16 @@
             renderSidebar();
         }
 
+        function smartSortPreferences() {
+            const arr = state.preferences[state.activeProfile];
+            if (arr.length < 2) return;
+            const regOrder = { istanbul: 0, marmara: 1, diger: 2 };
+            arr.sort((a, b) => (regOrder[a.region] - regOrder[b.region]) || ((b.isSpec ? 1 : 0) - (a.isSpec ? 1 : 0)) || (b.quota - a.quota));
+            saveState();
+            renderSidebar();
+            showToast("⚡ Liste akıllı sıralandı (İstanbul → Uzmanlık → Yüksek Kontenjan)!", "success");
+        }
+
         function clearPreferences() {
             state.preferences[state.activeProfile] = [];
             saveState();
@@ -1259,15 +1297,13 @@
             document.getElementById("mobile-pref-badge").textContent = `${arr.length}/30`;
 
             const istC = arr.filter(x => x.region === "istanbul").length;
-            const marC = arr.filter(x => x.region === "marmara").length;
-            const digC = arr.length - istC - marC;
+            const uzmC = arr.filter(x => x.isSpec).length;
             document.getElementById("stat-ist").textContent = `İstanbul: ${istC}`;
-            document.getElementById("stat-mar").textContent = `Marmara: ${marC}`;
-            document.getElementById("stat-dig").textContent = `Diğer: ${digC}`;
+            document.getElementById("stat-uzm").textContent = pId === "ersin" ? `3249: ${uzmC}` : `6506 B-Ehl: ${uzmC}`;
 
             const listEl = document.getElementById("sidebar-pref-list");
             if (!arr.length) {
-                listEl.innerHTML = `<div class="text-center py-10 text-xs text-slate-500">Liste boş. Yukarıdaki <strong>İstanbul Otomatik Tercih Oluşturucu</strong> butonlarından birine tıklayın.</div>`;
+                listEl.innerHTML = `<div class="text-center py-10 text-xs text-slate-500">Liste boş. Yukarıdaki <strong>İstanbul Otomatik Tercih Oluşturucu</strong> butonlarına tıklayın.</div>`;
                 return;
             }
 
@@ -1281,7 +1317,7 @@
                                 <span class="text-[10px] font-bold text-slate-600">${escapeHTML(item.city)}/${escapeHTML(item.district)}</span>
                             </div>
                             <div class="text-[11px] font-bold text-slate-900 truncate">${escapeHTML(item.inst)}</div>
-                            <div class="text-[10px] text-slate-500">Adet: ${item.quota} • Taban: ${fmtTR(item.taban, 2)}</div>
+                            <div class="text-[10px] text-slate-500">${escapeHTML(item.title)} • Adet: ${item.quota}</div>
                         </div>
                     </div>
                     <div class="flex items-center gap-0.5 shrink-0">
@@ -1312,31 +1348,31 @@
             copyFallback(arr.map(x => x.code).join("\n"), `${arr.length} adet 9 haneli ÖSYM kodu AİS'e hazır kopyalandı!`);
         }
 
-        function copyDetailedSummary() {
+        function copyWhatsAppSummary() {
             const p = PROFILES[state.activeProfile];
             const arr = state.preferences[p.id];
             if (!arr.length) { showToast("Önce tercih ekleyin.", "warning"); return; }
             const lines = [
-                `📌 ${p.name} — ${p.exam} (${fmtTR(state.scores[p.id], 5)}) Hatasız Tercih Listesi:`,
-                ...arr.map((x, i) => `${i + 1}. ${x.code} | ${x.city}/${x.district} | ${x.inst} (${x.title})`)
+                `📌 ${p.name} — KPSS-2026/2 (${p.exam}: ${fmtTR(state.scores[p.id], 5)}) Hatasız Tercih Listesi:`,
+                ...arr.map((x, i) => `${i + 1}. ${x.code} | ${x.city}/${x.district} | ${x.inst} (${x.title} - ${x.quota} adet)`)
             ];
-            copyFallback(lines.join("\n"), "Detaylı özet WhatsApp/Notlar için kopyalandı!");
+            copyFallback(lines.join("\n"), "WhatsApp / Metin özeti kopyalandı!");
         }
 
         function exportPreferencesCSV() {
             const p = PROFILES[state.activeProfile];
             const arr = state.preferences[p.id];
             if (!arr.length) { showToast("Önce tercih ekleyin.", "warning"); return; }
-            const headers = ["Sıra", "ÖSYM Kodu", "İl", "İlçe", "Kurum Adı", "Ünvan", "Kontenjan", "2026/1 Taban"];
-            const rows = arr.map((x, i) => [i + 1, `"${x.code}"`, `"${x.city}"`, `"${x.district}"`, `"${x.inst}"`, `"${x.title}"`, x.quota, `"${fmtTR(x.taban, 2)}"`].join(";"));
+            const headers = ["Sıra", "ÖSYM Kodu", "İl", "İlçe", "Kurum Adı", "Ünvan", "Kontenjan"];
+            const rows = arr.map((x, i) => [i + 1, `"${x.code}"`, `"${x.city}"`, `"${x.district}"`, `"${x.inst}"`, `"${x.title}"`, x.quota].join(";"));
             const blob = new Blob(["\uFEFF" + [headers.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = `Istanbul_KPSS_Tercih_${p.id}.csv`;
+            a.download = `KPSS_2026_2_Tercih_${p.id}.csv`;
             document.body.appendChild(a); a.click(); document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast("Excel (.CSV) indirildi!", "success");
+            showToast("Excel (.CSV) dosyası indirildi!", "success");
         }
 
         function printPreferencesA4() {
@@ -1346,12 +1382,12 @@
             document.getElementById("print-area").innerHTML = `
                 <div style="font-family:Inter,sans-serif;color:#0f172a;">
                     <div style="border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;">
-                        <h1 style="font-size:16px;font-weight:800;margin:0;">İSTANBUL BAZLI HATASIZ KPSS TERCİH ÇİZELGESİ (2026)</h1>
-                        <p style="font-size:11px;margin:4px 0 0 0;"><strong>Aday:</strong> ${escapeHTML(p.name)} | <strong>${p.exam}:</strong> ${fmtTR(state.scores[p.id], 5)} | <strong>Sıra:</strong> ${p.rank}</p>
+                        <h1 style="font-size:16px;font-weight:800;margin:0;">KPSS-2026/2 HATASIZ ÖSYM AİS TERCİH ÇİZELGESİ</h1>
+                        <p style="font-size:11px;margin:4px 0 0 0;"><strong>Aday:</strong> ${escapeHTML(p.name)} | <strong>${p.exam}:</strong> ${fmtTR(state.scores[p.id], 5)} | <strong>Sıra:</strong> ${p.rank} | <strong>Dönem:</strong> 17–24 Aralık 2026</p>
                     </div>
                     <table style="width:100%;border-collapse:collapse;font-size:11px;text-align:left;">
-                        <thead><tr style="background:#f1f5f9;border-bottom:2px solid #0f172a;"><th style="padding:6px;">#</th><th style="padding:6px;">ÖSYM Kodu</th><th style="padding:6px;">İl / İlçe</th><th style="padding:6px;">Kurum & Ünvan</th><th style="padding:6px;">Taban</th></tr></thead>
-                        <tbody>${arr.map((x, i) => `<tr style="border-bottom:1px solid #cbd5e1;"><td style="padding:6px;font-weight:800;">${i + 1}</td><td style="padding:6px;font-family:monospace;font-weight:800;">${x.code}</td><td style="padding:6px;">${escapeHTML(x.city)} / ${escapeHTML(x.district)}</td><td style="padding:6px;"><strong>${escapeHTML(x.inst)}</strong> — ${escapeHTML(x.title)}</td><td style="padding:6px;">${fmtTR(x.taban, 2)}</td></tr>`).join("")}</tbody>
+                        <thead><tr style="background:#f1f5f9;border-bottom:2px solid #0f172a;"><th style="padding:6px;">#</th><th style="padding:6px;">ÖSYM Kodu</th><th style="padding:6px;">İl / İlçe</th><th style="padding:6px;">Kurum & Ünvan</th><th style="padding:6px;">Adet</th></tr></thead>
+                        <tbody>${arr.map((x, i) => `<tr style="border-bottom:1px solid #cbd5e1;"><td style="padding:6px;font-weight:800;">${i + 1}</td><td style="padding:6px;font-family:monospace;font-weight:800;">${x.code}</td><td style="padding:6px;">${escapeHTML(x.city)} / ${escapeHTML(x.district)}</td><td style="padding:6px;"><strong>${escapeHTML(x.inst)}</strong> — ${escapeHTML(x.title)}</td><td style="padding:6px;">${x.quota}</td></tr>`).join("")}</tbody>
                     </table>
                 </div>
             `;
@@ -1379,9 +1415,17 @@
         }
 
         function openCodeModal(code) {
-            const info = QUAL_DICT[code] || { cat: "ÖSYM Kodu", text: "Resmi ÖSYM kılavuzundaki özel şartlar tablosunu inceleyiniz." };
+            const info = QUAL_DICT[code] || { cat: "ÖSYM Kodu", text: "Resmi KPSS-2026/2 kılavuzundaki özel şartlar tablosunu inceleyiniz." };
+            const p = PROFILES[state.activeProfile];
+            const owned = p.ownedCodes.includes(code);
+            const miss = p.missingCodes.includes(code);
             document.getElementById("code-modal-title").textContent = `Nitelik Kodu: ${code} (${info.cat})`;
-            document.getElementById("code-modal-body").innerHTML = `<p class="text-slate-700 leading-relaxed font-medium">${escapeHTML(info.text)}</p>`;
+            document.getElementById("code-modal-body").innerHTML = `
+                <p class="text-slate-700 leading-relaxed font-medium">${escapeHTML(info.text)}</p>
+                <div class="pt-2 border-t border-slate-100 font-bold ${owned ? 'text-emerald-700' : (miss ? 'text-rose-700' : 'text-slate-500')}">
+                    ${p.name} Durumu: ${owned ? '✅ SAHİP / UYGUN' : (miss ? '❌ EKSİK / BLOKE' : '— Kılavuz Şartı')}
+                </div>
+            `;
             const m = document.getElementById("code-modal");
             m.classList.remove("hidden"); m.classList.add("flex");
         }
@@ -1391,7 +1435,7 @@
         }
 
         function syncAllUI() {
-            renderProfileHeaderAndControls();
+            renderProfileControls();
             renderRealityCheck();
             renderOsymList();
             renderSidebar();
