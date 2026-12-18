@@ -407,7 +407,7 @@
                             <button onclick="addManualCode()" class="px-3 py-1.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Ekle</button>
                         </div>
                         <button onclick="smartSortPreferences()" class="w-full py-1.5 rounded-lg bg-white hover:bg-blue-50 text-blue-800 border border-blue-200 text-[11px] font-extrabold transition cursor-pointer">
-                            ⚡ Akıllı Sırala (İstanbul → Uzmanlık → Yüksek Kontenjan)
+                            📍 En Yakından En Uzağa Sırala (İstanbul → km → Bölüm)
                         </button>
                     </div>
 
@@ -889,49 +889,49 @@
 
         const MARMARA_CITIES = new Set(["KOCAELİ", "YALOVA", "BİLECİK", "ÇANAKKALE", "BURSA", "BALIKESİR", "SAKARYA", "TEKİRDAĞ", "KIRKLARELİ", "EDİRNE"]);
 
+        // İstanbul (Merkez) bazlı yaklaşık karayolu mesafeleri (km)
+        const ISTANBUL_KM = {
+            "İSTANBUL": 0, "KOCAELİ": 105, "YALOVA": 110, "TEKİRDAĞ": 135, "SAKARYA": 150,
+            "BURSA": 155, "KIRKLARELİ": 210, "DÜZCE": 220, "BİLECİK": 225, "EDİRNE": 235,
+            "BOLU": 265, "BALIKESİR": 275, "ÇANAKKALE": 310, "ESKİŞEHİR": 325, "ZONGULDAK": 335,
+            "KÜTAHYA": 345, "BARTIN": 395, "KARABÜK": 405, "MANİSA": 435, "AFYONKARAHİSAR": 440,
+            "ANKARA": 450, "ÇANKIRI": 465, "UŞAK": 470, "İZMİR": 480, "KASTAMONU": 510,
+            "KIRIKKALE": 525, "AYDIN": 565, "DENİZLİ": 575, "ISPARTA": 585, "BURDUR": 590,
+            "ÇORUM": 615, "KIRŞEHİR": 635, "KONYA": 660, "MUĞLA": 675, "AMASYA": 675,
+            "YOZGAT": 675, "AKSARAY": 680, "SİNOP": 685, "ANTALYA": 700, "NEVŞEHİR": 725,
+            "SAMSUN": 735, "KARAMAN": 770, "KAYSERİ": 770, "NİĞDE": 785, "TOKAT": 785,
+            "ORDU": 880, "SİVAS": 890, "GİRESUN": 930, "MERSİN": 930, "ADANA": 935,
+            "OSMANİYE": 1020, "ERZİNCAN": 1045, "KAHRAMANMARAŞ": 1050, "TRABZON": 1065, "GÜMÜŞHANE": 1090,
+            "MALATYA": 1105, "HATAY": 1115, "RİZE": 1140, "GAZİANTEP": 1145, "BAYBURT": 1165,
+            "ADIYAMAN": 1185, "KİLİS": 1190, "TUNCELİ": 1200, "ELAZIĞ": 1205, "ERZURUM": 1230,
+            "ŞANLIURFA": 1280, "ARTVİN": 1280, "BİNGÖL": 1320, "ARDAHAN": 1360, "DİYARBAKIR": 1365,
+            "KARS": 1410, "AĞRI": 1410, "MUŞ": 1425, "BATMAN": 1455, "MARDİN": 1465,
+            "IĞDIR": 1510, "BİTLİS": 1515, "SİİRT": 1530, "ŞIRNAK": 1610, "VAN": 1630, "HAKKARİ": 1785
+        };
+
+        function getCityDistanceKm(city, district = "") {
+            const c = String(city || "").toLocaleUpperCase("tr-TR").trim();
+            const d = String(district || "").toLocaleUpperCase("tr-TR").trim();
+            if (c === "ESKİŞEHİR" && d.includes("SİVRİHİSAR")) return 395;
+            if (c === "İSTANBUL") return 0;
+            return ISTANBUL_KM[c] !== undefined ? ISTANBUL_KM[c] : 999;
+        }
+
+        function getTitlePriority(title, type) {
+            const t = trLower(title);
+            if (t.includes("tekniker") || t.includes("teknisyen")) return 1;
+            if (t.includes("veri hazirlama") || t.includes("bilgisayar")) return 2;
+            if (t.includes("buro") || t.includes("memur")) return 3;
+            if (t.includes("sofor")) return 4;
+            if (t.includes("destek")) return 5;
+            if (t.includes("hizmetli")) return 6;
+            return type === "MEMUR" ? 3 : 5;
+        }
+
         // ============================================================================
         // 5. STATE & LOCALSTORAGE
         // ============================================================================
-        const LS_KEY = "kpss2026_2_dynamic_portal_v6";
-
-        function createDefaultState() {
-            return {
-                activeProfile: "ekrem", // Abinizin yeni e-Okul diplomaları ve AİS analizi varsayılan aktif
-                activeMainTab: "osym-list",
-                activeSidebarTab: "osym",
-                osymStatusTab: "eligible",
-                extCertFilter: "all",
-                certPanelOpen: true,
-                ekrem2061Verified: true,
-                scores: { ekrem: 64.80794, ersin: 59.51331 },
-                certs: {
-                    ekrem: JSON.parse(JSON.stringify(BASE_PROFILES.ekrem.defaultCerts)),
-                    ersin: JSON.parse(JSON.stringify(BASE_PROFILES.ersin.defaultCerts))
-                },
-                preferences: { ekrem: [], ersin: [] },
-                savedExtJobs: { ekrem: [], ersin: [] },
-                customExtJobs: { ekrem: [], ersin: [] },
-                checklist: { kpss: true, mezun: true, adli: false, askerlik: false, sgk: false, foto: true }
-            };
-        }
-
-        let state = createDefaultState();
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(LS_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    state = { ...createDefaultState(), ...parsed };
-                }
-            } catch (e) { console.error(e); }
-        }
-
-        function saveState() {
-            try { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
-            catch (e) { console.error(e); }
-        }
-
+        const LS_KEY = "kpss2026_2_dynamic_portal_v7";
         function trLower(str) {
             return String(str || "").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
@@ -988,6 +988,7 @@
             const [code, sbb, inst, type, title, city, district, teskilat, sinif, derece, quota, nits] = raw;
             const owned = getActiveOwnedOsymCodes(profId);
             const region = city === "İSTANBUL" ? "istanbul" : (MARMARA_CITIES.has(city) ? "marmara" : "diger");
+            const distKm = getCityDistanceKm(city, district);
             const aisList = BASE_PROFILES[profId].aisSubmittedCodes || [];
             const aisRank = aisList.indexOf(code) !== -1 ? aisList.indexOf(code) + 1 : 0;
 
@@ -1075,7 +1076,7 @@
             // Kazanma skoru (yüksek = daha olası)
             const winScore = (100 - estTaban) * 4 + Math.min(quota, 40) * 0.7 + (isPureBranch ? 18 : (isBranch ? 10 : 0)) + (nits.includes("7300") || nits.includes("7248") ? 3 : 0);
 
-            return { code, sbb, inst, type, title, city, district: district || "MERKEZ", teskilat, sinif, derece, quota, nits, region, status, reason, missingCodes, matchedCertCodes, isSpec, isBranch, isPureBranch, estTaban, chanceTier, chanceTag, winScore, aisRank };
+            return { code, sbb, inst, type, title, city, district: district || "MERKEZ", teskilat, sinif, derece, quota, nits, region, distKm, status, reason, missingCodes, matchedCertCodes, isSpec, isBranch, isPureBranch, estTaban, chanceTier, chanceTag, winScore, aisRank };
         }
 
         function getEvaluatedOsymJobs(profId = state.activeProfile) {
@@ -1089,6 +1090,7 @@
                 return {
                     code, sbb, inst, type, title, city, district: district || "MERKEZ", teskilat, sinif, derece, quota, nits,
                     region: city === "İSTANBUL" ? "istanbul" : (MARMARA_CITIES.has(city) ? "marmara" : "diger"),
+                    distKm: getCityDistanceKm(city, district),
                     status: "liseinfo",
                     reason: "ÖSYM KURALI: Bağcılar MTAL 6033 (2061) diplomanız mevcut ancak KPSS P93 (Ön Lisans) puanıyla Tablo-1 (Ortaöğretim) tercihi yapılamaz!",
                     missingCodes: ["P94"], matchedCertCodes: [], isSpec: true, isBranch: true, isPureBranch: false,
@@ -1100,6 +1102,7 @@
                 return {
                     code, sbb, inst, type, title, city, district: district || "MERKEZ", teskilat, sinif, derece, quota, nits,
                     region: city === "İSTANBUL" ? "istanbul" : (MARMARA_CITIES.has(city) ? "marmara" : "diger"),
+                    distKm: getCityDistanceKm(city, district),
                     status: "liseinfo",
                     reason: "ÖSYM KURALI: Bilimli MTAL 6006 (2011) diplomanız mevcut ancak KPSS P93 (Ön Lisans) puanıyla Tablo-1 (Ortaöğretim) tercihi yapılamaz!",
                     missingCodes: ["P94"], matchedCertCodes: [], isSpec: true, isBranch: true, isPureBranch: false,
@@ -1383,20 +1386,16 @@
                 label = "Mevcut AİS + Marmara Tam";
             } else if (strategy === "result30") {
                 // BÖLÜM & KESİN SONUÇ ODAKLI 30/30:
-                // 1) Önce İstanbul istek sırası -> 2) Marmara Bölüm (2061/3249) + Marmara Destek -> 3) Türkiye geneli TÜM kalan Bölüm kadroları (en yüksek kazanma skorlu/en dar havuzlu) -> 4) 6506 B Ehliyetli Şoför + En Yüksek Kontenjanlı Üniversiteler (58/38/31/20...)
+                // 1) Önce en yüksek şanslı 30 kadro havuzunu seç (İstanbul + Marmara + TÜM bölüm kadroları + Şoför + Yüksek Kontenjanlılar)
+                // 2) Ardından ÖSYM yerleştirme mantığına göre seçilen bu kadroları İSTANBUL'DAN EN YAKINDAN EN UZAĞA (distKm) sırala!
                 const used = new Set();
                 const pushUnique = (arr) => { arr.forEach(j => { if (selected.length < 30 && !used.has(j.code)) { used.add(j.code); selected.push(j); } }); };
 
                 if (pId === "ekrem") {
-                    // İstanbul 2 kadro (1: TÜİK Şoför, 2: DSİ)
                     pushUnique(ist);
-                    // Marmara'nın tüm 2061 teknik kadroları (TÜRASAŞ Sakarya 2, Bandırma 2, TMO Kocaeli/Tekirdağ/Kırklareli)
                     pushUnique(mar.filter(j => j.isBranch));
-                    // Marmara'nın kalan destek kadroları (Kocaeli Üni 6, Bilecik Üni 6, Yalova UAB 1)
                     pushUnique(mar.filter(j => !j.isBranch && j.city !== "ÇANAKKALE"));
-                    // Türkiye geneli TÜM kalan 2061 Makine Teknisyeni kadroları (Önce Sadece 2061 dar havuz: Eskişehir 2, Iğdır, Şanlıurfa, Bingöl; sonra tüm TMO 2061'ler winScore'a göre!)
                     pushUnique(eligible.filter(j => j.isBranch).sort((a, b) => (b.isPureBranch - a.isPureBranch) || (b.winScore - a.winScore)));
-                    // Kalan boşlukları B Ehliyetli Şoför (Dışişleri 8, TÜİK Ankara 4) + En Yüksek Kontenjanlı Üniversiteler (Hatay 58, Aydın 38, Nevşehir 31, Afyon 20, Ağrı 9) ile 30'a tamamla
                     pushUnique(eligible.filter(j => j.matchedCertCodes.includes("6506") || j.quota >= 9).sort((a, b) => b.winScore - a.winScore));
                     pushUnique(eligible.sort((a, b) => b.winScore - a.winScore));
                 } else {
@@ -1404,7 +1403,16 @@
                     pushUnique(eligible.filter(j => j.isBranch).sort((a, b) => b.winScore - a.winScore));
                     pushUnique(eligible.sort((a, b) => b.winScore - a.winScore));
                 }
-                label = "Bölüm & Kesin Sonuç Odaklı (30/30)";
+
+                // Seçilen yüksek şanslı kadroları İstanbul'dan en yakından en uzağa sırala (aynı ilde önce bölüm/ünvan/memur)
+                selected.sort((a, b) =>
+                    (a.distKm - b.distKm) ||
+                    (b.isBranch - a.isBranch) ||
+                    (getTitlePriority(a.title, a.type) - getTitlePriority(b.title, b.type)) ||
+                    ((b.type === "MEMUR" ? 1 : 0) - (a.type === "MEMUR" ? 1 : 0)) ||
+                    (b.quota - a.quota)
+                );
+                label = "Bölüm & Kesin Sonuç (İstanbul'dan En Yakından En Uzağa)";
             } else {
                 // SAF KAZANMA ŞANSI (30/30): Şehir ayrımı gözetmeden en dar bölüm havuzu + en düşük taban puanlı + en yüksek kontenjanlı 30 kadro
                 selected = [...eligible].sort((a, b) => (a.chanceTier - b.chanceTier) || (b.winScore - a.winScore)).slice(0, 30);
@@ -1414,7 +1422,7 @@
             state.preferences[pId] = selected.map(j => ({
                 code: j.code, inst: j.inst, title: j.title, city: j.city,
                 district: j.district, quota: j.quota, isSpec: j.isSpec, isBranch: j.isBranch,
-                region: j.region, chanceTag: j.chanceTag, aisRank: j.aisRank
+                type: j.type, region: j.region, distKm: j.distKm, chanceTag: j.chanceTag, aisRank: j.aisRank
             }));
             saveState();
             if (!silent) {
@@ -1490,10 +1498,9 @@
             });
 
             if (state.osymStatusTab === "branch") {
-                list.sort((a, b) => (a.chanceTier - b.chanceTier) || (b.winScore - a.winScore));
+                list.sort((a, b) => (a.distKm - b.distKm) || (a.chanceTier - b.chanceTier) || (b.winScore - a.winScore));
             } else {
-                const regOrder = { istanbul: 0, marmara: 1, diger: 2 };
-                list.sort((a, b) => (regOrder[a.region] - regOrder[b.region]) || (b.isBranch - a.isBranch) || (b.winScore - a.winScore));
+                list.sort((a, b) => (a.distKm - b.distKm) || (b.isBranch - a.isBranch) || (b.winScore - a.winScore));
             }
 
             const totalQuota = list.reduce((s, x) => s + x.quota, 0);
@@ -1549,7 +1556,7 @@
                                 </button>
                                 <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[10px]">SBB:${job.sbb}</span>
                                 ${job.aisRank ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-600 text-white">📌 AİS'TE #${job.aisRank}</span>` : ''}
-                                ${job.region === 'istanbul' ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white">🏙️ İSTANBUL</span>` : ''}
+                                ${job.region === 'istanbul' ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white">🏙️ İSTANBUL</span>` : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-amber-300">📍 ~${job.distKm} km</span>`}
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-800">${escapeHTML(job.city)} / ${escapeHTML(job.district)}</span>
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-800">${escapeHTML(job.type)}${job.sinif ? ` (${job.sinif} Der.${job.derece})` : ''}</span>
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800">Adet: ${job.quota}</span>
@@ -1865,7 +1872,7 @@
             if (state.preferences[pId].some(x => x.code === code)) { showToast("Bu kod zaten listenizde.", "info"); return; }
             const job = getEvaluatedOsymJobs(pId).find(j => j.code === code);
             if (!job || job.status !== "eligible") { showToast("Bu kadro Hatasızlık Kalkanı tarafından engellendi!", "error"); return; }
-            state.preferences[pId].push({ code: job.code, inst: job.inst, title: job.title, city: job.city, district: job.district, quota: job.quota, isSpec: job.isSpec, region: job.region });
+            state.preferences[pId].push({ code: job.code, inst: job.inst, title: job.title, city: job.city, district: job.district, quota: job.quota, isSpec: job.isSpec, isBranch: job.isBranch, type: job.type, region: job.region, distKm: job.distKm });
             saveState();
             syncAllUI();
             showToast(`${code} ÖSYM AİS listenize eklendi.`, "success");
@@ -1881,8 +1888,8 @@
             const existing = getEvaluatedOsymJobs(pId).find(j => j.code === code);
             if (existing && existing.status !== "eligible") { showToast(`⛔ ${code} bu aday için UYGUN DEĞİL (${existing.reason})!`, "error"); return; }
             state.preferences[pId].push(existing
-                ? { code: existing.code, inst: existing.inst, title: existing.title, city: existing.city, district: existing.district, quota: existing.quota, isSpec: existing.isSpec, region: existing.region }
-                : { code, inst: "Manuel Eklenen Kadro", title: "ÖSYM Kılavuz Kodu", city: "TÜRKİYE", district: "-", quota: 1, isSpec: false, region: "diger" }
+                ? { code: existing.code, inst: existing.inst, title: existing.title, city: existing.city, district: existing.district, quota: existing.quota, isSpec: existing.isSpec, isBranch: existing.isBranch, type: existing.type, region: existing.region, distKm: existing.distKm }
+                : { code, inst: "Manuel Eklenen Kadro", title: "ÖSYM Kılavuz Kodu", city: "TÜRKİYE", district: "-", quota: 1, isSpec: false, isBranch: false, type: "", region: "diger", distKm: 999 }
             );
             inp.value = "";
             saveState();
@@ -1908,11 +1915,18 @@
         function smartSortPreferences() {
             const arr = state.preferences[state.activeProfile];
             if (arr.length < 2) return;
-            const regOrder = { istanbul: 0, marmara: 1, diger: 2 };
-            arr.sort((a, b) => (regOrder[a.region] - regOrder[b.region]) || ((b.isSpec ? 1 : 0) - (a.isSpec ? 1 : 0)) || (b.quota - a.quota));
+            arr.sort((a, b) => {
+                const da = a.distKm !== undefined ? a.distKm : getCityDistanceKm(a.city, a.district);
+                const db = b.distKm !== undefined ? b.distKm : getCityDistanceKm(b.city, b.district);
+                return (da - db) ||
+                    ((b.isBranch ? 1 : 0) - (a.isBranch ? 1 : 0)) ||
+                    (getTitlePriority(a.title, a.type) - getTitlePriority(b.title, b.type)) ||
+                    ((b.type === "MEMUR" ? 1 : 0) - (a.type === "MEMUR" ? 1 : 0)) ||
+                    (b.quota - a.quota);
+            });
             saveState();
             renderSidebar();
-            showToast("⚡ Liste akıllı sıralandı!", "success");
+            showToast("📍 Liste İstanbul'dan en yakından en uzağa (km) sıralandı!", "success");
         }
 
         function clearPreferences() {
@@ -1945,6 +1959,7 @@
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <button onclick="copySingleCode('${item.code}')" class="font-mono font-extrabold text-xs text-blue-700 hover:underline cursor-pointer">${item.code}</button>
                                     <span class="text-[10px] font-bold text-slate-600">${escapeHTML(item.city)}/${escapeHTML(item.district)}</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono text-[9px] font-bold">${(item.distKm !== undefined ? item.distKm : getCityDistanceKm(item.city, item.district)) === 0 ? '0 km' : '~' + (item.distKm !== undefined ? item.distKm : getCityDistanceKm(item.city, item.district)) + ' km'}</span>
                                 </div>
                                 <div class="text-[11px] font-bold text-slate-900 truncate">${escapeHTML(item.inst)}</div>
                                 <div class="text-[10px] text-slate-500">${escapeHTML(item.title)} • Adet: ${item.quota}</div>
