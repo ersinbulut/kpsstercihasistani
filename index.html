@@ -932,6 +932,95 @@
         // 5. STATE & LOCALSTORAGE
         // ============================================================================
         const LS_KEY = "kpss2026_2_dynamic_portal_v7";
+
+        function createDefaultState() {
+            return {
+                activeProfile: "ersin",
+                ekrem2061Verified: true,
+                certPanelOpen: true,
+                activeMainTab: "osym-list",
+                activeSidebarTab: "osym",
+                osymStatusTab: "eligible",
+                extCertFilter: "all",
+                scores: {
+                    ekrem: BASE_PROFILES.ekrem.defaultScore,
+                    ersin: BASE_PROFILES.ersin.defaultScore
+                },
+                certs: {
+                    ekrem: JSON.parse(JSON.stringify(BASE_PROFILES.ekrem.defaultCerts)),
+                    ersin: JSON.parse(JSON.stringify(BASE_PROFILES.ersin.defaultCerts))
+                },
+                preferences: {
+                    ekrem: [],
+                    ersin: []
+                },
+                customExtJobs: {
+                    ekrem: [],
+                    ersin: []
+                },
+                savedExtJobs: {
+                    ekrem: [],
+                    ersin: []
+                },
+                checklist: {
+                    kpss: true,
+                    mezun: true,
+                    adli: false,
+                    askerlik: false,
+                    sgk: false,
+                    foto: false
+                }
+            };
+        }
+
+        let state = createDefaultState();
+
+        function saveState() {
+            try {
+                localStorage.setItem(LS_KEY, JSON.stringify(state));
+            } catch (err) {
+                console.warn("localStorage kayıt hatası:", err);
+            }
+        }
+
+        function loadState() {
+            const def = createDefaultState();
+            try {
+                const raw = localStorage.getItem(LS_KEY);
+                if (!raw) {
+                    state = def;
+                    return;
+                }
+                const parsed = JSON.parse(raw);
+                state = {
+                    ...def,
+                    ...parsed,
+                    ekrem2061Verified: true,
+                    scores: { ...def.scores, ...(parsed.scores || {}) },
+                    certs: {
+                        ekrem: Array.isArray(parsed.certs?.ekrem) ? parsed.certs.ekrem : def.certs.ekrem,
+                        ersin: Array.isArray(parsed.certs?.ersin) ? parsed.certs.ersin : def.certs.ersin
+                    },
+                    preferences: {
+                        ekrem: Array.isArray(parsed.preferences?.ekrem) ? parsed.preferences.ekrem : [],
+                        ersin: Array.isArray(parsed.preferences?.ersin) ? parsed.preferences.ersin : []
+                    },
+                    customExtJobs: {
+                        ekrem: Array.isArray(parsed.customExtJobs?.ekrem) ? parsed.customExtJobs.ekrem : [],
+                        ersin: Array.isArray(parsed.customExtJobs?.ersin) ? parsed.customExtJobs.ersin : []
+                    },
+                    savedExtJobs: {
+                        ekrem: Array.isArray(parsed.savedExtJobs?.ekrem) ? parsed.savedExtJobs.ekrem : [],
+                        ersin: Array.isArray(parsed.savedExtJobs?.ersin) ? parsed.savedExtJobs.ersin : []
+                    },
+                    checklist: { ...def.checklist, ...(parsed.checklist || {}) }
+                };
+            } catch (err) {
+                console.warn("localStorage okuma hatası, varsayılan durum yüklendi:", err);
+                state = def;
+            }
+        }
+
         function trLower(str) {
             return String(str || "").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
